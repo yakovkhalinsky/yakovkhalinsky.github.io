@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Australia Recent Hacks — Red vs Blue Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #e3e8ee;
+        --ink: #101820;
+        --ink-2: #3d4a59;
+        --ink-3: #63707f;
+        --line: #c9d2dc;
+        --red: #b4232a;
+        --red-soft: #fbe9e9;
+        --red-ink: #8f1d22;
+        --blue: #1d4ed8;
+        --blue-soft: #e6edfd;
+        --blue-ink: #1e40af;
+        --green: #177245;
+        --green-soft: #e2f2e8;
+        --amber: #9a6700;
+        --amber-soft: #fdf0d3;
+        --purple: #6d28d9;
+        --purple-soft: #efe8fd;
+        --grey-soft: #e8ecf0;
+        --shadow: 0 1px 3px rgba(16,24,32,.10), 0 6px 18px rgba(16,24,32,.06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1117;
+          --surface: #151d27;
+          --surface-2: #1d2836;
+          --ink: #e9eef4;
+          --ink-2: #b7c2cf;
+          --ink-3: #8b99ab;
+          --line: #2c3a4a;
+          --red: #f0686e;
+          --red-soft: #3a1d20;
+          --red-ink: #fda4a7;
+          --blue: #7aa5ff;
+          --blue-soft: #1d2c4d;
+          --blue-ink: #b3c9ff;
+          --green: #4cc38a;
+          --green-soft: #173527;
+          --amber: #f0b429;
+          --amber-soft: #3a2f10;
+          --purple: #b79cff;
+          --purple-soft: #2c2145;
+          --grey-soft: #232f3e;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { font-family: "IBM Plex Serif", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: .5rem; }
+      h3 { font-size: 1.25rem; }
+      p { margin: 0 0 .9rem; }
+      a { color: var(--blue); text-underline-offset: 2px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      section { padding: 44px 0 8px; scroll-margin-top: 76px; }
+      .section-intro { color: var(--ink-2); max-width: 72ch; }
+
+      /* ---------- sticky nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav .wrap { display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 8px; padding-bottom: 8px; align-items: center; }
+      .topnav a {
+        color: var(--ink-2); text-decoration: none; font-size: .86rem; font-weight: 600;
+        padding: 8px 12px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover, .topnav a.active { background: var(--surface-2); color: var(--ink); }
+      .topnav a.nav-red:hover, .topnav a.nav-red.active { background: var(--red-soft); color: var(--red-ink); }
+      .topnav a.nav-blue:hover, .topnav a.nav-blue.active { background: var(--blue-soft); color: var(--blue-ink); }
+      .topnav a.nav-purple:hover, .topnav a.nav-purple.active { background: var(--purple-soft); color: var(--purple); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 40px 0 10px; }
+      .dateline {
+        font-family: "IBM Plex Mono", monospace; font-size: .8rem; letter-spacing: .06em;
+        text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.01em; max-width: 18ch; }
+      .hero h1 .r { color: var(--red); }
+      .hero h1 .b { color: var(--blue); }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-2); max-width: 68ch; margin-top: 16px; }
+      .hero .lede strong { color: var(--ink); }
+
+      .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 6px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+      .stat .num { font-family: "IBM Plex Serif", serif; font-size: 1.9rem; font-weight: 700; line-height: 1; }
+      .stat .lbl { font-size: .82rem; color: var(--ink-2); margin-top: 7px; line-height: 1.45; }
+      .stat .src { font-size: .72rem; color: var(--ink-3); margin-top: 5px; font-family: "IBM Plex Mono", monospace; }
+
+      .lens-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+      .lens-card { border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); }
+      .lens-card.red { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
+      .lens-card.blue { background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 35%, var(--line)); }
+      .lens-card.purple { background: var(--purple-soft); border-color: color-mix(in srgb, var(--purple) 35%, var(--line)); grid-column: 1 / -1; }
+      .lens-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+      .lens-card.red h3 { color: var(--red-ink); }
+      .lens-card.blue h3 { color: var(--blue-ink); }
+      .lens-card.purple h3 { color: var(--purple); }
+      .lens-card p { font-size: .93rem; color: var(--ink-2); margin: 0; }
+      .lens-card p strong { color: var(--ink); }
+
+      /* ---------- evidence legend / chips ---------- */
+      .legend { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 22px; box-shadow: var(--shadow); }
+      .legend h3 { font-size: 1rem; margin-bottom: 6px; }
+      .legend p { font-size: .9rem; color: var(--ink-2); margin-bottom: 10px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-family: "IBM Plex Mono", monospace; font-size: .68rem; font-weight: 600;
+        letter-spacing: .03em; text-transform: uppercase;
+        padding: 3px 8px; border-radius: 999px; white-space: nowrap; vertical-align: middle;
+      }
+      .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+      .chip.confirmed { background: var(--green-soft); color: var(--green); }
+      .chip.official { background: var(--blue-soft); color: var(--blue-ink); }
+      .chip.media { background: var(--amber-soft); color: var(--amber); }
+      .chip.actor { background: var(--red-soft); color: var(--red-ink); }
+      .chip.unknown { background: var(--grey-soft); color: var(--ink-3); }
+      .chip.developing { background: var(--purple-soft); color: var(--purple); }
+      .legend .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+      /* ---------- context charts ---------- */
+      .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+      .chart-card h3 { font-size: 1rem; margin-bottom: 4px; }
+      .chart-card .sub { font-size: .84rem; color: var(--ink-3); margin-bottom: 14px; }
+      .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: .85rem; }
+      .bar-row .bl { color: var(--ink-2); }
+      .bar-track { background: var(--surface-2); border-radius: 6px; height: 20px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 6px; background: var(--blue); }
+      .bar-fill.red { background: var(--red); }
+      .bar-row .bv { font-family: "IBM Plex Mono", monospace; font-weight: 600; text-align: right; }
+      .chart-note { font-size: .78rem; color: var(--ink-3); margin-top: 8px; }
+
+      /* ---------- case filter ---------- */
+      .filterbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; align-items: center; }
+      .filterbar .flabel { font-size: .85rem; font-weight: 600; color: var(--ink-2); margin-right: 2px; }
+      .fbtn {
+        font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer;
+        background: var(--surface); color: var(--ink-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 14px; min-height: 38px;
+      }
+      .fbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .filter-count { font-size: .85rem; color: var(--ink-3); margin: 4px 0 14px; font-family: "IBM Plex Mono", monospace; }
+
+      /* ---------- case cards ---------- */
+      .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .case-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+        text-decoration: none; color: var(--ink);
+      }
+      .case-card:hover { border-color: var(--ink-3); }
+      .case-card .cc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .case-card .cc-num { font-family: "IBM Plex Mono", monospace; font-size: .75rem; color: var(--ink-3); font-weight: 600; }
+      .case-card h3 { font-size: 1.12rem; }
+      .case-card .sector { font-size: .8rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+      .case-card .scale { font-family: "IBM Plex Serif", serif; font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+      .case-card .scale small { font-family: "IBM Plex Sans", sans-serif; font-size: .8rem; font-weight: 500; color: var(--ink-2); display: block; margin-top: 3px; }
+      .case-card .vector { font-size: .88rem; color: var(--ink-2); }
+      .case-card .vector strong { color: var(--ink); }
+      .case-card .cc-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+
+      /* ---------- case details ---------- */
+      .case-detail {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; scroll-margin-top: 76px;
+      }
+      .case-detail > summary {
+        list-style: none; cursor: pointer; padding: 18px 20px; min-height: 44px;
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
+      }
+      .case-detail > summary::-webkit-details-marker { display: none; }
+      .case-detail > summary .cd-num { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--ink-3); font-weight: 600; }
+      .case-detail > summary h3 { font-size: 1.3rem; }
+      .case-detail > summary .cd-meta { font-size: .85rem; color: var(--ink-3); }
+      .case-detail > summary .cd-toggle { margin-left: auto; font-size: .82rem; font-weight: 600; color: var(--blue); }
+      .case-detail .cd-body { padding: 4px 20px 20px; border-top: 1px solid var(--line); }
+      .cd-body h4 { font-size: .82rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 18px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+      .cd-body h4:first-child { margin-top: 12px; }
+      .cd-body p, .cd-body li { font-size: .95rem; color: var(--ink-2); }
+      .cd-body p strong, .cd-body li strong { color: var(--ink); }
+      .cd-body ul { margin: 0 0 .6rem; padding-left: 20px; }
+      .cd-body li { margin-bottom: 4px; }
+      .timeline { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; }
+      .tstep { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-size: .82rem; }
+      .tstep .td { font-family: "IBM Plex Mono", monospace; font-weight: 600; display: block; font-size: .78rem; }
+      .sources { font-size: .82rem; color: var(--ink-3); margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+      .sources a { word-break: break-word; }
+      .callout { border-radius: 10px; padding: 13px 15px; font-size: .92rem; margin: 12px 0; }
+      .callout.warn { background: var(--amber-soft); color: var(--ink); }
+      .callout.red { background: var(--red-soft); }
+      .callout.blue { background: var(--blue-soft); }
+      .callout p { margin: 0; color: var(--ink-2); }
+      .callout p strong { color: var(--ink); }
+      .hidden-case { display: none !important; }
+
+      /* ---------- scale chart ---------- */
+      .scale-chart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-top: 18px; }
+      .scale-chart h3 { font-size: 1rem; margin-bottom: 4px; }
+      .scale-chart .sub { font-size: .84rem; color: var(--ink-3); margin-bottom: 16px; }
+      .srow { display: grid; grid-template-columns: 150px 1fr 92px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: .85rem; }
+      .srow .sl { font-weight: 600; }
+      .srow .sv { font-family: "IBM Plex Mono", monospace; text-align: right; font-weight: 600; }
+
+      /* ---------- red / blue synthesis ---------- */
+      .lens-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .lens-badge {
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: .8rem; letter-spacing: .08em;
+        padding: 6px 12px; border-radius: 8px; color: #fff; flex: none;
+      }
+      .lens-badge.red { background: var(--red); }
+      .lens-badge.blue { background: var(--blue); }
+      .lens-badge.purple { background: var(--purple); }
+      @media (prefers-color-scheme: dark) { .lens-badge { color: #0c1117; } }
+      .pattern-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+      .pattern-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .pattern-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+      .pattern-card p { font-size: .92rem; color: var(--ink-2); margin-bottom: 8px; }
+      .pattern-card .cases-line { font-size: .82rem; color: var(--ink-3); }
+      .pattern-card .cases-line strong { color: var(--ink); }
+      .pattern-card.red-top { border-top: 4px solid var(--red); }
+      .pattern-card.blue-top { border-top: 4px solid var(--blue); }
+      .pattern-card.purple-top { border-top: 4px solid var(--purple); }
+
+      /* ---------- purple team ---------- */
+      .loop-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 6px; }
+      .loop-step { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--purple); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow); position: relative; }
+      .loop-step .ls-num { font-family: "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--purple); display: block; margin-bottom: 5px; }
+      .loop-step h3 { font-size: .98rem; font-family: "IBM Plex Sans", sans-serif; margin-bottom: 5px; }
+      .loop-step p { font-size: .85rem; color: var(--ink-2); margin: 0; line-height: 1.5; }
+      .exercise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .exercise-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .exercise-card .ex-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .exercise-card .ex-num { font-family: "IBM Plex Mono", monospace; font-size: .75rem; font-weight: 700; letter-spacing: .05em; color: var(--purple); }
+      .exercise-card h3 { font-size: 1.12rem; margin-bottom: 4px; }
+      .exercise-card .ex-source { font-size: .82rem; color: var(--ink-3); margin-bottom: 12px; }
+      .exercise-card .ex-source strong { color: var(--ink-2); }
+      .ex-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+      .ex-cols h4 { font-size: .76rem; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 5px; font-family: "IBM Plex Sans", sans-serif; }
+      .ex-cols .red-col h4 { color: var(--red-ink); }
+      .ex-cols .blue-col h4 { color: var(--blue-ink); }
+      .ex-cols p { font-size: .9rem; color: var(--ink-2); margin: 0; line-height: 1.55; }
+      .ex-cols p strong { color: var(--ink); }
+      .metric-box { background: var(--purple-soft); border-radius: 10px; padding: 12px 14px; font-size: .9rem; color: var(--ink-2); margin-top: auto; }
+      .metric-box strong { color: var(--ink); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+      .metric-box ul { margin: 4px 0 0; padding-left: 18px; }
+      .metric-box li { margin-bottom: 3px; }
+      .ex-retest { font-size: .88rem; color: var(--ink-2); margin-top: 12px; margin-bottom: 0; padding-top: 10px; border-top: 1px dashed var(--line); }
+      .ex-retest strong { color: var(--ink); }
+      .hypo-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+      .hypo-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; display: grid; grid-template-columns: 300px 1fr; gap: 6px 18px; align-items: start; box-shadow: var(--shadow); }
+      .hypo-row .ht { font-weight: 600; font-size: .92rem; }
+      .hypo-row .ht .code { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--ink-3); display: block; font-weight: 500; }
+      .hypo-row .hc { font-size: .88rem; color: var(--ink-2); }
+      .hypo-row .hc em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+      /* MITRE list */
+      .mitre { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+      .mitre-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; display: grid; grid-template-columns: 300px 1fr; gap: 6px 18px; align-items: start; }
+      .mitre-row .mt { font-weight: 600; font-size: .92rem; }
+      .mitre-row .mt .code { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--ink-3); display: block; font-weight: 500; }
+      .mitre-row .mc { font-size: .88rem; color: var(--ink-2); }
+      .mitre-row .mc .hit { font-weight: 600; color: var(--ink); }
+      .mitre-row .mc .partial { color: var(--amber); font-weight: 600; }
+      .mitre-legend { font-size: .82rem; color: var(--ink-3); margin-top: 10px; }
+
+      /* playbook */
+      .phase { margin-top: 16px; }
+      .phase-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .phase-tag { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: .85rem; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 8px; }
+      .phase-head h3 { font-size: 1.15rem; }
+      .phase-head .when { color: var(--ink-3); font-size: .88rem; }
+      .play-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .play-list li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 16px 14px 46px; position: relative; font-size: .94rem; color: var(--ink-2); box-shadow: var(--shadow);
+      }
+      .play-list li::before {
+        content: attr(data-n); position: absolute; left: 14px; top: 13px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: .85rem; color: var(--blue);
+      }
+      .play-list li strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+      /* limitations */
+      .limit-list { counter-reset: lim; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .limit-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; font-size: .94rem; color: var(--ink-2); box-shadow: var(--shadow); }
+      .limit-item strong { color: var(--ink); }
+
+      footer { margin-top: 48px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      footer p { font-size: .85rem; color: var(--ink-3); max-width: 78ch; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+      .tbtn {
+        font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 10px; padding: 8px 14px; min-height: 38px;
+      }
+
+      @media (max-width: 860px) {
+        .stat-strip { grid-template-columns: repeat(2, 1fr); }
+        .case-grid { grid-template-columns: repeat(2, 1fr); }
+        .chart-grid, .pattern-grid, .lens-split, .exercise-grid { grid-template-columns: 1fr; }
+        .loop-flow { grid-template-columns: 1fr 1fr; }
+        .ex-cols { grid-template-columns: 1fr; }
+        .mitre-row, .hypo-row { grid-template-columns: 1fr; }
+        .srow { grid-template-columns: 108px 1fr 76px; }
+        .bar-row { grid-template-columns: 92px 1fr 46px; }
+      }
+      @media (max-width: 540px) {
+        .case-grid { grid-template-columns: 1fr; }
+        .stat-strip { grid-template-columns: 1fr 1fr; }
+        .loop-flow { grid-template-columns: 1fr; }
+        section { padding-top: 34px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="#overview">Overview</a>
+        <a href="#context">The numbers</a>
+        <a href="#cases">The 12 cases</a>
+        <a href="#red" class="nav-red">Red team</a>
+        <a href="#blue" class="nav-blue">Blue team</a>
+        <a href="#purple" class="nav-purple">Purple team</a>
+        <a href="#playbook" class="nav-blue">Playbook</a>
+        <a href="#limits">Limits &amp; unknowns</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="dateline">Study · Incidents first publicised 2025–2026 · Position as at 9 December 2026</p>
+        <h1>Australia&rsquo;s recent hacks, read <span class="r">red</span> vs <span class="b">blue</span> — then proved <span style="color:var(--purple)">purple</span></h1>
+        <p class="lede">Twelve of the most significant publicly reported breaches, ransomware incidents and data thefts affecting Australian organisations in 2025–26 — what the attackers did, why it worked, and the controls that would have changed the outcome. <strong>The headline finding: the biggest breaches were mostly not encryption-first ransomware against core systems.</strong> They were people, credentials, trusted platforms and data left in the wrong place. The purple section at the end turns each red–blue pairing into a joint exercise you can actually run and re-test.</p>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <div class="num">1,205</div>
+            <div class="lbl">Notifiable Data Breach notifications to the OAIC in calendar 2025 — the most since the scheme began in 2018, up 8% on 1,112 in 2024. 716 (59%) were malicious or criminal.</div>
+            <div class="src">Source: OAIC, 2025 NDB statistics</div>
+          </div>
+          <div class="stat">
+            <div class="num">15</div>
+            <div class="lbl">Breaches affecting more than 1 million people recorded by the OAIC in 2025–26 — up from just two the year before.</div>
+            <div class="src">Source: OAIC Annual Report 2025–26</div>
+          </div>
+          <div class="stat">
+            <div class="num">1,524</div>
+            <div class="lbl">Incidents the ASD&rsquo;s ACSC responded to in FY2025–26 (+20%). Ransomware incidents were flat at 139, but &ldquo;extensive&rdquo; ransomware incidents rose from 16 to 24.</div>
+            <div class="src">Source: ASD Annual Cyber Threat Report 2025–26</div>
+          </div>
+          <div class="stat">
+            <div class="num">225</div>
+            <div class="lbl">Health-sector breach notifications in 2025 — the top sector (19% of all notifications), ahead of finance on 157.</div>
+            <div class="src">Source: OAIC, 2025 NDB statistics</div>
+          </div>
+        </div>
+
+        <div class="lens-split">
+          <div class="lens-card red">
+            <h3>The red lens — what repeatedly worked</h3>
+            <p><strong>People and credentials beat exploits.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords from old breaches (super funds). One stolen employee credential reaching 280,000 customers&rsquo; data (iiNet). Where exploits appeared, they were ordinary: a stored XSS flaw, a Citrix environment, one under-resourced school.</p>
+          </div>
+          <div class="lens-card blue">
+            <h3>The blue lens — why defences missed it</h3>
+            <p><strong>The failures were configuration, process and scope — not missing tools.</strong> A default SaaS setting let any user approve a third-party app. MFA existed at transaction time but not at login. One account could query population-scale records. Production data sat in test systems, code libraries and retired files for years.</p>
+          </div>
+          <div class="lens-card purple">
+            <h3>The purple loop — prove it, don&rsquo;t just list it</h3>
+            <p><strong>Red and blue in the same room, at the same time.</strong> Red emulates a pattern from the cases below; blue watches live — not in a report weeks later — tunes the detection in the session, and red runs it again. Pass isn&rsquo;t &ldquo;were we breached?&rdquo; It&rsquo;s <strong>did the alert fire, how fast, and did the process stop it?</strong> That loop is what the <a href="#purple">purple team section</a> builds from Qantas, the super funds, Genea / Vic Ed and Origin.</p>
+          </div>
+        </div>
+
+        <div class="legend" id="overview">
+          <h3>How to read the evidence labels</h3>
+          <p>Attribution and access-path claims in breach reporting are routinely overstated. Every material claim in this study carries the strongest label the public record supports. Actor claims are never presented as facts, and five of the twelve cases were still developing on 9 December 2026.</p>
+          <div class="chips">
+            <span class="chip confirmed">Confirmed</span>
+            <span class="chip official">Official finding</span>
+            <span class="chip media">Media report</span>
+            <span class="chip actor">Actor claim</span>
+            <span class="chip unknown">Not disclosed</span>
+            <span class="chip developing">Developing</span>
+          </div>
+          <p style="margin-top:12px;margin-bottom:0;"><strong>Confirmed</strong> = stated by the organisation or regulator. <strong>Official finding</strong> = a regulator investigation (OAIC, OVIC). <strong>Media report</strong> = reputable reporting of documents or sources, not confirmed by the organisation. <strong>Actor claim</strong> = leak-site or forum assertion only. Counts are not comparable across cases — a &ldquo;database holding 14 million records&rdquo; is not the same measure as &ldquo;5.67 million records extracted&rdquo;; each case states which measure it uses.</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="context">
+      <div class="wrap">
+        <h2>The national picture</h2>
+        <p class="section-intro">Official totals frame the twelve cases below. Notifications hit a record in 2025, and the shape of harm shifted: fewer spray-and-encrypt ransomware events, more very large data-centric compromises. ASD&rsquo;s flat ransomware count (139) alongside rising &ldquo;extensive&rdquo; incidents (16 → 24) points the same way.</p>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>OAIC breach notifications</h3>
+            <p class="sub">Notifiable Data Breaches scheme, calendar years</p>
+            <div class="bar-row"><span class="bl">2024</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bv">1,112</span></div>
+            <div class="bar-row"><span class="bl">2025</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bv">1,205</span></div>
+            <p class="chart-note">59% of 2025 notifications (716) were malicious or criminal attacks. Source: OAIC media release on 2025 NDB statistics.</p>
+          </div>
+          <div class="chart-card">
+            <h3>Mega-breaches: over 1 million people affected</h3>
+            <p class="sub">Breaches recorded by the OAIC, financial years</p>
+            <div class="bar-row"><span class="bl">2024–25</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="bv">2</span></div>
+            <div class="bar-row"><span class="bl">2025–26</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bv">15</span></div>
+            <p class="chart-note">Source: OAIC Annual Report 2025–26, reported October 2026. Woolworths (December 2026) would join this list if its ~14-million-record database count is confirmed as affected individuals — at 9 December the impacted number was still being assessed.</p>
+          </div>
+        </div>
+
+        <div class="callout blue" style="margin-top:18px;">
+          <p><strong>The regulatory shift that matters:</strong> under Part 3 of the <em>Cyber Security Act 2024</em> (Cth), a reporting business entity (annual turnover ≥ A$3 million, or a SOCI critical-infrastructure responsible entity) that makes — or has made on its behalf — a ransomware or cyber-extortion payment must report it to ASD <strong>within 72 hours</strong>. The obligation commenced 30 May 2025, with an education-first phase to 31 December 2025 and compliance and enforcement from 1 January 2026. It is triggered by <em>payment</em>, not by a demand alone. <strong>No case in this study has a publicly confirmed payment</strong> — two involve claimant assertions of an agreement, which are labelled as such and must not be read as confirmed payments. ASD also launched the ASD Essentials series in October 2026, evolving the Essential Eight; the playbook below references both.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap">
+        <h2>The 12 cases</h2>
+        <p class="section-intro">Prioritised by scale, impact and quality of public reporting. Filter by the pattern that let the attacker in — several cases carry more than one. A comparator from 2024, MediSecure, is covered after the twelve because it still drives current law and policy.</p>
+
+        <div class="filterbar" role="group" aria-label="Filter cases by access pattern">
+          <span class="flabel">Filter by pattern:</span>
+          <button type="button" class="fbtn" data-filter="all" aria-pressed="true">All 12</button>
+          <button type="button" class="fbtn" data-filter="social" aria-pressed="false">Social engineering</button>
+          <button type="button" class="fbtn" data-filter="credential" aria-pressed="false">Credentials</button>
+          <button type="button" class="fbtn" data-filter="thirdparty" aria-pressed="false">Third-party / SaaS</button>
+          <button type="button" class="fbtn" data-filter="ransomware" aria-pressed="false">Ransomware / exfiltration</button>
+          <button type="button" class="fbtn" data-filter="misplaced" aria-pressed="false">Data in the wrong place</button>
+          <button type="button" class="fbtn" data-filter="webapp" aria-pressed="false">Web / edge flaw</button>
+        </div>
+        <p class="filter-count" id="filterCount">Showing all 12 cases</p>
+
+        <div class="case-grid" id="caseGrid">
+          <a class="case-card" href="#case-qantas" data-patterns="social thirdparty">
+            <div class="cc-top"><span class="cc-num">CASE 01</span><span class="chip official">Official finding</span></div>
+            <div><div class="sector">Aviation</div><h3>Qantas</h3></div>
+            <div class="scale">5.67m<small>customer records (~5.12m Australians)</small></div>
+            <p class="vector"><strong>Access:</strong> vishing of an overseas contact-centre agent, who authorised a malicious Salesforce connected app.</p>
+            <div class="cc-foot"><span class="chip actor">Data published Oct 2025</span></div>
+          </a>
+          <a class="case-card" href="#case-super" data-patterns="credential">
+            <div class="cc-top"><span class="cc-num">CASE 02</span><span class="chip confirmed">Confirmed</span></div>
+            <div><div class="sector">Finance · Superannuation</div><h3>Super funds</h3></div>
+            <div class="scale">~A$500k<small>lost by 4 AustralianSuper members; Rest ~8,000 members affected</small></div>
+            <p class="vector"><strong>Access:</strong> credential stuffing — logins using credentials stolen in earlier, unrelated breaches.</p>
+            <div class="cc-foot"><span class="chip unknown">No actor named</span></div>
+          </a>
+          <a class="case-card" href="#case-genea" data-patterns="ransomware webapp">
+            <div class="cc-top"><span class="cc-num">CASE 03</span><span class="chip media">Court order, via media</span></div>
+            <div><div class="sector">Health · IVF</div><h3>Genea</h3></div>
+            <div class="scale">~940 GB<small>exfiltrated, per court order as reported; people affected never disclosed</small></div>
+            <p class="vector"><strong>Access:</strong> Citrix environment, then file server, domain controller, backup program and the patient system.</p>
+            <div class="cc-foot"><span class="chip actor">Termite claimed it</span></div>
+          </a>
+          <a class="case-card" href="#case-iinet" data-patterns="credential">
+            <div class="cc-top"><span class="cc-num">CASE 04</span><span class="chip confirmed">Confirmed</span></div>
+            <div><div class="sector">Telecommunications</div><h3>iiNet / TPG Telecom</h3></div>
+            <div class="scale">~280,000<small>active email addresses, plus landlines, usernames and ~1,700 modem passwords</small></div>
+            <p class="vector"><strong>Access:</strong> stolen credentials of a single employee, into the order management system.</p>
+            <div class="cc-foot"><span class="chip unknown">No extortion reported</span></div>
+          </a>
+          <a class="case-card" href="#case-usyd" data-patterns="misplaced">
+            <div class="cc-top"><span class="cc-num">CASE 05</span><span class="chip confirmed">Confirmed</span></div>
+            <div><div class="sector">Education</div><h3>University of Sydney</h3></div>
+            <div class="scale">~27,500<small>current and former staff, affiliates, alumni and students</small></div>
+            <p class="vector"><strong>Access:</strong> vector not disclosed. Historical test files from 2010–2019 sat in an online code library.</p>
+            <div class="cc-foot"><span class="chip unknown">Vector not disclosed</span></div>
+          </a>
+          <a class="case-card" href="#case-viced" data-patterns="misplaced webapp">
+            <div class="cc-top"><span class="cc-num">CASE 06</span><span class="chip official">Official finding</span></div>
+            <div><div class="sector">Government · Education</div><h3>Victorian Dept of Education</h3></div>
+            <div class="scale">Every student<small>current government-school students, plus hundreds of thousands of former students</small></div>
+            <p class="vector"><strong>Access:</strong> compromise of one school&rsquo;s IT system, from there into the central student database (OVIC finding).</p>
+            <div class="cc-foot"><span class="chip official">OVIC: privacy interference</span></div>
+          </a>
+          <a class="case-card" href="#case-canvas" data-patterns="thirdparty webapp">
+            <div class="cc-top"><span class="cc-num">CASE 07</span><span class="chip media">Mechanism reported</span></div>
+            <div><div class="sector">Education SaaS · Global</div><h3>Instructure Canvas</h3></div>
+            <div class="scale">9,000+<small>institutions worldwide; 25 AU/NZ universities affected</small></div>
+            <p class="vector"><strong>Access:</strong> stored XSS, then a second XSS flaw plus an OAuth token bypass (reported, citing Instructure).</p>
+            <div class="cc-foot"><span class="chip actor">ShinyHunters claimed it</span></div>
+          </a>
+          <a class="case-card" href="#case-partnered" data-patterns="ransomware">
+            <div class="cc-top"><span class="cc-num">CASE 08</span><span class="chip confirmed">Org-confirmed core</span></div>
+            <div><div class="sector">Health · GP clinics</div><h3>Partnered Health</h3></div>
+            <div class="scale">21 clinics<small>patient count not disclosed</small></div>
+            <p class="vector"><strong>Access:</strong> not disclosed by the organisation. Actor claims of domain-controller access are unverified.</p>
+            <div class="cc-foot"><span class="chip actor">INC Ransom listing</span></div>
+          </a>
+          <a class="case-card" href="#case-origin" data-patterns="credential thirdparty">
+            <div class="cc-top"><span class="cc-num">CASE 09</span><span class="chip confirmed">Breach confirmed</span></div>
+            <div><div class="sector">Energy</div><h3>Origin Energy</h3></div>
+            <div class="scale">~900,000<small>current and former customers</small></div>
+            <p class="vector"><strong>Access:</strong> not confirmed by Origin. Media reported a link to an offshore call-centre worker&rsquo;s credentials.</p>
+            <div class="cc-foot"><span class="chip actor">Settlement claim unconfirmed</span></div>
+          </a>
+          <a class="case-card" href="#case-woolworths" data-patterns="ransomware">
+            <div class="cc-top"><span class="cc-num">CASE 10</span><span class="chip developing">Developing</span></div>
+            <div><div class="sector">Retail</div><h3>Woolworths Group</h3></div>
+            <div class="scale">~14m<small>records in the database accessed — number actually impacted still being assessed at 9 Dec</small></div>
+            <p class="vector"><strong>Access:</strong> not disclosed. A forum seller claims to be offering the data for sale.</p>
+            <div class="cc-foot"><span class="chip actor">&lsquo;KrimCo&rsquo; sale claim</span><span class="chip developing">2nd intrusion reported 8 Dec</span></div>
+          </a>
+          <a class="case-card" href="#case-auspost" data-patterns="thirdparty misplaced">
+            <div class="cc-top"><span class="cc-num">CASE 11</span><span class="chip developing">Developing</span></div>
+            <div><div class="sector">Postal / Logistics</div><h3>Australia Post</h3></div>
+            <div class="scale">~5m + 335,000<small>customers affected; current/former team members (official figure)</small></div>
+            <p class="vector"><strong>Access:</strong> not disclosed by the organisation. CEO/media: two pre-production API test environments and a payroll-remediation system.</p>
+            <div class="cc-foot"><span class="chip media">Systems detail via media</span></div>
+          </a>
+          <a class="case-card" href="#case-monash" data-patterns="social webapp">
+            <div class="cc-top"><span class="cc-num">CASE 12</span><span class="chip developing">Developing</span></div>
+            <div><div class="sector">Health · IVF + cluster</div><h3>Monash IVF &amp; Dec health cluster</h3></div>
+            <div class="scale">53 patients<small>confirmed with financial data affected at 8 Dec — a first subset, not a total</small></div>
+            <p class="vector"><strong>Access:</strong> successful social engineering into clinical audit files, plus a separate website vulnerability (organisation-confirmed).</p>
+            <div class="cc-foot"><span class="chip actor">2027 Dataleaks claims unconfirmed</span></div>
+          </a>
+        </div>
+
+        <div class="scale-chart">
+          <h3>Scale at a glance — read the labels, not just the bars</h3>
+          <p class="sub">Logarithmic scale. These figures measure different things (database size vs records extracted vs people affected) and are <strong>not directly comparable</strong> — see each case for what its number actually counts.</p>
+          <div class="srow"><span class="sl">Woolworths — database size</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="sv">~14.0m</span></div>
+          <div class="srow"><span class="sl">Qantas — records</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="sv">5.67m</span></div>
+          <div class="srow"><span class="sl">Australia Post — customers</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="sv">~5.0m</span></div>
+          <div class="srow"><span class="sl">Origin — customers</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="sv">~900k</span></div>
+          <div class="srow"><span class="sl">iiNet — email addresses</span><div class="bar-track"><div class="bar-fill" style="width:46%"></div></div><span class="sv">~280k</span></div>
+          <div class="srow"><span class="sl">Uni of Sydney — people</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="sv">~27.5k</span></div>
+          <p class="chart-note">Not charted: Genea and Partnered Health never disclosed a people count; Victorian Education covers every current government-school student plus hundreds of thousands of former students (no single total published); Canvas&rsquo;s Australian total was not disclosed; Monash IVF&rsquo;s total was unknown at 9 December.</p>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="tbtn" id="expandAll">Expand all case files</button>
+          <button type="button" class="tbtn" id="collapseAll">Collapse all</button>
+        </div>
+
+        <div id="caseDetails">
+        <details class="case-detail" id="case-qantas" data-patterns="social thirdparty" open>
+          <summary><span class="cd-num">01</span><h3>Qantas</h3><span class="cd-meta">Aviation · Jun–Oct 2025</span><span class="chip official">Official finding</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">28 Jun 2025</span>Social-engineering call</div>
+              <div class="tstep"><span class="td">30 Jun 2025</span>Unusual activity detected</div>
+              <div class="tstep"><span class="td">2 Jul 2025</span>ASX / public disclosure</div>
+              <div class="tstep"><span class="td">11–12 Oct 2025</span>Data published after ransom deadline</div>
+              <div class="tstep"><span class="td">16 Jul 2026</span>OAIC closes preliminary inquiries</div>
+            </div>
+            <h4>What happened</h4>
+            <p>About <strong>5.67 million customer records</strong> (~5.12 million Australians). Roughly 4 million records held name, email, phone and Frequent Flyer details; about 1.7 million additionally included address (1.3m), date of birth (1.1m), phone (900k), gender (400k) and meal preferences (10k). Per Qantas, <strong>not</strong> accessed: card, passport or financial data, passwords or PINs. Flights were not disrupted.</p>
+            <h4>Access path <span class="chip official">Official finding — OAIC</span></h4>
+            <p>A caller posing as &ldquo;Qantas IT help&rdquo; phoned an agent at an <strong>overseas contact centre run by a contracted provider</strong> and talked the agent through the Salesforce Connected App setup to <strong>link a modified version of Salesforce&rsquo;s own Data Loader, controlled by the attacker, as a trusted connected app</strong>. The attacker then ran <strong>bulk queries via the Salesforce API</strong>. No password was stolen and no MFA prompt was triggered, because the agent <em>legitimately authorised</em> the app. The OAIC identified a <strong>default Salesforce configuration allowing any end user to authorise a third-party app</strong> as the central vulnerability. This is the best-documented access path in the whole set — the anchor case for this study.</p>
+            <h4>Attribution</h4>
+            <p>Qantas named no group. Analyst and media reporting links the incident to the global <strong>ShinyHunters vishing campaign against Salesforce customers</strong>; the data was published by <strong>Scattered Lapsus$ Hunters</strong> (an alliance label used for actors linked to Scattered Spider / LAPSUS$ / ShinyHunters) after a ransom deadline passed. The FBI had warned days before disclosure that Scattered Spider-linked actors were targeting airlines — context, not attribution for Qantas. <strong>Leak publisher: confirmed</strong> by Qantas&rsquo;s 12 October statement. <strong>Original intruder identity: not officially confirmed.</strong></p>
+            <h4>Response &amp; regulator</h4>
+            <p>ACSC, OAIC and AFP notified; NSW Supreme Court interim injunction obtained — and the data was published anyway. Executive short-term bonuses were cut 15 percentage points. The OAIC closed its preliminary inquiries on 16 July 2026 <strong>without opening a Commissioner-initiated investigation</strong>, saying evidence did not indicate Qantas failed to take reasonable steps, while stressing its report makes <strong>no concluded findings</strong>, is not an endorsement, and complaints (including a Maurice Blackburn representative complaint) continue separately. Media framing of the outcome as &ldquo;unpunished&rdquo; is contested commentary, not the OAIC&rsquo;s wording.</p>
+            <div class="callout warn"><p><strong>Study note:</strong> an injunction is a legal tool, not a containment control. Qantas and Genea both obtained one; data was published in both cases.</p></div>
+            <p class="sources">Sources: OAIC detail via IDM (2026) — <a href="https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records" target="_blank" rel="noopener">idm.net.au</a> · Information Age (Jul 2026) — <a href="https://ia.acs.org.au/article/2026/qantas-goes-unpunished-for-staggering-data-breach.html?utm_source=chatgpt.com" target="_blank" rel="noopener">ia.acs.org.au</a> · Infosecurity Magazine (10 Jul 2025) — <a href="https://www.infosecurity-magazine.com/news/qantas-57m-data-breach/" target="_blank" rel="noopener">infosecurity-magazine.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-super" data-patterns="credential">
+          <summary><span class="cd-num">02</span><h3>Superannuation funds</h3><span class="cd-meta">Finance · Mar–Apr 2025</span><span class="chip confirmed">Confirmed</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">29–30 Mar 2025</span>Attack weekend (Rest portal activity)</div>
+              <div class="tstep"><span class="td">4 Apr 2025</span>Disclosed by multiple funds / ASFA</div>
+            </div>
+            <h4>What happened</h4>
+            <p>Coordinated logins across AustralianSuper, Rest, Hostplus, ART, Insignia and Cbus using <strong>credentials stolen in prior, unrelated breaches</strong>. <strong>AustralianSuper:</strong> ~600 member accounts accessed in fraud attempts; <strong>four members lost ~A$500,000 in total</strong> (the fund said it would remediate from reserves). <strong>Rest:</strong> ~8,000 members, limited personal data (first name, email, member number); portal shut down; <strong>no funds transferred</strong>. <strong>Insignia (Expand):</strong> ~100 accounts targeted, no financial impact found. Hostplus, ART and Cbus reported suspicious activity or precautionary locks with no losses reported at the time. A Reuters source put total breached accounts across the wave at <strong>over 20,000</strong> — a sourced media figure, not a fund-confirmed total.</p>
+            <h4>Why it worked</h4>
+            <p>Password reuse plus <strong>inconsistent MFA at login</strong>. Contemporary reporting (AFR via Information Age) noted AustralianSuper had MFA for some transactions but not for login, while Hostplus and Insignia mandated MFA at registration. That asymmetry — not malware — is the lesson.</p>
+            <h4>Attribution &amp; extortion</h4>
+            <p>No actor named; no extortion. This was direct account takeover and withdrawal fraud.</p>
+            <div class="callout warn"><p><strong>Weakly sourced claim — do not repeat as fact:</strong> some secondary reporting claims SMS 2FA was bypassed by SIM-swap or social engineering in this wave. That specific claim is weakly sourced and is not established for these incidents.</p></div>
+            <p class="sources">Sources: BleepingComputer (4 Apr 2025) — <a href="https://www.bleepingcomputer.com/news/security/australian-pension-funds-hit-by-wave-of-credential-stuffing-attacks/" target="_blank" rel="noopener">bleepingcomputer.com</a> · Information Age (Apr 2025) — <a href="https://ia.ACS.org.au/article/2025/superannuation-attack-an--industry-wake-up-call-.html" target="_blank" rel="noopener">ia.acs.org.au</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-genea" data-patterns="ransomware webapp">
+          <summary><span class="cd-num">03</span><h3>Genea</h3><span class="cd-meta">Health / IVF · Jan–Feb 2025</span><span class="chip media">Court order, via media</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">31 Jan 2025</span>Entry (per court order as reported)</div>
+              <div class="tstep"><span class="td">14 Feb 2025</span>Suspicious activity noticed; exfiltration</div>
+              <div class="tstep"><span class="td">19 Feb 2025</span>Disclosed</div>
+              <div class="tstep"><span class="td">26 Feb 2025</span>Data publication confirmed</div>
+            </div>
+            <h4>What happened</h4>
+            <p>The patient management system (BabySentry) was compromised: names, contacts, date of birth, Medicare and private health insurance details, medical history, diagnoses and treatments, medications, pathology and diagnostic results, doctors&rsquo; notes, appointments and emergency contacts. Per Genea, no evidence financial data was taken. The MyGenea app and phone lines were disrupted for days. <strong>The number of people affected was never publicly disclosed by Genea.</strong></p>
+            <h4>Access path <span class="chip media">Media report of a court order</span></h4>
+            <p>TechCrunch and BleepingComputer, citing the redacted injunction court order, report entry via <strong>Genea&rsquo;s Citrix environment on 31 January</strong>, then access to the <strong>primary file server, domain controller, backup program and BabySentry</strong>, with <strong>~940.7 GB exfiltrated on 14 February to a DigitalOcean server</strong>. Genea itself did not publish those technical details — they are &ldquo;per court order as reported&rdquo;, not Genea-confirmed. Whether a specific Citrix vulnerability was exploited is <strong>not established</strong> in these sources.</p>
+            <h4>Attribution</h4>
+            <p><span class="chip actor">Actor claim</span> <strong>Termite</strong> claimed the attack on its leak site (~700 GB claimed — note the discrepancy with the 940.7 GB court-order figure) and published data. Genea did not attribute. Termite has been assessed by analysts as a Babuk-derived operation — an analyst assessment, not official attribution.</p>
+            <h4>Response</h4>
+            <p>OAIC and ACSC engaged, AFP investigating, court injunction obtained (data published regardless), staged patient notifications through March.</p>
+            <p class="sources">Sources: BleepingComputer (Feb 2025) — <a href="http://www.bleepingcomputer.com/news/security/australian-ivf-giant-genea-breached-by-termite-ransomware-gang/" target="_blank" rel="noopener">bleepingcomputer.com</a> · TechCrunch (26 Feb 2025) — <a href="https://techcrunch.com/2025/02/26/hackers-publish-sensitive-patient-data-allegedly-stolen-from-australian-ivf-provider-genea/" target="_blank" rel="noopener">techcrunch.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-iinet" data-patterns="credential">
+          <summary><span class="cd-num">04</span><h3>iiNet / TPG Telecom</h3><span class="cd-meta">Telco · Aug 2025</span><span class="chip confirmed">Confirmed</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">Sat 16 Aug 2025</span>Confirmed and contained</div>
+              <div class="tstep"><span class="td">19 Aug 2025</span>ASX disclosure</div>
+            </div>
+            <h4>What happened</h4>
+            <p>Unauthorised access confined, per TPG, to the <strong>iiNet order management system</strong> (NBN and service orders): <strong>~280,000 active email addresses, ~20,000 active landline numbers, ~10,000 usernames with street addresses and phone numbers, ~1,700 modem set-up passwords</strong>, plus unspecified inactive emails and numbers. No ID documents, card or banking data were held in that system.</p>
+            <h4>Access path <span class="chip confirmed">Confirmed by TPG</span></h4>
+            <p>&ldquo;Stolen account credentials from an employee&rdquo; — singular. How they were stolen (phishing, infostealer, reuse) was <strong>not disclosed</strong>. The control failure is the reach of one credential into a system holding data on hundreds of thousands, with no additional barrier evident in public reporting — that phrasing matters: public reporting does not prove MFA was absent.</p>
+            <h4>Response</h4>
+            <p>Access removed the same day, external experts engaged, OAIC/ACSC and other authorities notified, customers contacted, an injunction later reported. No actor named; no extortion reported.</p>
+            <p class="sources">Sources: Infosecurity Magazine (19 Aug 2025) — <a href="https://www.infosecurity-magazine.com/news/aussie-isp-iinet-breach-280000/" target="_blank" rel="noopener">infosecurity-magazine.com</a> · AAP (19 Aug 2025) — <a href="https://aapnews.aap.com.au/news/iinet-hacked-customers-emails-phone-numbers-exposed" target="_blank" rel="noopener">aapnews.aap.com.au</a> · The Register (20 Aug 2025) — <a href="https://www.theregister.com/2025/08/20/tpg_telecom_iinet_breach/" target="_blank" rel="noopener">theregister.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-usyd" data-patterns="misplaced">
+          <summary><span class="cd-num">05</span><h3>University of Sydney</h3><span class="cd-meta">Education · Dec 2025</span><span class="chip confirmed">Confirmed</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">Week before 18 Dec 2025</span>University alerted</div>
+              <div class="tstep"><span class="td">18 Dec 2025</span>Disclosed</div>
+            </div>
+            <h4>What happened</h4>
+            <p>About <strong>27,500 people</strong>: ~10,000 current and ~12,500 former staff and affiliates (as at 4 September 2018), ~5,000 alumni and students, and 6 supporters. Unauthorised access to an <strong>online IT code library</strong> used for code storage and development. It contained <strong>historical data files, mostly test extracts from 2010–2019</strong>, including a retired-system file with staff name, date of birth, phone, home address and job title and dates. Files were accessed and downloaded; the university said (December 2025) there was no evidence of publication or misuse, and no other systems were affected. The datasets were removed from the library.</p>
+            <h4>Access path <span class="chip unknown">Not disclosed</span></h4>
+            <p>The vector was not disclosed. A SpiderLabs/OSINT suggestion that this was a GitHub repository compromised via supply chain or account compromise is <strong>speculation and is excluded as fact</strong>. The confirmed failure is data governance: real personal data retained for years in a developer environment.</p>
+            <p class="sources">Sources: BleepingComputer (18 Dec 2025) — <a href="https://www.bleepingcomputer.com/news/security/university-of-sydney-suffers-data-breach-exposing-student-and-staff-info/" target="_blank" rel="noopener">bleepingcomputer.com</a> · SecurityWeek (19 Dec 2025) — <a href="https://www.securityweek.com/university-of-sydney-data-breach-affects-27000-individuals/amp/" target="_blank" rel="noopener">securityweek.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-viced" data-patterns="misplaced webapp">
+          <summary><span class="cd-num">06</span><h3>Victorian Department of Education</h3><span class="cd-meta">Government / Education · Jan 2026</span><span class="chip official">Official finding — OVIC</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">7 Jan 2026</span>Department notifies OVIC</div>
+              <div class="tstep"><span class="td">14–16 Jan 2026</span>Public disclosure</div>
+              <div class="tstep"><span class="td">Oct 2026</span>OVIC investigation report</div>
+              <div class="tstep"><span class="td">31 Dec 2026</span>Deadline: Essential Eight alignment plan</div>
+            </div>
+            <h4>What happened</h4>
+            <p>A database holding <strong>every current government-school student&rsquo;s</strong> first and last name, school, year level, school email and <strong>encrypted password</strong> — plus the same for <strong>hundreds of thousands of former students</strong> — was accessed and copied. No date of birth, home address or phone data was in the set. All student passwords were reset. No evidence at disclosure of public release.</p>
+            <h4>Access path <span class="chip official">Official finding — OVIC</span></h4>
+            <p>The attacker <strong>compromised the IT system of one school</strong> and from there accessed the central student information. OVIC found the Department <strong>interfered with students&rsquo; privacy: security controls inconsistent with IPP 4.1 and records management inconsistent with IPP 4.2</strong> (Victorian Privacy and Data Protection Act 2014). It recommended improvements to vulnerability detection, patching, security policy and practice and records management — including developing, by 31 December 2026, a plan to align with <strong>ACSC Essential Eight</strong> vulnerability timeframes, and an archive policy for inactive student records. The Department accepted stronger measures were required.</p>
+            <div class="callout blue"><p><strong>Why this case matters:</strong> a documented <strong>federated-edge → central-asset</strong> failure — 1,500+ schools, the weakest school as the entry point — compounded by <strong>retention of inactive accounts</strong>. The former-student records should not have been there in that form. Together with Qantas, this is one of only two regulator post-mortems in the set detailed enough to build controls from.</p></div>
+            <p class="sources">Sources: OVIC investigation page (updated 7 Oct 2026) — <a href="https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/" target="_blank" rel="noopener">ovic.vic.gov.au</a> · OVIC report PDF (Oct 2026) — <a href="https://ovic.vic.gov.au/wp-content/uploads/2026/10/20261005-Investigation-report-DE-Student-Information-Breach.pdf" target="_blank" rel="noopener">ovic.vic.gov.au (PDF)</a> · Department notice — <a href="https://www.vic.gov.au/cyber-incident-impacting-victorian-government-schools" target="_blank" rel="noopener">vic.gov.au</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-canvas" data-patterns="thirdparty webapp">
+          <summary><span class="cd-num">07</span><h3>Instructure Canvas</h3><span class="cd-meta">Education SaaS, global · Apr–May 2026</span><span class="chip media">Mechanism reported</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">25 Apr 2026</span>Instructure becomes aware</div>
+              <div class="tstep"><span class="td">29 Apr 2026</span>Actor detected; contained 2 May</div>
+              <div class="tstep"><span class="td">1 May 2026</span>Vendor disclosure</div>
+              <div class="tstep"><span class="td">6 May 2026</span>Australian universities notify</div>
+              <div class="tstep"><span class="td">7 May 2026</span>Ransom note on ~300 login pages</div>
+              <div class="tstep"><span class="td">11–12 May 2026</span>Agreement &amp; deletion claimed</div>
+            </div>
+            <h4>What happened</h4>
+            <p>One vendor, <strong>more than 9,000 institutions worldwide</strong>. Data: names, institutional emails, student ID numbers and usernames, course names and <strong>messages between users</strong>. Per Instructure, no evidence of passwords, dates of birth, government IDs or financial data. In Australia: the University of Canberra said <strong>25 AU/NZ universities</strong> were affected; Queensland said QLearn/Canvas users — <strong>state-school students and staff since 2020</strong> — had name, email and school location exposed. No Australian total was disclosed.</p>
+            <p><span class="chip actor">Actor claim</span> ShinyHunters claimed <strong>275 million users, 3.65 TB and &ldquo;billions of messages&rdquo;</strong> — unverified, and materially larger than the vendor-confirmed categories.</p>
+            <h4>Second access <span class="chip media">Reported, citing Instructure</span></h4>
+            <p>On 7 May the attacker returned via a <strong>second stored cross-site scripting (XSS) flaw in the discussions feature</strong>, circumventing the first fix via the <strong>OAuth flow to generate a token</strong>, then used <strong>custom themes/CSS to place a ransom note on the login pages of ~300 organisations</strong>, with a 12 May deadline. Instructure said it detected and disabled this within about 10 minutes and found no evidence of data taken on 7 May; Canvas went into maintenance mode on 8 May and was restored by 10 May. The detailed XSS/OAuth reconstruction comes via a university student-project analysis citing Instructure — treat the mechanism as <strong>reported</strong>, not as a primary forensic report.</p>
+            <div class="callout warn"><p><strong>Settlement claim — handle with care:</strong> on 11–12 May, Instructure told customers it had <strong>reached an agreement with the actor and been given evidence copies were deleted</strong>; universities relayed this. Whether any <strong>payment</strong> was made, by whom, and whether a Cyber Security Act 2024 payment report was therefore required is <strong>not publicly established</strong>. This study does not state that Instructure paid a ransom — only what was said.</p></div>
+            <p class="sources">Sources: Information Age (May 2026) — <a href="https://ia.acs.org.au/article/2026/australian-unis-reassure-victims-after-major-hack.html" target="_blank" rel="noopener">ia.acs.org.au</a> · Case tracker synthesis — <a href="https://cybersecurityhunter.com/instructure-canvas-data-breach-may-2026/" target="_blank" rel="noopener">cybersecurityhunter.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-partnered" data-patterns="ransomware">
+          <summary><span class="cd-num">08</span><h3>Partnered Health</h3><span class="cd-meta">Health / GP clinics · Jun–Jul 2026</span><span class="chip confirmed">Org-confirmed core</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">23 Jun 2026</span>Organisation learns of access</div>
+              <div class="tstep"><span class="td">15–16 Jul 2026</span>Public statement</div>
+              <div class="tstep"><span class="td">31 Jul 2026</span>Update: 11 files published by actor</div>
+            </div>
+            <h4>What happened <span class="chip confirmed">Confirmed by organisation</span></h4>
+            <p>Personal and health information was <strong>taken</strong> from clinics in its national network — <strong>21 clinics</strong> named in reporting of its statement (early reporting said 16 confirmed, with more under investigation). Data may include name, date of birth, address, contacts, <strong>Medicare, private health insurance, concession and DVA card details, consultation notes, referral letters, pathology and diagnostic results</strong>. Patient count not disclosed. Partnered Health reported to ACSC, OAIC and law enforcement, worked with Services Australia, obtained a <strong>NSW Supreme Court interim injunction</strong>, and said in its 31 July update that the actor had <strong>published 11 files</strong> and it was reviewing their authenticity. Bupa had announced on 18 June 2026 it had agreed to acquire Partnered Health — context for impact, not a cause.</p>
+            <h4>Access path <span class="chip unknown">Not disclosed</span></h4>
+            <p>Not disclosed by the organisation.</p>
+            <div class="callout warn"><p><strong>Actor claims — do not elevate:</strong> a leak-site listing attributed to <strong>INC Ransom</strong> claims 3.2 TB, 2.3 million files, 21 servers including 9 domain controllers and central SQL/medical servers, and data from 1999–2026. <strong>None of that architecture or volume detail is confirmed by Partnered Health</strong>, which explicitly warned actor claims &ldquo;should not be assumed to be accurate&rdquo;. It stands in this study only as an example of unverifiable leak-site specificity.</p></div>
+            <p class="sources">Sources: Partnered Health support page (org statement, updated 31 Jul 2026) — <a href="http://www.partneredhealth.com.au/support" target="_blank" rel="noopener">partneredhealth.com.au</a> · Healthcare IT News (Jul 2026) — <a href="https://www.healthcareitnews.com/news/anz/personal-info-stolen-21-australian-clinics" target="_blank" rel="noopener">healthcareitnews.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-origin" data-patterns="credential thirdparty">
+          <summary><span class="cd-num">09</span><h3>Origin Energy</h3><span class="cd-meta">Energy · Jul 2026</span><span class="chip confirmed">Breach confirmed</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">2 Jul 2026</span>Origin aware of a possible breach</div>
+              <div class="tstep"><span class="td">22 Jul 2026</span>Access confirmed; notifications begin</div>
+              <div class="tstep"><span class="td">14 Oct 2026</span>AGM update</div>
+            </div>
+            <h4>What happened <span class="chip confirmed">Confirmed by Origin</span></h4>
+            <p>About <strong>900,000 current and former customers</strong>: name, address, date of birth, phone and account information. For most, payment data was only <strong>partial</strong> (last 4 card digits, BSB, last 3 bank digits). Later confirmed: <strong>~60 customers&rsquo; full bank account numbers, ~100 customers&rsquo; ID document numbers, ~15,000 customers&rsquo; government concession/program numbers</strong>. Twelve months of credit and identity monitoring was offered. Executive incentives were cut (CEO −A$357,000; other executives −A$607,000 collectively, per annual-report reporting). Origin said at the AGM there was <strong>no evidence of publication on the internet or dark web to date, with the risk remaining</strong>.</p>
+            <h4>The 20-day gap</h4>
+            <p>Origin became aware of a <strong>possible</strong> breach on 2 July and initially assessed the threat as not credible (it said it saw no personal data). After media reporting and new information, it confirmed unauthorised access and began notifying customers on <strong>22 July</strong> — a 20-day gap that drew public criticism. This is the study&rsquo;s clearest <em>credibility-triage</em> failure: not a tooling failure, but the absence of a pre-committed escalation threshold for a claimant with a data sample.</p>
+            <h4>Access path <span class="chip media">Media report — not confirmed</span></h4>
+            <p><strong>Not confirmed by Origin.</strong> The <em>Australian Financial Review</em> reported investigators linked the incident to a <strong>former Manila-based employee of Accenture</strong> (which helps Origin operate call centres) whose credentials were allegedly used; the claimant reportedly said Origin wrongly accused and sacked an employee. Accenture did not comment in the sources; Origin did not confirm this. It is presented here only as media reporting.</p>
+            <div class="callout warn"><p><strong>Settlement — directly conflicting accounts:</strong> a person claiming to be the hacker, claiming ~2 million records (Origin supports ~900,000), told <em>The Australian</em>: &ldquo;we already settled everything with Origin Energy privately and no data will be leaked.&rdquo; <strong>Origin did not confirm any agreement</strong>; a CSIDB summary records Origin as denying an agreement. Conclusion: a settlement or payment is an <strong>unconfirmed claimant assertion, contradicted / not confirmed by the company</strong> — and if a payment <em>had</em> been made by a reporting entity, the 72-hour Cyber Security Act report would have been triggered. No public record establishes either.</p></div>
+            <p class="sources">Sources: Information Age (2026) — <a href="https://ia.acs.org.au/article/2026/origin-energy-reveals-full-bank-account-numbers-exposed.html" target="_blank" rel="noopener">ia.acs.org.au</a> · AAP (28 Jul 2026) — <a href="https://aapnews.aap.com.au/news/nearly-a-million-customers-caught-in-origin-data-breach" target="_blank" rel="noopener">aapnews.aap.com.au</a> · Information Age (claimant) — <a href="https://ia.acs.org.au/article/2026/hacker-claims-deal-struck-with-origin-over-data-breach.html" target="_blank" rel="noopener">ia.acs.org.au</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-woolworths" data-patterns="ransomware">
+          <summary><span class="cd-num">10</span><h3>Woolworths Group</h3><span class="cd-meta">Retail · Dec 2026</span><span class="chip developing">Developing</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">Night of 3 Dec 2026</span>Unusual activity detected (media report)</div>
+              <div class="tstep"><span class="td">4 Dec 2026</span>Unauthorised access disclosed (media release + ASX)</div>
+              <div class="tstep"><span class="td">7 Dec 2026</span>Claimed data sample found online, unverified</div>
+              <div class="tstep"><span class="td">8 Dec 2026</span>Second suspected intrusion reported</div>
+            </div>
+            <h4>What happened <span class="chip confirmed">Confirmed by Woolworths</span></h4>
+            <p>Cyber criminals accessed a <strong>customer database containing ~14 million Australian member/customer records</strong>. Data accessed: first name and surname, <strong>date of birth, address, email, phone, Everyday Rewards card number</strong>. <strong>Not affected, per Woolworths:</strong> card information, bank details, passwords; the CEO added no transaction histories or government ID documents; New Zealand customers were not affected. <strong>&ldquo;14 million&rdquo; is the size of the database, not a confirmed affected-person count</strong> — the number actually impacted was still being assessed at disclosure. Everyday Rewards app and website access was restricted as a precaution; the database was contained and kept offline; stores and online shopping continued. ACSC and OAIC notified; a NSW Police Cybercrime Squad investigation was reported.</p>
+            <h4>Access path <span class="chip unknown">Not disclosed</span></h4>
+            <p>Not disclosed.</p>
+            <h4>Extortion / sale claim</h4>
+            <p>The CEO said <strong>no ransom demand had been received</strong> (4 December). On 7 December, Woolworths said it had found a <strong>sample of data claimed to relate to its customers published online, not yet verified</strong>. Media (ABC/AFR/Guardian via trade press) reported a forum seller <strong>&ldquo;KrimCo&rdquo; offering 10.3 million records / 93 GB for US$100,000–200,000</strong> — <span class="chip actor">Actor / seller claim only</span>.</p>
+            <div class="callout warn"><p><strong>Second incident — 8 December:</strong> Reuters&rsquo; updated factbox reports Woolworths <strong>temporarily shut online shopping and loyalty programs after suspected intrusions across additional systems — described as a second incident after 4 December</strong>. As of 9 December this is a one-line wire summary with no Woolworths technical detail in the source set. It is flagged as developing here; the two incidents are <strong>not</strong> merged, and no common actor is assumed.</p></div>
+            <p class="sources">Sources: Woolworths ASX announcement (4 Dec 2026) — <a href="https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf" target="_blank" rel="noopener">announcements.asx.com.au (PDF)</a> · BleepingComputer (4 Dec 2026) — <a href="https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/" target="_blank" rel="noopener">bleepingcomputer.com</a> · RetailBiz, KrimCo reporting (8 Dec 2026) — <a href="https://www.retailbiz.com.au/latest-news/woolies-restricts-rewards-program-access-as-dark-web-exposure-probe-continues/" target="_blank" rel="noopener">retailbiz.com.au</a> · Reuters factbox, updated 8 Dec, via SRN — <a href="https://srnnews.com/factbox-australian-cyber-breaches-mount-in-2026/" target="_blank" rel="noopener">srnnews.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-auspost" data-patterns="thirdparty misplaced">
+          <summary><span class="cd-num">11</span><h3>Australia Post</h3><span class="cd-meta">Postal / logistics, government-owned · Dec 2026</span><span class="chip developing">Developing</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">4 Dec 2026</span>Incident identified</div>
+              <div class="tstep"><span class="td">8 Dec 2026</span>Organisation statement; notifications begin</div>
+              <div class="tstep"><span class="td">9 Dec 2026</span>CEO press conference (media reporting)</div>
+            </div>
+            <h4>What happened <span class="chip confirmed">Confirmed by Australia Post</span></h4>
+            <p>Unauthorised access to customer and team-member data; <strong>contained; no impact on operations, products or services</strong>. <strong>~5 million customers: name, address and email only</strong>, per the official statement. <strong>335,000 current/former team members:</strong> personal and contact details including phone, address and date of birth, plus employment information including, <strong>in some instances, salary information and superannuation fund name</strong>. <strong>No banking/card details or ID documents</strong> (TFN, passport, licence). OAIC notified; authorities and regulators reported to.</p>
+            <div class="callout warn"><p><strong>Numbers note:</strong> Information Age reported the CEO notifying <strong>~388,000</strong> team members/subcontractors, and AAP summarised similar figures. The <strong>335,000 figure is the organisation&rsquo;s own statement</strong>; the higher figure appears to include subcontractors (whose date of birth, gender, AusPost ID, work/personal email and phone were listed in reporting). This study quotes 335,000 as the official figure and footnotes the discrepancy rather than silently choosing the larger number.</p></div>
+            <h4>Access path <span class="chip media">Media report of CEO remarks</span></h4>
+            <p>Not disclosed in the official statement. At a 9 December press conference, CEO Paul Graham said the affected systems were <strong>two pre-production test environments used for customers to test APIs, and a payroll system used for payroll remediation/software changes</strong>, and that <strong>core systems were not impacted</strong>; no ransom demand had been received; the source was not yet identified. That detail is media reporting of the CEO&rsquo;s remarks (Information Age/AAP), not yet an Australia Post technical advisory — but if accurate, it is the third case in this set (with the University of Sydney and Victorian Education retention) where <strong>non-production or legacy systems held production-scale personal data</strong>.</p>
+            <p class="sources">Sources: Australia Post statement (8 Dec 2026) — <a href="https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident?utm_source=miragenews&utm_medium=miragenews&utm_campaign=news" target="_blank" rel="noopener">newsroom.auspost.com.au</a> · Information Age (9 Dec 2026) — <a href="https://ia.acs.org.au/article/2026/data-of-5m-australians-taken-in-auspost-breach.html" target="_blank" rel="noopener">ia.acs.org.au</a> · AAP (9 Dec 2026) — <a href="https://aapnews.aap.com.au/news/australia-post-hack-exposes-data-of-5-million-customers" target="_blank" rel="noopener">aapnews.aap.com.au</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-monash" data-patterns="social webapp">
+          <summary><span class="cd-num">12</span><h3>Monash IVF + the December 2026 health cluster</h3><span class="cd-meta">Health · Dec 2026</span><span class="chip developing">Developing · Contested</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <div class="timeline">
+              <div class="tstep"><span class="td">1 Dec 2026</span>Regis incident; Monash access identified 1–2 Dec</div>
+              <div class="tstep"><span class="td">3 Dec 2026</span>Cabrini discloses; Monash trading halt</div>
+              <div class="tstep"><span class="td">4 Dec 2026</span>Monash and Regis ASX disclosures</div>
+              <div class="tstep"><span class="td">7 Dec 2026</span>2027 Dataleaks lists 8+ health providers</div>
+              <div class="tstep"><span class="td">8 Dec 2026</span>Monash update: 53 patients confirmed</div>
+            </div>
+            <h4>Monash IVF — access path <span class="chip confirmed">Confirmed by Monash IVF</span></h4>
+            <p>Unusually specific for day four, Monash confirmed <strong>two separate pathways</strong>: (1) <strong>successful social engineering</strong> → clinical auditing files (separate from the main patient management, lab and treatment systems); and (2) <strong>separate access via a website vulnerability</strong> → website-enquiry information, from general enquiries to initial treatment-related communications. Whether the same actor used both is <strong>not stated</strong>.</p>
+            <h4>Monash IVF — data</h4>
+            <p>Health and treatment information was <strong>accessed and copied</strong> for some individuals; it may include names, contacts, date of birth, <strong>Medicare/government identifiers</strong>, and bank/financial details for some. At 8 December, <strong>53 patients were confirmed with financial information affected</strong> (mainly bank account, a few card details) — a <em>first confirmed subset</em>, not a total. No evidence at 8 December of publication or ongoing access; clinics, labs and day hospitals operating normally; stored embryos, eggs and sperm unaffected — the cryo tanks are not internet-connected, a good segmentation data point. OAIC and ACSC notified.</p>
+            <h4>The wider cluster — keep it separate from Monash</h4>
+            <ul>
+              <li><strong>Regis Healthcare (aged care, ASX):</strong> incident <strong>1 December 2026, identified almost immediately</strong>; ASX disclosure 4 December: &ldquo;some limited employee, resident and visitor data&rdquo; impacted; investigation had <strong>not</strong> found impact on resident clinical information, ID documents, government identifiers or financial information; care unaffected; ACSC/OAIC/law enforcement informed. Vector and count <strong>not disclosed</strong>.</li>
+              <li><strong>Cabrini Health:</strong> &ldquo;malicious cyber security incident&rdquo; disclosed 3 December; 8 December update: unauthorised access to <strong>a single administrative staff member&rsquo;s account</strong>, contained and secured; compromised information &ldquo;appears mainly administrative and business information&rdquo;; <strong>no impact on clinical systems or patient care</strong>; it is reviewing &ldquo;online references by a third party&rdquo;.</li>
+              <li><strong>Estia Health:</strong> confirmed to Cyber Daily it is responding to an incident in which an external party gained unauthorised access; ACSC and OAIC notified; services and care unaffected.</li>
+            </ul>
+            <div class="callout warn"><p><strong>Actor-claim overlay — not a confirmed campaign:</strong> a new group calling itself <strong>2027 Dataleaks</strong> (first posts 6 December, clearnet leak site, <strong>no encryption claimed</strong>) listed <strong>8 Australian healthcare providers on 7 December</strong> (ForHealth, Everlight Radiology, Latrobe Community Health, Albury Wodonga Health, 4Cyte Pathology, Regis, Mind Australia, Cabrini) plus Estia, with highly specific row-count claims (e.g. Cabrini ~89,000 patient-encounter rows for each of FY18/FY19). BreachNews and Cyber Daily note the group is days old, has no track record, and <strong>no named provider has confirmed its claims</strong>. The claims may reflect a common supplier, a data aggregator, exaggeration, or unrelated incidents bundled for effect — public reporting does not establish a common cause. <strong>This study does not present this as a single campaign.</strong></p></div>
+            <p class="sources">Sources: Monash IVF statement (8 Dec 2026) — <a href="https://www.monashivfgroup.com.au/statement-from-monash-ivf/" target="_blank" rel="noopener">monashivfgroup.com.au</a> · ASX announcement (4 Dec 2026) — <a href="https://asx.api.cmfyapp.com/asx-research/1.0/file/2924-03170827-2A1714804&v=undefined" target="_blank" rel="noopener">asx.api.cmfyapp.com</a> · iTnews (Dec 2026) — <a href="https://www.itnews.com.au/news/monash-ivf-says-hackers-used-social-engineering-to-copy-patient-data-630868" target="_blank" rel="noopener">itnews.com.au</a> · Cyber Daily (Dec 2026) — <a href="https://www.cyberdaily.au/security/14553-exclusive-estia-health-regis-healthcare-investigating-data-breaches-as-cyber-extortionist-lists-8-aussie-healthcare-providers" target="_blank" rel="noopener">cyberdaily.au</a> · BreachNews (7–8 Dec 2026) — <a href="https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/" target="_blank" rel="noopener">breachnews.com</a></p>
+          </div>
+        </details>
+
+        <details class="case-detail" id="case-medisecure">
+          <summary><span class="cd-num">+</span><h3>Comparator: MediSecure (2024)</h3><span class="cd-meta">Health · Apr–May 2024 — outside the 2025–26 window</span><span class="chip confirmed">Confirmed</span><span class="cd-toggle">Case file</span></summary>
+          <div class="cd-body">
+            <p>Included only because it still drives current law and policy. Ransomware encryption of a database server; <strong>6.5 TB; ~12.9 million people</strong> (prescription data from March 2019 to November 2023); the dataset was offered for <strong>US$50,000</strong> by a forum user. The company entered <strong>voluntary administration in June 2024</strong> and could not identify specific affected individuals. It is the clearest Australian example of breach → corporate failure, and of retention of a huge legacy dataset by a provider that had already lost the government contract.</p>
+            <p class="sources">Source: BleepingComputer — <a href="https://www.bleepingcomputer.com/news/security/medisecure-ransomware-gang-stole-data-of-129-million-people/" target="_blank" rel="noopener">bleepingcomputer.com</a></p>
+          </div>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="red">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge red">RED TEAM</span><h2>What repeatedly worked — and why</h2></div>
+        <p class="section-intro">Defensive, educational analysis only, at the level of published technique reporting. Nothing here goes beyond what the sources above publish.</p>
+
+        <h3 style="margin-top:22px;">R1 · Initial access: people and credentials beat exploits</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card red-top">
+            <h3>Vishing &amp; helpdesk social engineering</h3>
+            <p>Offshore and outsourced contact centres are high-volume, helpfulness-incentivised, and can hold broad CRM access. The attacker needs fluent English and a plausible internal story, not a zero-day. Qantas required <strong>no stolen password and bypassed no MFA</strong> — the victim <em>authorised</em> the malicious app. ASD&rsquo;s 2025–26 report describes helpdesk password-reset and MFA-token attacks generally.</p>
+            <p class="cases-line"><strong>Cases:</strong> Qantas (OAIC-documented) · Monash IVF (organisation-confirmed, form unspecified)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Credential stuffing &amp; reuse</h3>
+            <p>Credentials from <em>earlier</em> breaches — the Optus/Medibank/Latitude era — are a permanent ammunition stock. Any large Australian consumer login without phishing-resistant MFA <em>at login</em> is testable at scale.</p>
+            <p class="cases-line"><strong>Cases:</strong> Super funds (confirmed)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>A single stolen credential</h3>
+            <p>Legacy, order and audit systems often sit outside the SSO, MFA and EDR hardening applied to &ldquo;core&rdquo; systems — yet aggregate population-scale data. One credential was enough, three separate times.</p>
+            <p class="cases-line"><strong>Cases:</strong> iiNet (confirmed) · Cabrini (one admin account, confirmed) · Origin (media-reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Third-party &amp; SaaS compromise</h3>
+            <p>The Australian organisation inherits the vendor&rsquo;s patching, defaults and support-desk risk. Contracts and ISO 27001 attestation (Qantas&rsquo;s provider) did not prevent a default-configuration plus human failure.</p>
+            <p class="cases-line"><strong>Cases:</strong> Qantas provider · Canvas (vendor XSS) · Australia Post test/API environments (reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Edge &amp; remote-access entry</h3>
+            <p>Health and legacy estates run internet-facing remote access. Once inside, Genea reporting shows classic progression to file server, domain controller, backup and the line-of-business application.</p>
+            <p class="cases-line"><strong>Cases:</strong> Genea — Citrix (court order as reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Web application flaws</h3>
+            <p>Custom web, enquiry and discussion features are less hardened than core platforms. Canvas shows a <em>second flaw of the same class</em> surviving the first fix.</p>
+            <p class="cases-line"><strong>Cases:</strong> Canvas stored XSS ×2 (reported) · Monash IVF website vulnerability (existence confirmed, no detail)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Weak federated edge</h3>
+            <p>A federation of 1,500+ sites is only as strong as its least-resourced school — while the asset behind it, the central database, is population-scale.</p>
+            <p class="cases-line"><strong>Cases:</strong> Victorian Education — one school (OVIC finding)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Production data in the wrong place</h3>
+            <p>Not an entry technique but a blast-radius multiplier: real personal data in code libraries, test environments and retained inactive records turned modest intrusions into population-scale breaches.</p>
+            <p class="cases-line"><strong>Cases:</strong> Uni of Sydney · Victorian Education · Australia Post (reported)</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px;">R2 · Privilege, collection &amp; exfiltration — where documented</h3>
+        <p class="section-intro">Qantas: an authorised connected app running <strong>bulk API queries</strong> — legitimate tool, legitimate API, malicious destination; the hardest pattern to distinguish from business use without allow-listing and baselines. Genea: domain controller and backup access implies privilege escalation, with ~940 GB staged out to attacker cloud storage over roughly two weeks of presence (31 January – 14 February). Canvas: OAuth token generation to regain and extend access. Partnered Health&rsquo;s actor claims describe multi-server/SQL collection — <strong>unverified</strong>. In most other cases (iiNet, Uni Sydney, Vic Ed, Woolworths, AusPost, Origin, Monash) <strong>public reporting stops at &ldquo;accessed/copied&rdquo;</strong> — dwell time, staging, egress channel and tooling are simply not published, and this study does not fill those gaps with generic ransomware playbooks.</p>
+
+        <h3 style="margin-top:28px;">R3 · Extortion has diversified away from encryption</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card red-top"><h3>Pure data extortion, deadline publication</h3><p>Steal, threaten, publish on deadline. <strong>Qantas, Genea.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Sale instead of ransom</h3><p>The dataset is listed for outright sale rather than ransomed back. <strong>Woolworths forum claim; MediSecure&rsquo;s US$50,000 listing in 2024.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Claimed private settlement / deletion</h3><p>Cheap for a claimant to assert, hard for the public to verify, reputationally useful either way. <strong>Canvas, Origin</strong> — with very different organisational responses.</p></div>
+          <div class="pattern-card red-top"><h3>Mass simultaneous listing, no encryption</h3><p>Many victims listed at once with no encryption claim. <strong>2027 Dataleaks, December 2026.</strong></p></div>
+          <div class="pattern-card red-top"><h3>No extortion at all</h3><p>The intrusion itself was the monetisation, or no demand is reported. <strong>Super-fund fraud, iiNet, Uni Sydney, Vic Ed.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Defacement as leverage</h3><p>A ransom note placed on ~300 organisations&rsquo; login pages via custom themes — extortion as public embarrassment at platform scale. <strong>Canvas, 7 May 2026.</strong></p></div>
+        </div>
+
+        <h3 style="margin-top:28px;">R4 · Sector pattern</h3>
+        <p class="section-intro"><strong>Health</strong> is #1 by OAIC notification volume and dominates the severe-sensitivity cases (Genea, Partnered Health, Monash, the December cluster) — fragmented providers, legacy clinical and audit files, high blackmail sensitivity. <strong>Retail/loyalty and postal</strong> databases are #1 by record count (Woolworths, AusPost, Qantas) — identity-graph data (name + address + DOB + phone + email) whose main downstream harm is <strong>convincing scams and phishing</strong>, which every organisation&rsquo;s statement now warns about. <strong>Education</strong> is #1 by institution count, via shared platforms (Canvas, Vic Ed).</p>
+
+        <h3 style="margin-top:28px;">MITRE ATT&amp;CK-style summary — only where evidence supports a mapping</h3>
+        <p class="section-intro">A blank means <em>insufficient public evidence</em> — not &ldquo;did not happen&rdquo;. The blanks are themselves a finding of this study.</p>
+        <div class="mitre">
+          <div class="mitre-row"><div class="mt">Phishing — voice (vishing) / impersonation<span class="code">T1566 · T1656</span></div><div class="mc"><span class="hit">Qantas</span> (OAIC) · <span class="hit">Monash IVF</span> (organisation) — social engineering</div></div>
+          <div class="mitre-row"><div class="mt">Valid accounts / credential stuffing<span class="code">T1078 · T1110.004</span></div><div class="mc"><span class="hit">Super funds</span> (stuffing, confirmed) · <span class="hit">iiNet</span> (stolen credential) · <span class="partial">Origin — media-reported only</span></div></div>
+          <div class="mitre-row"><div class="mt">Exploit public-facing application<span class="code">T1190</span></div><div class="mc"><span class="hit">Canvas</span> (XSS, reported) · <span class="hit">Monash IVF</span> (website vulnerability, detail not disclosed) · <span class="partial">Genea — Citrix, court-order report</span> · <span class="partial">Vic Ed — one school, detail not disclosed</span></div></div>
+          <div class="mitre-row"><div class="mt">Supply chain / trusted relationship<span class="code">T1199 · T1195</span></div><div class="mc"><span class="hit">Qantas</span> (contracted provider) · <span class="hit">Canvas</span> (vendor) · <span class="partial">Origin — provider, media</span> · <span class="partial">AusPost — test environments, reported</span></div></div>
+          <div class="mitre-row"><div class="mt">OAuth connected app / token abuse<span class="code">T1550 · T1098</span></div><div class="mc"><span class="hit">Qantas</span> (connected app) · <span class="hit">Canvas</span> (OAuth token, reported)</div></div>
+          <div class="mitre-row"><div class="mt">Privilege escalation / domain controller compromise<span class="code">T1068 · T1003 (general)</span></div><div class="mc"><span class="hit">Genea</span> (DC accessed, reported) · <span class="partial">Partnered Health — actor claim only</span></div></div>
+          <div class="mitre-row"><div class="mt">Collection from local systems / central databases<span class="code">T1005 · T1213</span></div><div class="mc"><span class="hit">All twelve cases</span> — CRM, account data, patient systems, order systems, code-repo files, student DB, LMS data, clinic data, customer databases, test/payroll systems, audit files</div></div>
+          <div class="mitre-row"><div class="mt">Exfiltration via web / API / cloud<span class="code">T1567 · T1048</span></div><div class="mc"><span class="hit">Qantas</span> (bulk API) · <span class="hit">Genea</span> (~940 GB to cloud, reported) · <span class="hit">iiNet</span> (&ldquo;extracted&rdquo; per TPG) · <span class="hit">Uni Sydney</span> (downloaded) · <span class="hit">Vic Ed</span> (copied) · <span class="hit">Partnered Health</span> (taken; 11 files published) · <span class="hit">Monash</span> (copied) · <span class="partial">Woolworths — sample claimed</span> · super funds: fraud, not exfiltration-led</div></div>
+          <div class="mitre-row"><div class="mt">Data encrypted for impact<span class="code">T1486</span></div><div class="mc">Confirmed in the <span class="hit">MediSecure</span> comparator (database server). <span class="partial">Genea — ransomware, encryption scope not disclosed. Partnered Health — group is ransomware, encryption not disclosed.</span> Absent or unreported across the rest of the set.</div></div>
+          <div class="mitre-row"><div class="mt">Defacement / extortion note<span class="code">T1491</span></div><div class="mc"><span class="hit">Canvas</span> — ransom note on ~300 organisations&rsquo; login pages</div></div>
+          <div class="mitre-row"><div class="mt">Financial theft<span class="code">T1657</span></div><div class="mc"><span class="hit">Super funds</span> — ~A$500,000 across four accounts</div></div>
+        </div>
+        <p class="mitre-legend">Solid case names = supported by an organisation or regulator statement, or strong reporting as labelled in the case file. Amber = partial, media-reported or actor-claimed only.</p>
+      </div>
+    </section>
+
+    <section id="blue">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge blue">BLUE TEAM</span><h2>Why controls failed — and what would have changed the outcome</h2></div>
+        <p class="section-intro">Per-pattern controls, drawn from the documented failures. One correction this study insists on: phishing-resistant MFA helps account takeover, but would <strong>not by itself have stopped Qantas</strong>, because the agent authorised the app. Studies that prescribe &ldquo;MFA&rdquo; for Qantas are wrong.</p>
+
+        <div class="pattern-grid">
+          <div class="pattern-card blue-top">
+            <h3>Helpdesk &amp; vishing — Qantas, Monash</h3>
+            <p>The failure was <em>process</em>, not awareness training alone. Callback to a number on file and manager approval for any change to connected apps, MFA or data tools; a hard rule that IT never asks staff to authorise apps by phone; <strong>SaaS admin policy disabling user-consented OAuth/connected apps by default (admin-only allow-list)</strong> — the OAIC&rsquo;s &ldquo;default configuration&rdquo; finding makes this the #1 concrete fix in this study. Add SaaS event monitoring for new connected-app grants plus bulk API query volume alerts.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Credential stuffing — super funds</h3>
+            <p><strong>MFA at login, not just at transaction</strong>; breached-password screening (k-anonymity lists); rate-limiting and bot management; device and behavioural anomaly detection; step-up verification for withdrawals and bank-detail changes; withdrawal cooling-off periods. Detection worked unevenly: Rest&rsquo;s portal shutdown limited its loss to zero, while AustralianSuper&rsquo;s four accounts show transaction monitoring must be tied to login-risk signals.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Single credential &amp; legacy systems — iiNet, Cabrini, Origin (reported)</h3>
+            <p>SSO and phishing-resistant MFA on <em>every</em> system holding personal data, including order, audit and admin systems; <strong>least-privilege scoping so one account cannot query or export population-scale records</strong>; just-in-time admin; alerting on first-time bulk search or export; rapid credential revocation runbooks — TPG did revoke the same day, and that part worked.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Third-party &amp; SaaS — Qantas provider, Canvas, AusPost APIs</h3>
+            <p>Vendor security must be <strong>evidence, not attestation</strong>: contractual right to verify SaaS tenant configuration (OAuth consent, API scopes); vendor patch SLAs by severity; sub-processor and call-centre controls tested by <strong>simulated vishing</strong>; concentration-risk planning (what happens if the LMS or CRM for a whole sector is down — Canvas took global maintenance mode during assessment periods); and exit/offline fallbacks. For APIs and test environments: <strong>no production data in pre-prod</strong>, tokenised or synthetic test data, separate credentials, expiry of test tenants.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Data in the wrong place — Uni Sydney, Vic Ed, AusPost (reported)</h3>
+            <p>Data discovery and classification sweeps of <strong>code repos, test systems, retired systems and audit-file shares</strong>; automated secret/PII scanning in repos; <strong>retention and deletion enforcement</strong> (Vic Ed&rsquo;s inactive students; Uni Sydney&rsquo;s 2010–2019 test files; MediSecure&rsquo;s post-contract dataset). OVIC&rsquo;s IPP 4.2 records finding is the legal hook: <strong>retention <em>is</em> a security control</strong>.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Edge, remote access &amp; ransomware — Genea</h3>
+            <p>Patch internet-facing Citrix and edge devices within ASD timeframes; MFA and conditional access on remote access; <strong>segment patient systems and backups from the general file/DC estate</strong>; immutable, offline backups with the backup platform itself access-controlled and monitored (Genea reporting says the backup program was reached); EDR on servers and domain controllers; and <strong>egress alerting on large transfers to consumer cloud storage</strong> — ~940 GB should be a detection, not a court-order discovery.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Federated estates — Vic Ed</h3>
+            <p>Central minimum standards plus centrally provided patching and vulnerability scanning for every school; network segmentation so a school compromise cannot reach the central student database; centralised logging — a school cannot run a SOC, so the department must.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Web applications — Canvas, Monash</h3>
+            <p>Secure SDLC with <strong>class-wide remediation</strong> — fixing one XSS instance and missing the same class elsewhere is the Canvas lesson; WAF and virtual patching; bug bounty and responsible disclosure; pre-agreed vendor incident-notification timelines in contracts.</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Detection delay &amp; triage failure — Origin</h3>
+            <p>Origin&rsquo;s 2 → 22 July gap was a <em>credibility-triage</em> failure, not a tooling failure. A claimant with a data sample must trigger a <strong>pre-committed escalation threshold</strong> — sample verification within days, a regulator-ready holding statement, a customer-notification decision point — regardless of initial scepticism. Contrast Rest (immediate shutdown), Regis (&ldquo;identified almost immediately&rdquo;), Woolworths (overnight detection → next-day disclosure) and AusPost (4 December identification → 8 December notification).</p>
+          </div>
+          <div class="pattern-card blue-top">
+            <h3>Extortion readiness — all cases</h3>
+            <p>Pre-decided payment governance: who can authorise, legal and sanctions checks, insurer and law-enforcement engagement, and the <strong>Cyber Security Act 72-hour payment-reporting clock built into the IR plan</strong> (with the A$3 million threshold test). Pre-draft the &ldquo;we will not confirm negotiations&rdquo; line — Origin and Canvas show improvised positions create contradictory public records. Treat injunctions as a <em>harm-reduction</em> step that may deter republication by legitimate parties, with <strong>no expectation they stop the actor</strong> (Qantas, Genea).</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:30px;">What worked — fairness to the blue teams in the record</h3>
+        <p class="section-intro">Rest&rsquo;s fast portal shutdown (zero funds lost). TPG&rsquo;s same-day revocation. Qantas&rsquo;s containment and notification speed — a factor in the OAIC&rsquo;s decision. Woolworths taking the database offline and restricting Rewards despite the commercial cost. Monash IVF&rsquo;s day-4 specificity about pathways. Regis&rsquo;s near-immediate identification claim. And OVIC and the OAIC publishing detailed post-incident findings at all — Australia now has two regulator post-mortems (Qantas, Vic Ed) detailed enough to build controls from, which is rarer internationally.</p>
+      </div>
+    </section>
+
+    <section id="purple">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge purple">PURPLE TEAM</span><h2>Prove the controls fire — don&rsquo;t just own them</h2></div>
+        <p class="section-intro">Purple teaming isn&rsquo;t brand new — the term has been in use since the mid-2010s. What&rsquo;s newer is treating it as a <strong>formal, continuous function</strong> rather than a one-off red exercise followed by a blue report. It adds no new threat intel to this study. What it adds is the missing loop: the red–blue pairings above become <strong>testable exercises, run jointly, with a detection tuned in the same session and then re-tested</strong>. The output stops being &ldquo;here&rsquo;s a P0 playbook&rdquo; and becomes &ldquo;here&rsquo;s how you prove the P0 playbook actually fires in your estate.&rdquo;</p>
+
+        <div class="loop-flow" aria-label="The purple loop">
+          <div class="loop-step"><span class="ls-num">STEP 1</span><h3>Emulate</h3><p>Red replays one documented pattern — a call, a login run, a movement path — at the level the public record supports. No invented tooling.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 2</span><h3>Observe live</h3><p>Blue watches in real time: consoles, SaaS audit logs, helpdesk recordings. No handover report weeks later.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 3</span><h3>Tune in session</h3><p>The gap is fixed while both sides are still there — a consent policy, an alert threshold, a callback step.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 4</span><h3>Re-test</h3><p>Red runs the same pattern again. The exercise only passes when the tuned control fires on the second run.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 5</span><h3>Own the fix</h3><p>A named owner, a date, and a scheduled repeat. Without this step, purple degenerates into theatre.</p></div>
+        </div>
+        <p class="chart-note" style="margin-top:10px;">How to run each exercise below: agree the pass metrics <em>before</em> red starts, use synthetic or consented test accounts and data wherever the real pattern touched customer records, and record time-to-detect and time-to-stop — not just detected / not detected.</p>
+
+        <h3 style="margin-top:28px;">Four exercises built directly from the cases</h3>
+        <p class="section-intro">Each one tests a <em>chain</em>, not a single control — because every major case in this study was a chain: a person plus a default, a login plus a withdrawal right, an edge plus an unsegmented core.</p>
+
+        <div class="exercise-grid">
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 01 · TECHNICAL + PROCESS</span><span class="chip official">From Case 01</span></div>
+            <h3>The Qantas exercise — the helpful authorisation</h3>
+            <p class="ex-source"><strong>Built from:</strong> Qantas — vishing of an overseas contact-centre agent who authorised a malicious Salesforce Data Loader connected app; bulk API exfiltration followed. OAIC finding: a default configuration let any end user authorise a third-party app.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>A scripted call to a test helpdesk / contact-centre queue: &ldquo;IT&rdquo; asks the agent to authorise a connected app to &ldquo;fix a sync issue&rdquo;, then runs <strong>bulk API queries</strong> from the newly consented app against a test Salesforce tenant.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p>The <strong>consent grant event</strong> itself, the identity and publisher of the new connected app, and the <strong>query-volume anomaly</strong> that follows — while a supervisor listens for whether the callback SOP is invoked at all.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Was the authorisation <em>stopped by process</em> (callback to a number on file + manager approval), not just logged?</li><li>Time from consent grant to alert, and from alert to app revocation.</li><li>Did the bulk-query alert fire on volume alone, without knowing the exercise was running?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> switch the tenant to admin-only app allow-listing, re-run the identical call and query pattern, and confirm the agent <em>cannot</em> consent even if they try. If MFA is your only planned fix, this exercise will falsify it — Qantas needed no password and triggered no MFA prompt, because the agent legitimately authorised the app.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 02 · TECHNICAL</span><span class="chip confirmed">From Case 02</span></div>
+            <h3>The super-funds exercise — the reused-password chain</h3>
+            <p class="ex-source"><strong>Built from:</strong> Super funds, Mar–Apr 2025 — credential stuffing with passwords from earlier, unrelated breaches. AustralianSuper: ~600 accounts probed, 4 members lost ~A$500,000 in total. Rest: ~8,000 members, no funds transferred after a fast portal shutdown.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>A controlled credential-stuffing run against test accounts using <strong>known breached passwords</strong> (from a breached-password corpus, never real member credentials), followed by a simulated bank-detail change and withdrawal attempt on any account that gets in.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p><strong>Login MFA coverage</strong> (at login, not only at transaction), breached-password screening hits, rate-limit / bot signals, and whether <strong>login-risk feeds transaction step-up</strong> — a risky login should raise the bar for the withdrawal that follows.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Share of test logins with breached passwords blocked or challenged at login.</li><li>Did withdrawal step-up and any cooling-off trigger on a flagged login?</li><li>Time from stuffing-pattern detection to portal-level mitigation (the Rest move).</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> close the login-MFA gap on the accounts that got through, add any breached passwords that were missed to screening, and re-run the same list. The lesson to prove is the asymmetry the funds showed: MFA at transaction time alone did not close the chain.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 03 · TECHNICAL</span><span class="chip media">From Cases 03 + 06</span></div>
+            <h3>The edge-to-core exercise — one weak entry, one central asset</h3>
+            <p class="ex-source"><strong>Built from:</strong> Genea — entry via the Citrix environment (per court order as reported), then file server, domain controller, backup program and patient system, with ~940 GB exfiltrated; and Victorian Education — one school&rsquo;s IT system compromised, then the central student database (OVIC finding).</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>Authorised entry at the edge (remote-access gateway or a single low-maturity site), then an attempted path toward the <strong>domain controller / central database</strong> and a staged <strong>large egress transfer to consumer cloud storage</strong> using synthetic data.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p><strong>Segmentation enforcement</strong> between edge / site and core, EDR on servers and DCs, backup-platform access alerts, and <strong>egress alerting</strong> — the question this exercise exists to answer is whether a Genea-scale transfer would page anyone.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Was lateral movement blocked by segmentation, or only observed after the fact?</li><li>At what transfer volume did egress alerting fire — and did it page, or just log?</li><li>Could the backup platform be reached from the compromised segment at all?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> tighten the one segment or rule that let the path through, re-run the same movement and transfer, and confirm the alert fires early enough to stop the staging — not after the synthetic dataset has left.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 04 · TABLETOP</span><span class="chip confirmed">From Case 09</span></div>
+            <h3>The Origin exercise — the claimant at the door</h3>
+            <p class="ex-source"><strong>Built from:</strong> Origin Energy — aware of a possible breach on 2 July 2026, initially assessed as not credible; unauthorised access confirmed and notifications begun on 22 July. No technical intrusion is emulated here — the failure was triage, not tooling.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>The <strong>claimant</strong>, not the intruder: a facilitator delivers a plausible data sample and a media deadline, then applies time pressure and partial, contradictory follow-ups — including a &ldquo;we&rsquo;ve settled privately&rdquo; line no one has agreed to.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p>Its own process: who owns <strong>sample verification</strong>, when legal, comms and the executive are pulled in, and whether a <strong>regulator-ready holding line</strong> exists before the facts are settled.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Hours to a verified / not-verified call on the sample (Origin&rsquo;s gap was 20 days).</li><li>Was the pre-committed escalation threshold hit automatically, regardless of initial scepticism?</li><li>Was the public line consistent — no improvised position on negotiation or payment?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> write the threshold that was missing — sample + deadline = automatic escalation — add the Cyber Security Act 72-hour payment-reporting clock to the run sheet, and replay the final hour with the new rule in place.</p>
+          </article>
+        </div>
+
+        <h3 style="margin-top:30px;">Give the MITRE table a second life — as hypotheses</h3>
+        <p class="section-intro">In the red section, each ● in the ATT&amp;CK summary is a retrospective claim: <em>this happened</em>. Purple re-reads the same table as a set of hypotheses about your own estate — <em>we think we would detect this</em> — and an exercise either confirms or falsifies each one. A hypothesis that has never been exercised is an assumption, however good the control looks on paper.</p>
+        <div class="hypo-list">
+          <div class="hypo-row"><div class="ht">Vishing → OAuth abuse<span class="code">T1566 / T1656 → T1550 / T1098</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;We detect a new connected-app consent and the bulk queries that follow it.&rdquo; <em>Tested by:</em> Exercise 01. Qantas and Canvas both support the pattern; neither organisation&rsquo;s public record suggests the consent itself was the alert.</div></div>
+          <div class="hypo-row"><div class="ht">Credential stuffing → financial theft<span class="code">T1110.004 / T1078 → T1657</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;Login risk changes what a session is allowed to do next.&rdquo; <em>Tested by:</em> Exercise 02. The super-funds wave is the falsification case where login and transaction controls were not joined up.</div></div>
+          <div class="hypo-row"><div class="ht">Edge entry → collection → cloud exfiltration<span class="code">T1190 → T1005 / T1213 → T1567 / T1048</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;A very large transfer to consumer cloud storage pages a human.&rdquo; <em>Tested by:</em> Exercise 03. Genea&rsquo;s ~940 GB (per court order as reported) is the benchmark the hypothesis has to survive.</div></div>
+          <div class="hypo-row"><div class="ht">Single credential → population-scale collection<span class="code">T1078 → T1213</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;No single non-admin account can search or export at population scale without an alert.&rdquo; <em>Tested by:</em> a scoped variant of Exercise 03 against the order / audit / admin system of your choice — iiNet (~280,000 emails from one employee credential) and Cabrini (one admin account) are the source cases.</div></div>
+        </div>
+
+        <h3 style="margin-top:30px;">Running purple without turning it into theatre</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card purple-top">
+            <h3>Who needs to be in the room</h3>
+            <p>The red operator, the blue responder who would actually take the page, the <strong>control owner</strong> who can change the policy or rule during the session (SaaS admin, identity, network), and — for the Origin exercise — legal and comms. If the person who can fix the control isn&rsquo;t present, you&rsquo;ve scheduled a demonstration, not an exercise.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>Cadence that fits these patterns</h3>
+            <p>Run the Qantas and super-funds exercises <strong>whenever the underlying surface changes</strong> — a new SaaS tenant, a new contact-centre provider, a login or MFA change — and on a regular rotation otherwise. Edge-to-core and claimant tabletop exercises suit a quarterly-to-half-yearly rhythm for a mid-to-large organisation. Small teams should borrow the tabletop and the consent-policy test first; they are the cheapest and they cover the two best-documented patterns in this study.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>What purple cannot do</h3>
+            <p>It adds <strong>no new threat intel</strong> — every exercise above is built from incidents that already happened to someone else. It is resource-heavy if run as full adversary emulation, and it proves only the patterns you chose to test, in the estate as it stood that day. A passed exercise is evidence about that chain, not a general assurance.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>The ownership rule</h3>
+            <p>Every falsified hypothesis leaves with a <strong>named owner and a re-test date</strong> recorded alongside the playbook item it belongs to (below). Purple that ends with applause and a slide deck — and no changed consent policy, alert or SOP — is the failure mode the method was invented to replace.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="background:var(--purple-soft);margin-top:18px;">
+          <p><strong>For the sectors that dominate these cases</strong> — health, finance and education — the difference purple makes is concrete: Genea, Partnered Health and Monash all held sensitive clinical data behind chains that had never been exercised end-to-end in public view; the super funds had the controls but not the join between login and withdrawal. Having a control and <em>knowing it fires, in minutes, under a realistic attempt</em> are different states. Purple is how you move from the first to the second — and the playbook that follows is the list of hypotheses to start with.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playbook">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge blue">PLAYBOOK</span><h2>Prioritised playbook for a typical Australian mid-to-large organisation</h2></div>
+        <p class="section-intro">Aligned to the Essential Eight / ASD Essentials, the Cyber Security Act 2024 and the Privacy Act / Notifiable Data Breaches scheme. Ordered by how directly each step blocks a pattern documented above. Read each item as a purple hypothesis as well: the <a href="#purple">purple section</a> shows how to prove it fires — items 1, 2, 3, 7 and 10 map directly onto Exercises 01–04.</p>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-tag">P0</span><h3>Next 30 days</h3><span class="when">Cheap — blocks the documented patterns</span></div>
+          <ol class="play-list">
+            <li data-n="1"><strong>Kill user-consented app authorisation.</strong> Disable user-consented third-party/OAuth app authorisation in Microsoft 365, Google, Salesforce and other SaaS; inventory and review every existing connected app and API token.</li>
+            <li data-n="2"><strong>MFA at login, everywhere.</strong> Enforce MFA at <em>login</em> everywhere; start passkey/FIDO2 rollout for admins, helpdesk, finance and anyone with bulk-export rights. Screen passwords against breached lists; force reset on match.</li>
+            <li data-n="3"><strong>Helpdesk identity-proofing SOP.</strong> No password, MFA or app changes on an inbound call alone; callback plus manager approval; log and audit every reset.</li>
+            <li data-n="4"><strong>Find production data outside production.</strong> Scan code repos, test/pre-prod, file shares and retired systems; delete or tokenise; set retention rules with owners.</li>
+            <li data-n="5"><strong>Patch the IR plan.</strong> Add ASD/ACSC and OAIC notification steps, the <strong>72-hour ransomware-payment report (Cyber Security Act Pt 3)</strong>, a claimant-sample triage threshold, and pre-approved holding statements.</li>
+          </ol>
+        </div>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-tag">P1</span><h3>90 days</h3><span class="when">Essential Eight Maturity Level 2 trajectory · ASD Essentials Phase 1 — identity &amp; boundary services</span></div>
+          <ol class="play-list">
+            <li data-n="6"><strong>Patch the edge fast.</strong> Patch edge, remote-access and internet-facing systems within 48 hours for known-exploited vulnerabilities (ASD/OVIC expectation); remove or isolate legacy technology (an ASD 2025–26 priority).</li>
+            <li data-n="7"><strong>EDR and logging that can see bulk theft.</strong> EDR on servers and domain controllers; centralised, tamper-resistant logging with <strong>bulk-export, bulk-API-query and large-egress alerts</strong> tuned per SaaS and database.</li>
+            <li data-n="8"><strong>Segment the blast radius.</strong> Segment patient, student and customer databases, backups, test and production, and school/site networks from central systems; immutable, tested backups — a restore test, not a backup-success report.</li>
+            <li data-n="9"><strong>Evidence-based third-party checks.</strong> A third-party register with evidence-based checks for any supplier touching personal data or running a helpdesk; simulated vishing and configuration verification, not questionnaire-only assurance.</li>
+            <li data-n="10"><strong>Tabletop the scenarios that actually happened.</strong> Exercise the Qantas scenario (vishing → SaaS exfiltration, no malware) and the Origin scenario (unverified claimant, media deadline) — most IR plans only rehearse encryption.</li>
+          </ol>
+        </div>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-tag">P2</span><h3>12 months</h3><span class="when">Structural reduction of breach scale</span></div>
+          <ol class="play-list">
+            <li data-n="11"><strong>Collect less.</strong> DLP and egress controls plus a data-minimisation program — Woolworths, AusPost and Qantas harm scales with the fields retained; privacy-by-design review of loyalty and CRM data holdings.</li>
+            <li data-n="12"><strong>Report blast radius to the board.</strong> Continuous vulnerability management aligned to Essential Eight/Essentials, with board reporting on <em>mega-breach blast radius</em> — records reachable by one account, one vendor or one school — as a standing metric.</li>
+            <li data-n="13"><strong>Disclosure readiness.</strong> NDB assessment workflow; ASX continuous-disclosure coordination where listed; credit-monitoring and ID-support vendor on retainer; executive-remuneration and governance consequences pre-agreed — Qantas and Origin both cut bonuses after the fact.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <div class="wrap">
+        <h2>Limits &amp; unknowns — what public reporting does not tell us</h2>
+        <p class="section-intro">A study is only as honest as its gaps. These are stated plainly so nothing in the case files above is read as more certain than it is.</p>
+        <div class="limit-list">
+          <div class="limit-item"><strong>1 · No public forensic reports exist for 10 of the 12 cases.</strong> Dwell time, persistence, lateral movement, staging, egress tooling and whether encryption occurred are undisclosed for iiNet, Uni Sydney, Vic Ed (beyond OVIC), Partnered Health, Origin, Woolworths, AusPost, Monash and Regis/Cabrini. The ATT&amp;CK summary&rsquo;s blanks are the honest finding.</div>
+          <div class="limit-item"><strong>2 · Payments are publicly unknowable.</strong> No case has a confirmed ransomware or extortion payment. Canvas (&ldquo;agreement… data deleted&rdquo;) and Origin (claimant &ldquo;settled privately&rdquo; vs company non-confirmation) cannot be resolved from public sources, and Cyber Security Act payment reports to ASD are not published. Payment rates must not be estimated from these cases.</div>
+          <div class="limit-item"><strong>3 · Actor attribution is mostly claims.</strong> Only Qantas has a confirmed <em>publisher</em>, and Genea and Canvas have named <em>claimants</em> corroborated by data publication. &ldquo;Scattered Spider / ShinyHunters / Scattered Lapsus$ Hunters&rdquo; are fluid alliance and cluster labels, not stable organisations; 2027 Dataleaks may be a rebrand, an aggregator or a fabrication — it was five days old at writing.</div>
+          <div class="limit-item"><strong>4 · Counts are not comparable.</strong> &ldquo;Records in a database&rdquo; (Woolworths 14m), &ldquo;records extracted&rdquo; (Qantas 5.67m), &ldquo;people affected&rdquo; (AusPost 5m), &ldquo;accounts targeted&rdquo; (super funds) and actor row-counts (2027 Dataleaks) measure different things; several totals (Genea, Partnered Health, Monash, Canvas-AU) were never disclosed.</div>
+          <div class="limit-item"><strong>5 · The December 2026 cases will change.</strong> Woolworths (including the reported second intrusion), AusPost, Monash, Regis/Cabrini/Estia and the 2027 Dataleaks claims were 1–5 days old on 9 December 2026. Expect revised counts, vectors and possibly linkage findings. Every claim from these cases is date-stamped in this study.</div>
+          <div class="limit-item"><strong>6 · Survivor and disclosure bias.</strong> This is a study of <em>disclosed</em> incidents. OAIC and ASD totals show most incidents are small and many are never public; the mega-breach skew here reflects the selection criteria, not the typical Australian incident.</div>
+          <div class="limit-item"><strong>7 · Regulatory outcomes lag years.</strong> The OAIC&rsquo;s Qantas decision took ~12 months and made no concluded findings; Medibank/Optus-era proceedings remain the enforcement reference points, and Australian Clinical Labs&rsquo; A$5.8 million penalty (October 2025, for a 2022 breach) shows penalties, when they come, arrive long after the incident. A case&rsquo;s legal outcome cannot be inferred from its first-year reporting.</div>
+        </div>
+
+        <h3 style="margin-top:28px;">Open questions — could not be verified from public sources</h3>
+        <div class="limit-list">
+          <div class="limit-item">Any ransomware payment in any case; the terms of the Canvas &ldquo;agreement&rdquo;; the Origin claimant&rsquo;s settlement claim (contradicted / not confirmed by Origin).</div>
+          <div class="limit-item">Origin&rsquo;s Accenture/Manila access path — single-source media reporting; neither company confirmed it.</div>
+          <div class="limit-item">The Canvas XSS/OAuth mechanism from a primary Instructure forensic post — the mechanism is &ldquo;reported&rdquo; via secondary analysis citing Instructure.</div>
+          <div class="limit-item">Partnered Health actor claims (3.2 TB, domain controllers, 1999–2026 span) — leak-site only.</div>
+          <div class="limit-item">2027 Dataleaks&rsquo; data claims for all 8+ health providers — no provider confirmation as of 9 December 2026.</div>
+          <div class="limit-item">Australia Post test-environment detail from an Australia Post technical statement (media reporting of CEO remarks only), and the AusPost staff-total discrepancy (335,000 official vs ~388,000 in press-conference reporting).</div>
+          <div class="limit-item">Woolworths&rsquo; second intrusion (8 December) — wire-summary only; the KrimCo sample&rsquo;s authenticity was unverified at Woolworths&rsquo;s 7 December update.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>About this study.</strong> Built from publicly reported incidents first publicised in 2025–2026, position as at 9 December 2026. Primary and official sources were prioritised throughout: the OAIC&rsquo;s July 2026 Qantas report (via IDM and Information Age reporting), the OVIC investigation page and report (October 2026), organisation statements from Qantas, TPG, Woolworths, Australia Post, Monash IVF and Partnered Health, the Home Affairs ransomware-payment-reporting factsheet (<a href="https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf" target="_blank" rel="noopener">homeaffairs.gov.au</a>), the ASD Annual Cyber Threat Report 2025–26 (<a href="https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/australian-cyber-threat-landscape/cybercriminals" target="_blank" rel="noopener">cyber.gov.au</a>) and the OAIC&rsquo;s 2025 NDB statistics (<a href="https://www.oaic.gov.au/news/media-centre/data-breach-notifications-increase-to-all-time-high-in-2025,-new-ndb-stats-show" target="_blank" rel="noopener">oaic.gov.au</a>). Full per-case sources are listed in each case file. Defensive and educational analysis only, at the level of published technique reporting.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Case filter
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case-card'));
+        var details = Array.prototype.slice.call(document.querySelectorAll('#caseDetails .case-detail[data-patterns]'));
+        var countEl = document.getElementById('filterCount');
+        var labels = {
+          all: 'all 12 cases',
+          social: 'social engineering cases',
+          credential: 'credential cases',
+          thirdparty: 'third-party / SaaS cases',
+          ransomware: 'ransomware / exfiltration cases',
+          misplaced: 'data-in-the-wrong-place cases',
+          webapp: 'web / edge flaw cases'
+        };
+        function applyFilter(key) {
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false'); });
+          var n = 0;
+          function match(el) {
+            if (key === 'all') return true;
+            var p = (el.getAttribute('data-patterns') || '').split(' ');
+            return p.indexOf(key) !== -1;
+          }
+          cards.forEach(function (c) { var m = match(c); c.classList.toggle('hidden-case', !m); if (m) n++; });
+          details.forEach(function (d) { d.classList.toggle('hidden-case', !match(d)); });
+          countEl.textContent = key === 'all' ? 'Showing all 12 cases' : 'Showing ' + n + ' of 12 — ' + labels[key];
+        }
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+        });
+
+        // Expand / collapse all case files
+        var allDetails = Array.prototype.slice.call(document.querySelectorAll('#caseDetails .case-detail'));
+        document.getElementById('expandAll').addEventListener('click', function () {
+          allDetails.forEach(function (d) { d.open = true; });
+        });
+        document.getElementById('collapseAll').addEventListener('click', function () {
+          allDetails.forEach(function (d) { d.open = false; });
+        });
+
+        // Open a case file when arriving via a card link (hash navigation)
+        function openFromHash() {
+          var id = window.location.hash.replace('#', '');
+          if (!id) return;
+          var el = document.getElementById(id);
+          if (el && el.tagName === 'DETAILS') el.open = true;
+        }
+        window.addEventListener('hashchange', openFromHash);
+        openFromHash();
+
+        // Scroll-spy for the top nav
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+        var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+        if ('IntersectionObserver' in window && sections.length) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px' });
+          sections.forEach(function (s) { obs.observe(s); });
+        }
+      })();
+    </script>
+  </body>
+</html>

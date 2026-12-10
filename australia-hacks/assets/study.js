@@ -46,7 +46,8 @@
           var id = window.location.hash.replace('#', '');
           if (!id) return;
           var el = document.getElementById(id);
-          if (el && el.tagName === 'DETAILS') el.open = true;
+          if (el && el.classList.contains('hidden-case')) applyFilter('all');
+          if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
         }
         window.addEventListener('hashchange', openFromHash);
         openFromHash();

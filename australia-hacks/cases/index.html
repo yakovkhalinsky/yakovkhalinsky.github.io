@@ -11,7 +11,7 @@
     <title>Cases · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
     <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="wrap site-header-in">
         <a class="site-wordmark" href="/">Yakov Khalinsky</a>
@@ -38,6 +38,7 @@
         <p class="dateline">Australia Hacks · Position as at evening, 10 December 2026 AEDT</p>
         <h1>The cases</h1>
         <p class="lede">Seventeen publicly reported Australian incidents from 2025–26, with evidence labels kept separate throughout.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#cases">Filter &amp; case cards</a></li><li><a href="#scale">Scale at a glance</a></li><li><a href="#case-files">Case files 01–17</a></li><li><a href="#case-medisecure">MediSecure comparator</a></li><li><a href="#also-reported">Cluster &amp; watchlist</a></li><li><a href="#late-2026-context">Late-2026 context</a></li></ul><details class="case-jump"><summary>Jump to a case file</summary><ul><li><a href="#case-qantas"><span>01</span> Qantas</a></li><li><a href="#case-super"><span>02</span> Super funds</a></li><li><a href="#case-genea"><span>03</span> Genea</a></li><li><a href="#case-iinet"><span>04</span> iiNet / TPG</a></li><li><a href="#case-usyd"><span>05</span> University of Sydney</a></li><li><a href="#case-viced"><span>06</span> Victorian Education</a></li><li><a href="#case-canvas"><span>07</span> Instructure Canvas</a></li><li><a href="#case-partnered"><span>08</span> Partnered Health</a></li><li><a href="#case-origin"><span>09</span> Origin Energy</a></li><li><a href="#case-woolworths"><span>10</span> Woolworths</a></li><li><a href="#case-auspost"><span>11</span> Australia Post</a></li><li><a href="#case-monash"><span>12</span> Monash IVF</a></li><li><a href="#case-flightcentre"><span>13</span> Flight Centre</a></li><li><a href="#case-megaport"><span>14</span> Megaport</a></li><li><a href="#case-4wd"><span>15</span> 4WD Supacentre</a></li><li><a href="#case-nab"><span>16</span> NAB</a></li><li><a href="#case-bunnings"><span>17</span> Bunnings</a></li></ul></details></nav>
       </div>
     </header>
     <section id="cases">
@@ -48,15 +49,16 @@
         <div class="filterbar" role="group" aria-label="Filter cases by access pattern">
           <span class="flabel">Filter by pattern:</span>
           <button type="button" class="fbtn" data-filter="all" aria-pressed="true">All 17</button>
-          <button type="button" class="fbtn" data-filter="social" aria-pressed="false">Social engineering</button>
-          <button type="button" class="fbtn" data-filter="credential" aria-pressed="false">Credentials</button>
-          <button type="button" class="fbtn" data-filter="thirdparty" aria-pressed="false">Third-party / SaaS</button>
-          <button type="button" class="fbtn" data-filter="ransomware" aria-pressed="false">Ransomware / exfiltration</button>
-          <button type="button" class="fbtn" data-filter="misplaced" aria-pressed="false">Data in the wrong place</button>
-          <button type="button" class="fbtn" data-filter="webapp" aria-pressed="false">Web / system flaw</button>
-          <button type="button" class="fbtn" data-filter="availability" aria-pressed="false">Availability / DDoS</button>
+          <button type="button" class="fbtn" data-filter="social" aria-pressed="false">Social engineering · 2</button>
+          <button type="button" class="fbtn" data-filter="credential" aria-pressed="false">Credentials · 3</button>
+          <button type="button" class="fbtn" data-filter="thirdparty" aria-pressed="false">Third-party / SaaS · 6</button>
+          <button type="button" class="fbtn" data-filter="ransomware" aria-pressed="false">Ransomware / exfiltration · 3</button>
+          <button type="button" class="fbtn" data-filter="misplaced" aria-pressed="false">Data in the wrong place · 3</button>
+          <button type="button" class="fbtn" data-filter="webapp" aria-pressed="false">Web / system flaw · 6</button>
+          <button type="button" class="fbtn" data-filter="availability" aria-pressed="false">Availability / DDoS · 2</button>
         </div>
-        <p class="filter-count" id="filterCount">Showing all 17 cases</p>
+        <p class="filter-count" id="filterCount" aria-live="polite">Showing all 17 cases</p>
+        <p class="chart-note">Cases can carry more than one pattern, so filter counts add to more than 17; the MediSecure comparator and the cluster below are not filtered.</p>
 
         <div class="case-grid" id="caseGrid">
           <a class="case-card" href="/australia-hacks/cases/#case-qantas" data-patterns="social thirdparty">
@@ -180,7 +182,7 @@
           </a>
         </div>
 
-        <div class="scale-chart">
+        <div class="scale-chart" id="scale">
           <h3>Scale at a glance — read the labels, not just the bars</h3>
           <p class="sub">Logarithmic scale. These figures measure different things (database size vs records extracted vs people affected) and are <strong>not directly comparable</strong> — see each case for what its number actually counts.</p>
           <div class="srow"><span class="sl">Woolworths — database size</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="sv">~14.0m</span></div>
@@ -194,6 +196,7 @@
           <p class="chart-note">Not charted: Genea and Partnered Health never disclosed a people count; Victorian Education covers every current government-school student plus hundreds of thousands of former students (no single total published); Canvas&rsquo;s Australian total was not disclosed; Monash IVF&rsquo;s total was still unknown on 10 December (the actor&rsquo;s 18,395-client-ID claim is unverified and not charted); Flight Centre&rsquo;s ~500,000 is a media figure, not an ASX-confirmed total, hence the amber bar and question mark; 4WD Supacentre disclosed no number; Megaport&rsquo;s measure is servers, not people; and NAB compromised no data at all on the bank&rsquo;s account.</p>
         </div>
 
+        <h3 id="case-files" style="margin-top:34px;">Case files</h3>
         <div class="toolbar">
           <button type="button" class="tbtn" id="expandAll">Expand all case files</button>
           <button type="button" class="tbtn" id="collapseAll">Collapse all</button>
@@ -555,10 +558,10 @@
           </div>
         </details>
         </div>
-        <h3 style="margin-top:34px;">Also reported — cluster, watchlist and context at 10 December</h3>
+        <h3 id="also-reported" style="margin-top:34px;">Also reported — cluster, watchlist and context at 10 December</h3>
         <p class="section-intro">Not every named organisation earns a case file. These are recorded at the level the evidence supports — cluster mention, watchlist, or explicit exclusion — so the December count can be audited rather than argued about. Actor-only ransomware listings with no victim confirmation (for example ozBeanz, Pascon, Kramer Ausenco) are excluded outright.</p>
 
-        <div class="update-box">
+        <div class="update-box" id="queensland-justice-watchlist">
           <h3>Watchlist — Queensland Department of Justice</h3>
           <p><span class="chip media">Media, 10 Dec — government spokesperson quoted</span> The department is investigating an attack; early indications are that information may have been obtained or taken by a malicious actor, with documents &ldquo;understood&rdquo; to be stolen. One ABC-derived excerpt says there is no evidence linking it to the global Microsoft vulnerability, and updates are being applied. <strong>No dates, systems, data, people, vector, actor or primary statement were found.</strong> It earns a prominent watchlist place because of the sensitivity of a justice portfolio — not yet a full case file. Sources: <a href="https://financialregister.com.au/news/woolworths-stays-offline-bunnings-and-australia-post-breached-in-widening-cybera" target="_blank" rel="noopener">financialregister.com.au</a> · <a href="https://newxc.com/article/399575" target="_blank" rel="noopener">newxc.com</a></p>
         </div>
@@ -576,7 +579,7 @@
         <tr><td data-l="Organisation"><strong>Chemist Warehouse; Queensland public school sites</strong></td><td data-l="Facts"><strong>Not breaches on the evidence:</strong> proactive maintenance and precaution on 10 December; Chemist Warehouse said there was no data breach in a secondary report. <a href="https://briefspike.com/article/chemist-warehouse-website-offline-dec-10-cybersecurity" target="_blank" rel="noopener">briefspike.com</a></td><td data-l="Verdict">Excluded as victims — used in the blue-team shutdown pattern</td></tr>
         </tbody></table>
 
-        <div class="update-box">
+        <div class="update-box" id="late-2026-context">
           <h3>Late-2026 context the update surfaced</h3>
           <ul>
             <li><strong>Coles, 16 November — contrast, not a case.</strong> Confirmed ASX incident, ACSC and global experts engaged, no evidence customer, team or supplier data was compromised or removed, stores and online normal; type, vector and detection undisclosed. <a href="https://announcements.asx.com.au/asxpdf/20261116/pdf/076mbypg72n06s.pdf" target="_blank" rel="noopener">announcements.asx.com.au (PDF)</a></li>
@@ -590,6 +593,9 @@
         </div>
       </div>
     </section>
+
+    <nav class="page-pager wrap" aria-label="Study pages"><a class="pager-prev" rel="prev" href="/australia-hacks/"><span class="pager-eyebrow">← Previous</span><strong>Overview</strong></a><a class="pager-next" rel="next" href="/australia-hacks/red/"><span class="pager-eyebrow">Next →</span><strong>Red team</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
 
     <footer class="site-footer">
       <div class="wrap">

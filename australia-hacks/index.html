@@ -11,7 +11,7 @@
     <title>Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
     <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="wrap site-header-in">
         <a class="site-wordmark" href="/">Yakov Khalinsky</a>
@@ -65,11 +65,11 @@
         <div class="lens-split">
           <div class="lens-card red">
             <h3>The red lens — what repeatedly worked</h3>
-            <p><strong>People and credentials beat exploits — and suppliers beat perimeters.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords (super funds). One stolen credential reaching 280,000 customers&rsquo; data (iiNet). December added the rest of the menu at once: a system vulnerability at Bunnings, checkout capture at 4WD Supacentre, a cloud provider&rsquo;s customer servers (Megaport), a third-party booking system (Flight Centre) and a pure DDoS with no data theft at all (NAB).</p>
+            <p><strong>People and credentials beat exploits — and suppliers beat perimeters.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords (super funds). One stolen credential reaching 280,000 customers&rsquo; data (iiNet). December added the rest of the menu at once: a system vulnerability at Bunnings, checkout capture at 4WD Supacentre, a cloud provider&rsquo;s customer servers (Megaport), a third-party booking system (Flight Centre) and a pure DDoS with no data theft at all (NAB).</p><p class="highlight-link"><a href="/australia-hacks/red/">Read the red team page →</a></p>
           </div>
           <div class="lens-card blue">
             <h3>The blue lens — why defences missed it</h3>
-            <p><strong>The failures were configuration, process and scope — not missing tools.</strong> A default SaaS setting let any user approve a third-party app. MFA existed at transaction time but not at login. Production data sat in test systems and code libraries for years. December&rsquo;s new blue-team fact is different: <strong>availability loss is now often defender-imposed</strong> — pre-emptive shutdowns and manual operations, ministerially endorsed, rather than attacker encryption.</p>
+            <p><strong>The failures were configuration, process and scope — not missing tools.</strong> A default SaaS setting let any user approve a third-party app. MFA existed at transaction time but not at login. Production data sat in test systems and code libraries for years. December&rsquo;s new blue-team fact is different: <strong>availability loss is now often defender-imposed</strong> — pre-emptive shutdowns and manual operations, ministerially endorsed, rather than attacker encryption.</p><p class="highlight-link"><a href="/australia-hacks/blue/">Read the blue team page →</a></p>
           </div>
           <div class="lens-card purple">
             <h3>The purple loop — prove it, don&rsquo;t just list it</h3>
@@ -92,6 +92,35 @@
         </div>
       </div>
     </header>
+
+    <section id="highlights">
+      <div class="wrap">
+        <h2>Points of interest</h2>
+        <p class="section-intro">The sharpest findings in the study, with their evidence labels intact. Each card links to the exact case or section.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#highlights">Points of interest</a></li><li><a href="#reading-paths">Reading paths</a></li><li><a href="#update">9–10 December update</a></li><li><a href="#context">National picture</a></li><li><a href="#sections">Read the study</a></li></ul></nav>
+        <div class="pattern-grid">
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip official">Official finding — OAIC</span></p><h3>Qantas: no password stolen, no MFA bypassed</h3><p>A caller posing as &ldquo;Qantas IT help&rdquo; talked an overseas contact-centre agent into authorising a malicious Salesforce connected app. No password was stolen and no MFA prompt was triggered, because the agent legitimately authorised the app — so phishing-resistant MFA would not by itself have stopped it.</p><p class="highlight-link"><a href="/australia-hacks/cases/#case-qantas">Case 01 — Qantas →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip confirmed">Confirmed — minister / PM</span></p><h3>Simultaneity is not coordination</h3><p>December was an officially coordinated national crisis that was officially not one campaign. Officials explicitly denied a single actor for Woolworths, Australia Post and NAB, while data-theft extortion, a bulk-data sale claim, DDoS, supplier compromise and checkout capture ran at once.</p><p class="highlight-link"><a href="/australia-hacks/red/#r1">R1 — Initial access →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip">Blue team finding</span></p><h3>Availability loss is now often defender-imposed</h3><p>Shutting down first is now normal, and ministerially endorsed — pre-emptive shutdowns and manual operations, rather than attacker encryption. The control to build is not only the shutdown trigger, but the manual operating mode behind it: what the business does on paper for 72 hours.</p><p class="highlight-link"><a href="/australia-hacks/blue/#defender-shutdown">Pre-emptive shutdown &amp; manual operations →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip unknown">Not disclosed</span> <span class="chip actor">Actor claim</span></p><h3>Woolworths is deliberately unmappable</h3><p>All kill-chain phases are &ldquo;?&rdquo; — no confirmed vector, no revised affected total, and Objectives claimed, unverified, on a sale claim only. The empty row is printed deliberately: filling it would risk laundering a sale claim into a mapped attack.</p><p class="highlight-link"><a href="/australia-hacks/kill-chains/#woolworths-unmappable">The empty Woolworths chain →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip actor">Actor claim</span></p><h3>Monash IVF: 53 confirmed, 18,395 claimed</h3><p>At 8 December, 53 patients were confirmed with financial information affected — a first subset, not a total. 2027 Dataleaks then claimed 18,395 client IDs and 2,076 donor IDs with a 9am AEDT Sunday 13 December deadline; those claims are unverified, and Monash had not confirmed or commented in the reporting found.</p><p class="highlight-link"><a href="/australia-hacks/cases/#case-monash">Case 12 — Monash IVF →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip official">Official finding — OVIC</span></p><h3>One school, then the central student database</h3><p>The attacker compromised the IT system of one Victorian school and from there accessed central information on every current government-school student, plus hundreds of thousands of former students. A documented federated-edge → central-asset failure, compounded by retention of inactive accounts.</p><p class="highlight-link"><a href="/australia-hacks/cases/#case-viced">Case 06 — Victorian Education →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip confirmed">Confirmed by NAB</span></p><h3>NAB: impact without intrusion</h3><p>A DDoS disrupted internet banking and the app for roughly five hours on media timing, with no evidence accounts or data were compromised on the bank&rsquo;s account. No intrusion, no records, no kill chain beyond Impact.</p><p class="highlight-link"><a href="/australia-hacks/cases/#case-nab">Case 16 — NAB →</a></p></div>
+          <div class="pattern-card highlight-card"><p class="highlight-chips"><span class="chip unknown">Not disclosed</span></p><h3>No confirmed payment in any case</h3><p>Payments are publicly unknowable: no case has a confirmed ransomware or extortion payment. Canvas and Origin involve claimant assertions of an agreement, and the December health cluster live ransom deadlines — none is to be read as a confirmed payment.</p><p class="highlight-link"><a href="/australia-hacks/limits/#payments-unknowable">Limits — payments are publicly unknowable →</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading-paths">
+      <div class="wrap">
+        <h2>Reading paths</h2>
+        <div class="reading-paths">
+          <div class="path-card"><h3>Executive</h3><p>What changed, what it costs, what to do first.</p><ol><li><a href="/australia-hacks/#update">9–10 December update</a></li><li><a href="/australia-hacks/blue/#defender-shutdown">Defender-imposed shutdowns</a></li><li><a href="/australia-hacks/blue/#playbook-p0">P0 · Next 30 days</a></li><li><a href="/australia-hacks/limits/#limits">Limits &amp; unknowns</a></li></ol></div>
+          <div class="path-card"><h3>Defender</h3><p>Controls drawn from the failures, then exercises to prove they fire.</p><ol><li><a href="/australia-hacks/cases/#case-qantas">Case 01 — Qantas</a></li><li><a href="/australia-hacks/blue/#learnings">What each pattern teaches</a></li><li><a href="/australia-hacks/blue/#run-sheets">Purple run sheets</a></li><li><a href="/australia-hacks/blue/#playbook">Playbook</a></li></ol></div>
+          <div class="path-card"><h3>Red-teamer / analyst</h3><p>Access patterns, extortion logics, and where the frameworks break.</p><ol><li><a href="/australia-hacks/red/#r1">R1 · Initial access</a></li><li><a href="/australia-hacks/red/#r3">R3 · Extortion</a></li><li><a href="/australia-hacks/red/#mitre">MITRE ATT&amp;CK summary</a></li><li><a href="/australia-hacks/kill-chains/#attack-chains">Attack-specific chains</a></li><li><a href="/australia-hacks/kill-chains/#lockheed">Lockheed stress-test</a></li></ol></div>
+        </div>
+      </div>
+    </section>
 
     <section id="update">
       <div class="wrap">
@@ -162,6 +191,9 @@
         </div>
       </div>
     </section>
+
+    <nav class="page-pager wrap" aria-label="Study pages"><span></span><a class="pager-next" rel="next" href="/australia-hacks/cases/"><span class="pager-eyebrow">Next →</span><strong>The 17 cases</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
 
     <footer class="site-footer">
       <div class="wrap">

@@ -11,7 +11,7 @@
     <title>Red Team · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
     <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="wrap site-header-in">
         <a class="site-wordmark" href="/">Yakov Khalinsky</a>
@@ -38,6 +38,7 @@
         <p class="dateline">Australia Hacks · Red team</p>
         <h1>Red team</h1>
         <p class="lede">The access patterns, extortion logics and technique mapping across the seventeen cases.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#r1">R1 · Initial access</a></li><li><a href="#r2">R2 · Collection &amp; exfiltration</a></li><li><a href="#r3">R3 · Extortion</a></li><li><a href="#r4">R4 · Sector pattern</a></li><li><a href="#mitre">MITRE ATT&amp;CK summary</a></li></ul></nav>
       </div>
     </header>
     <section id="red">
@@ -45,7 +46,7 @@
         <div class="lens-head"><span class="lens-badge red">RED TEAM</span><h2>What repeatedly worked — and why</h2></div>
         <p class="section-intro">Defensive, educational analysis only, at the level of published technique reporting. Nothing here goes beyond what the published sources say.</p>
 
-        <h3 style="margin-top:22px;">R1 · Initial access: people and credentials beat exploits — and suppliers beat perimeters</h3>
+        <h3 id="r1" style="margin-top:22px;">R1 · Initial access: people and credentials beat exploits — and suppliers beat perimeters</h3>
         <p class="section-intro" style="margin-top:8px;"><strong>10 December update:</strong> simultaneity is not coordination. At least four distinct logics now co-exist in the same week — data-theft extortion (health), a bulk consumer-data sale claim (Woolworths), DDoS (NAB and, in media reporting, other major banks), and supplier/SaaS compromise plus checkout capture. Officials have explicitly denied a single actor for Woolworths, Australia Post and NAB. Any red-team reading that merges December into one campaign is contradicted by the public record.</p>
         <div class="pattern-grid">
           <div class="pattern-card red-top">
@@ -110,10 +111,10 @@
           </div>
         </div>
 
-        <h3 style="margin-top:28px;">R2 · Privilege, collection &amp; exfiltration — where documented</h3>
+        <h3 id="r2" style="margin-top:28px;">R2 · Privilege, collection &amp; exfiltration — where documented</h3>
         <p class="section-intro">Qantas: an authorised connected app running <strong>bulk API queries</strong> — legitimate tool, legitimate API, malicious destination; the hardest pattern to distinguish from business use without allow-listing and baselines. Genea: domain controller and backup access implies privilege escalation, with ~940 GB staged out to attacker cloud storage over roughly two weeks of presence (31 January – 14 February). Canvas: OAuth token generation to regain and extend access. Partnered Health&rsquo;s actor claims describe multi-server/SQL collection — <strong>unverified</strong>. In most other cases (iiNet, Uni Sydney, Vic Ed, Woolworths, AusPost, Origin, Monash) <strong>public reporting stops at &ldquo;accessed/copied&rdquo;</strong> — dwell time, staging, egress channel and tooling are simply not published, and this study does not fill those gaps with generic ransomware playbooks. The update adds no new dwell or tooling detail either: Bunnings discloses a vulnerability in kind and a record count, Megaport a server numerator, 4WD a capture window, Flight Centre a locus — and NAB, usefully, has no intrusion to describe at all.</p>
 
-        <h3 style="margin-top:28px;">R3 · Extortion has diversified away from encryption</h3>
+        <h3 id="r3" style="margin-top:28px;">R3 · Extortion has diversified away from encryption</h3>
         <div class="pattern-grid">
           <div class="pattern-card red-top"><h3>Pure data extortion, deadline publication</h3><p>Steal, threaten, publish on deadline. <strong>Qantas, Genea.</strong></p></div>
           <div class="pattern-card red-top"><h3>Sale instead of ransom</h3><p>The dataset is listed for outright sale rather than ransomed back. <strong>Woolworths forum claim; MediSecure&rsquo;s US$50,000 listing in 2024.</strong></p></div>
@@ -123,10 +124,10 @@
           <div class="pattern-card red-top"><h3>Defacement as leverage</h3><p>A ransom note placed on ~300 organisations&rsquo; login pages via custom themes — extortion as public embarrassment at platform scale. <strong>Canvas, 7 May 2026.</strong></p></div>
         </div>
 
-        <h3 style="margin-top:28px;">R4 · Sector pattern</h3>
+        <h3 id="r4" style="margin-top:28px;">R4 · Sector pattern</h3>
         <p class="section-intro"><strong>Health</strong> is #1 by OAIC notification volume and dominates the severe-sensitivity cases (Genea, Partnered Health, Monash, the December cluster) — fragmented providers, legacy clinical and audit files, high blackmail sensitivity. <strong>Retail/loyalty and postal</strong> databases are #1 by record count (Woolworths, AusPost, Qantas) — identity-graph data (name + address + DOB + phone + email) whose main downstream harm is <strong>convincing scams and phishing</strong>, which every organisation&rsquo;s statement now warns about. <strong>Education</strong> is #1 by institution count, via shared platforms (Canvas, Vic Ed). The update widens the sector map without changing its centre of gravity: travel and hospitality suppliers (Flight Centre, TFE), loyalty and rewards providers (Boost, Crown, Dan Murphy&rsquo;s — the Privacy Commissioner&rsquo;s &ldquo;honey pots&rdquo;), a cloud provider (Megaport) and a big-four bank&rsquo;s channels (NAB). Health still owns the sensitivity, retail and postal still own the record counts, and <strong>suppliers now own the frequency</strong>.</p>
 
-        <h3 style="margin-top:28px;">MITRE ATT&amp;CK-style summary — only where evidence supports a mapping</h3>
+        <h3 id="mitre" style="margin-top:28px;">MITRE ATT&amp;CK-style summary — only where evidence supports a mapping</h3>
         <p class="section-intro">A blank means <em>insufficient public evidence</em> — not &ldquo;did not happen&rdquo;. The blanks are themselves a finding of this study.</p>
         <div class="mitre">
           <div class="mitre-row"><div class="mt">Phishing — voice (vishing) / impersonation<span class="code">T1566 · T1656</span></div><div class="mc"><span class="hit">Qantas</span> (OAIC) · <span class="hit">Monash IVF</span> (organisation) — social engineering</div></div>
@@ -146,6 +147,9 @@
         <p class="mitre-legend">Solid case names = supported by an organisation or regulator statement, or strong reporting as labelled in the case file. Amber = partial, media-reported or actor-claimed only.</p>
       </div>
     </section>
+
+    <nav class="page-pager wrap" aria-label="Study pages"><a class="pager-prev" rel="prev" href="/australia-hacks/cases/"><span class="pager-eyebrow">← Previous</span><strong>The 17 cases</strong></a><a class="pager-next" rel="next" href="/australia-hacks/blue/"><span class="pager-eyebrow">Next →</span><strong>Blue team, purple loop &amp; playbook</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
 
     <footer class="site-footer">
       <div class="wrap">

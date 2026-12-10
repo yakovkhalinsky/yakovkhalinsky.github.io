@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Seventeen publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Limits &amp; Unknowns · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakovkhalinsky/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/">Overview</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/red/" class="nav-red">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/" aria-current="page">Limits</a>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">Australia Hacks · Methods and limits</p>
+        <h1>Limits &amp; unknowns</h1>
+        <p class="lede">How the evidence is labelled, what cannot be verified, and where the study&rsquo;s sources come from.</p>
+      </div>
+    </header>
+    <section id="evidence-labels">
+      <div class="wrap">
+        <div class="legend" id="evidence-legend">
+          <h3>How to read the evidence labels</h3>
+          <p>Attribution and access-path claims in breach reporting are routinely overstated. Every material claim in this study carries the strongest label the public record supports. Actor claims are never presented as facts, and several of the December cases were still developing on the evening of 10 December 2026.</p>
+          <div class="chips">
+            <span class="chip confirmed">Confirmed</span>
+            <span class="chip official">Official finding</span>
+            <span class="chip media">Media report</span>
+            <span class="chip actor">Actor claim</span>
+            <span class="chip unknown">Not disclosed</span>
+            <span class="chip developing">Developing</span>
+          </div>
+          <p style="margin-top:12px;margin-bottom:0;"><strong>Confirmed</strong> = stated by the organisation or regulator. <strong>Official finding</strong> = a regulator investigation (OAIC, OVIC). <strong>Media report</strong> = reputable reporting of documents or sources, not confirmed by the organisation. <strong>Actor claim</strong> = leak-site or forum assertion only. Counts are not comparable across cases — a &ldquo;database holding 14 million records&rdquo; is not the same measure as &ldquo;5.67 million records extracted&rdquo;; each case states which measure it uses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <div class="wrap">
+        <h2>Limits &amp; unknowns — what public reporting does not tell us</h2>
+        <p class="section-intro">A study is only as honest as its gaps. These are stated plainly so nothing in the case files is read as more certain than it is.</p>
+        <div class="limit-list">
+          <div class="limit-item"><strong>1 · No public forensic reports exist for almost any case.</strong> Dwell time, persistence, lateral movement, staging, egress tooling and whether encryption occurred are undisclosed for iiNet, Uni Sydney, Vic Ed (beyond OVIC), Partnered Health, Origin, Woolworths, AusPost, Monash, Regis/Cabrini — and now Bunnings (beyond a vulnerability in kind), Megaport, 4WD Supacentre and Flight Centre. The ATT&amp;CK summary&rsquo;s blanks are the honest finding.</div>
+          <div class="limit-item"><strong>2 · Payments are publicly unknowable.</strong> No case has a confirmed ransomware or extortion payment. Canvas (&ldquo;agreement… data deleted&rdquo;), Origin (claimant &ldquo;settled privately&rdquo; vs company non-confirmation) and the December health countdowns cannot be resolved from public sources, and Cyber Security Act payment reports to ASD are not published. Payment rates must not be estimated from these cases.</div>
+          <div class="limit-item"><strong>3 · Actor attribution is mostly claims.</strong> Only Qantas has a confirmed <em>publisher</em>, and Genea and Canvas have named <em>claimants</em> corroborated by data publication. &ldquo;Scattered Spider / ShinyHunters / Scattered Lapsus$ Hunters&rdquo; are fluid alliance and cluster labels, not stable organisations; 2027 Dataleaks may be a rebrand, an aggregator or a fabrication — researcher-reported infrastructure overlap with Silent Ransom Group is moderate-confidence, same operators only low-moderate, and no provider has confirmed its datasets.</div>
+          <div class="limit-item"><strong>4 · Counts are not comparable.</strong> &ldquo;Records in a database&rdquo; (Woolworths 14m), &ldquo;records extracted&rdquo; (Qantas 5.67m), &ldquo;people affected&rdquo; (AusPost 5m), &ldquo;accounts targeted&rdquo; (super funds) and actor row-counts (2027 Dataleaks) measure different things; several totals (Genea, Partnered Health, Monash, Canvas-AU) were never disclosed.</div>
+          <div class="limit-item"><strong>5 · The December 2026 cases will change — some within hours.</strong> At the evening 10 December cut-off, health-cluster ransom deadlines were due from early 11 December, Woolworths online was still offline, Queensland Justice was thinly detailed, and late statements may already have moved the position. Expect revised counts, vectors and possibly linkage findings. Every claim from these cases is date-stamped in this study, and the running victim count (11, then at least 14, then at least 15 during 10 December, by different definitions) is deliberately not quoted as a single exact total.</div>
+          <div class="limit-item"><strong>6 · Survivor and disclosure bias.</strong> This is a study of <em>disclosed</em> incidents. OAIC and ASD totals show most incidents are small and many are never public; the mega-breach skew here reflects the selection criteria, not the typical Australian incident.</div>
+          <div class="limit-item"><strong>7 · Regulatory outcomes lag years.</strong> The OAIC&rsquo;s Qantas decision took ~12 months and made no concluded findings; Medibank/Optus-era proceedings remain the enforcement reference points, and Australian Clinical Labs&rsquo; A$5.8 million penalty (October 2025, for a 2022 breach) shows penalties, when they come, arrive long after the incident. A case&rsquo;s legal outcome cannot be inferred from its first-year reporting.</div>
+          <div class="limit-item"><strong>8 · The 10 December update&rsquo;s source limits, stated plainly.</strong> Primary ASX PDFs for Bunnings, McPherson&rsquo;s, Megaport and Endeavour and direct ABC/Guardian pages were not all retrieved in the underlying research — a Guardian mirror, Reuters and company-statement summaries were used where the primary was blocked, and are labelled as mirrors or derived reporting in the source lines. Queensland Justice and Black Dog scope, ForHealth/Mind/Latrobe primary statements, exact bank DDoS targets, Monash&rsquo;s response to the ransom demand, whether any ransom was paid, any NemesIIS victim linkage, and OAIC investigations remain unverified.</div>
+        </div>
+
+        <h3 style="margin-top:28px;">Open questions — could not be verified from public sources</h3>
+        <div class="limit-list">
+          <div class="limit-item">Any ransomware payment in any case; the terms of the Canvas &ldquo;agreement&rdquo;; the Origin claimant&rsquo;s settlement claim (contradicted / not confirmed by Origin).</div>
+          <div class="limit-item">Origin&rsquo;s Accenture/Manila access path — single-source media reporting; neither company confirmed it.</div>
+          <div class="limit-item">The Canvas XSS/OAuth mechanism from a primary Instructure forensic post — the mechanism is &ldquo;reported&rdquo; via secondary analysis citing Instructure.</div>
+          <div class="limit-item">Partnered Health actor claims (3.2 TB, domain controllers, 1999–2026 span) — leak-site only.</div>
+          <div class="limit-item">2027 Dataleaks&rsquo; datasets for Monash (18,395 client IDs, 2,076 donor IDs claimed) and every other listed provider — multiple incidents confirmed, no dataset confirmed as of 10 December 2026; whether any ransom was paid; Monash&rsquo;s response to the 13 December deadline.</div>
+          <div class="limit-item">Australia Post test-environment detail from an Australia Post technical statement (media reporting of CEO remarks only), the AusPost staff-total discrepancy (335,000 official vs ~388,000 in press-conference reporting), the customer data-field discrepancy (name/address/email in the public notice vs phone numbers and, in one report, delivery instructions in notification emails), and the Attorney-General&rsquo;s timeline investigation.</div>
+          <div class="limit-item">Woolworths&rsquo; vector, affected total and second intrusion (8 December) — still undisclosed at 10 December; the KrimCo sample&rsquo;s authenticity remains unverified, and scam emails do not verify it.</div>
+          <div class="limit-item">The new cases&rsquo; unknowns: Bunnings&rsquo; vulnerability and CVE (not equated with NemesIIS), actor and dwell; Megaport&rsquo;s vector and whether customer funds were stolen; 4WD Supacentre&rsquo;s entry point, affected number, and why the capture window runs two days past awareness; Flight Centre&rsquo;s supplier and extracted number; NAB&rsquo;s actor and the exact bank DDoS targets; Queensland Justice&rsquo;s scope; any NemesIIS victim linkage.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>About this study.</strong> Built from publicly reported incidents first publicised in 2025–2026, first published at 9 December 2026 and updated on the evening of 10 December 2026 AEDT (17 cases, cluster and watchlist). Primary and official sources were prioritised throughout: the OAIC&rsquo;s July 2026 Qantas report (via IDM and Information Age reporting), the OVIC investigation page and report (October 2026), organisation statements from Qantas, TPG, Woolworths, Australia Post, Monash IVF and Partnered Health, the Home Affairs ransomware-payment-reporting factsheet (<a href="https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf" target="_blank" rel="noopener">homeaffairs.gov.au</a>), the ASD Annual Cyber Threat Report 2025–26 (<a href="https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/australian-cyber-threat-landscape/cybercriminals" target="_blank" rel="noopener">cyber.gov.au</a>) and the OAIC&rsquo;s 2025 NDB statistics (<a href="https://www.oaic.gov.au/news/media-centre/data-breach-notifications-increase-to-all-time-high-in-2025,-new-ndb-stats-show" target="_blank" rel="noopener">oaic.gov.au</a>). The 10 December update adds ministerial and Prime Ministerial transcripts, ASX disclosures and company statements as cited in each new case file, with mirrors and derived reporting labelled where primaries were not retrieved. Full per-case sources are listed in each case file. Defensive and educational analysis only, at the level of published technique reporting.</p>
+      </div>
+    </footer>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Seventeen publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakovkhalinsky/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/" aria-current="page">Overview</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/red/" class="nav-red">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/">Limits</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="dateline">Study · Incidents first publicised 2025–2026 · Position as at evening, 10 December 2026 AEDT · Updated 10 December</p>
+        <h1>Australia Hacks, read <span class="r">red</span> vs <span class="b">blue</span> — then proved <span style="color:var(--purple)">purple</span></h1>
+        <p class="lede">Seventeen of the most significant publicly reported breaches, ransomware incidents, data thefts and availability attacks affecting Australian organisations in 2025–26 — what the attackers did, why it worked, and the controls that would have changed the outcome. <strong>The headline finding stands: the biggest breaches were mostly not encryption-first ransomware against core systems.</strong> They were people, credentials, trusted platforms and data left in the wrong place. The 9–10 December update adds a second finding: <strong>simultaneity is not coordination</strong> — an officially coordinated national crisis that is officially <em>not</em> one campaign, with data-theft extortion, a bulk-data sale claim, bank DDoS, supplier compromise and checkout skimming all running at once. The purple section turns each red–blue pairing into a joint exercise you can actually run and re-test.</p>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <div class="num">1,205</div>
+            <div class="lbl">Notifiable Data Breach notifications to the OAIC in calendar 2025 — the most since the scheme began in 2018, up 8% on 1,112 in 2024. 716 (59%) were malicious or criminal.</div>
+            <div class="src">Source: OAIC, 2025 NDB statistics</div>
+          </div>
+          <div class="stat">
+            <div class="num">15</div>
+            <div class="lbl">Breaches affecting more than 1 million people recorded by the OAIC in 2025–26 — up from just two the year before.</div>
+            <div class="src">Source: OAIC Annual Report 2025–26</div>
+          </div>
+          <div class="stat">
+            <div class="num">1,524</div>
+            <div class="lbl">Incidents the ASD&rsquo;s ACSC responded to in FY2025–26 (+20%). Ransomware incidents were flat at 139, but &ldquo;extensive&rdquo; ransomware incidents rose from 16 to 24.</div>
+            <div class="src">Source: ASD Annual Cyber Threat Report 2025–26</div>
+          </div>
+          <div class="stat">
+            <div class="num">225</div>
+            <div class="lbl">Health-sector breach notifications in 2025 — the top sector (19% of all notifications), ahead of finance on 157.</div>
+            <div class="src">Source: OAIC, 2025 NDB statistics</div>
+          </div>
+        </div>
+
+        <div class="lens-split">
+          <div class="lens-card red">
+            <h3>The red lens — what repeatedly worked</h3>
+            <p><strong>People and credentials beat exploits — and suppliers beat perimeters.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords (super funds). One stolen credential reaching 280,000 customers&rsquo; data (iiNet). December added the rest of the menu at once: a system vulnerability at Bunnings, checkout capture at 4WD Supacentre, a cloud provider&rsquo;s customer servers (Megaport), a third-party booking system (Flight Centre) and a pure DDoS with no data theft at all (NAB).</p>
+          </div>
+          <div class="lens-card blue">
+            <h3>The blue lens — why defences missed it</h3>
+            <p><strong>The failures were configuration, process and scope — not missing tools.</strong> A default SaaS setting let any user approve a third-party app. MFA existed at transaction time but not at login. Production data sat in test systems and code libraries for years. December&rsquo;s new blue-team fact is different: <strong>availability loss is now often defender-imposed</strong> — pre-emptive shutdowns and manual operations, ministerially endorsed, rather than attacker encryption.</p>
+          </div>
+          <div class="lens-card purple">
+            <h3>The purple loop — prove it, don&rsquo;t just list it</h3>
+            <p><strong>Red and blue in the same room, at the same time.</strong> Red emulates a pattern from the cases in this study; blue watches live — not in a report weeks later — tunes the detection in the session, and red runs it again. Pass isn&rsquo;t &ldquo;were we breached?&rdquo; It&rsquo;s <strong>did the alert fire, how fast, and did the process stop it?</strong> That loop is what the <a href="/australia-hacks/blue/#purple">purple team section</a> builds from Qantas, the super funds, Genea / Vic Ed and Origin.</p>
+          </div>
+        </div>
+
+        <div class="legend" id="overview">
+          <h3>How to read the evidence labels</h3>
+          <p>Attribution and access-path claims in breach reporting are routinely overstated. Every material claim in this study carries the strongest label the public record supports. Actor claims are never presented as facts, and several of the December cases were still developing on the evening of 10 December 2026.</p>
+          <div class="chips">
+            <span class="chip confirmed">Confirmed</span>
+            <span class="chip official">Official finding</span>
+            <span class="chip media">Media report</span>
+            <span class="chip actor">Actor claim</span>
+            <span class="chip unknown">Not disclosed</span>
+            <span class="chip developing">Developing</span>
+          </div>
+          <p style="margin-top:12px;margin-bottom:0;"><strong>Confirmed</strong> = stated by the organisation or regulator. <strong>Official finding</strong> = a regulator investigation (OAIC, OVIC). <strong>Media report</strong> = reputable reporting of documents or sources, not confirmed by the organisation. <strong>Actor claim</strong> = leak-site or forum assertion only. Counts are not comparable across cases — a &ldquo;database holding 14 million records&rdquo; is not the same measure as &ldquo;5.67 million records extracted&rdquo;; each case states which measure it uses.</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="update">
+      <div class="wrap">
+        <h2>What changed on 9–10 December 2026</h2>
+        <p class="section-intro">This study was first published with a 9 December position and 12 cases. By the following evening the December incidents became a nationally coordinated crisis, five more organisations earned full case files, and the health cluster acquired explicit ransom deadlines. Case numbers 01–12 are unchanged; the new cases are 13–17. The study is date-stamped and labelled exactly as the original study labels it.</p>
+        <div class="update-box">
+          <h3>The update in six points</h3>
+          <ul>
+            <li><strong>Coordinated crisis, not one campaign.</strong> <span class="chip confirmed">Confirmed — minister / PM</span> The National Security Committee and the National Coordination Mechanism met on 9 December, the NCM met again on 10 December, and ASIC, APRA and ASD briefed hundreds of financial entities on 10 December. Home Affairs Minister Tony Burke said ASD has &ldquo;significant information&rdquo; on those behind Woolworths, Australia Post and NAB, withheld for strategic reasons, and that <strong>a single actor was not responsible</strong>. The Prime Minister said nothing was ruled out, with &ldquo;no indication&rdquo; of a foreign state actor so far.</li>
+            <li><strong>Do not quote a single victim total.</strong> The running count moved during 10 December — a Guardian live list went from 11 to at least 14, and an ABC-derived synthesis put it at at least 15 companies disclosing breaches or outages after Bunnings and Queensland Justice. Counts differ by cut-off and by whether DDoS, precautionary shutdowns and supplier victims are included. This study therefore names organisations and states what happened to each, rather than publishing an exact total without a definition.</li>
+            <li><strong>Monash IVF is the material escalation.</strong> <span class="chip actor">Actor claim</span> 2027 Dataleaks publicly claimed Monash (listed 9 December 23:50 UTC, reported 10 December) with a 9am AEDT Sunday 13 December ransom deadline and unverified claims of 18,395 client IDs and 2,076 donor IDs. Monash had not confirmed or commented in the reporting found. Most other listed health victims face deadlines from early Friday 11 December, Estia on Monday 14 December. See <a href="/australia-hacks/cases/#case-monash">Case 12</a>.</li>
+            <li><strong>Five new full cases.</strong> NAB (DDoS, 9 December, no data compromised on the bank&rsquo;s account), Bunnings (~70,000 records via a system vulnerability, disclosed 10 December), Megaport / Latitude.sh (5 customer servers compromised), 4WD Supacentre (payment details may have been captured at checkout), and Flight Centre (26 November, third-party accommodation booking system) — plus an Endeavour spillover from Woolworths, McPherson&rsquo;s halted orders, a supplier cluster, and Queensland&rsquo;s Department of Justice under investigation on thin detail.</li>
+            <li><strong>The two biggest cases did not become clearer.</strong> There is still no confirmed initial-access vector, revised affected total, or verified leak for Woolworths or Australia Post — so Woolworths&rsquo; kill-chain row remains largely unmappable, deliberately. ASD&rsquo;s 10 December critical .NET alert (NemesIIS, CVE-2026-142748) has <strong>not</strong> been linked by ASD to any named victim.</li>
+            <li><strong>AI framing hardened politically, not evidentially per case.</strong> Burke said frontier AI finds pre-existing vulnerabilities, citing a briefed example of vulnerability-to-exploitation in 31 minutes versus 2.5 years historically. No named December victim in the sources found explicitly attributed its intrusion to AI — the per-case proof points are the global DoorDash incident and late-November Kinatico, both covered in the cluster notes.</li>
+          </ul>
+          <p class="sources">Sources: Burke reporting — <a href="https://bladeintel.com/featured/constant-cyber-attacks-now-a-part-of-life-home-affairs-minister-says/" target="_blank" rel="noopener">bladeintel.com</a> · Burke ABC Radio National transcript, 10 Dec — <a href="https://www.tonyburke.com.au/speechestranscripts/transcript-abc-radio-national-thursday-10-december-2026" target="_blank" rel="noopener">tonyburke.com.au</a> · PM ABC Sydney transcript — <a href="https://www.pm.gov.au/media/radio-interview-abc-sydney-26" target="_blank" rel="noopener">pm.gov.au</a> · Guardian live coverage, via mirror — <a href="http://www.execreview.com/2026/12/woolworths-outage-live-updates-albanese-says-no-indication-foreign-actor-behind-hacks-as-burke-says-australians-in-new-era-of-cyber-attacks/" target="_blank" rel="noopener">execreview.com</a> · ABC-derived 10 Dec synthesis — <a href="https://financialregister.com.au/news/woolworths-stays-offline-bunnings-and-australia-post-breached-in-widening-cybera" target="_blank" rel="noopener">financialregister.com.au</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="context">
+      <div class="wrap">
+        <h2>The national picture</h2>
+        <p class="section-intro">Official totals frame the seventeen cases in this study. Notifications hit a record in 2025, and the shape of harm shifted: fewer spray-and-encrypt ransomware events, more very large data-centric compromises. ASD&rsquo;s flat ransomware count (139) alongside rising &ldquo;extensive&rdquo; incidents (16 → 24) points the same way.</p>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>OAIC breach notifications</h3>
+            <p class="sub">Notifiable Data Breaches scheme, calendar years</p>
+            <div class="bar-row"><span class="bl">2024</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bv">1,112</span></div>
+            <div class="bar-row"><span class="bl">2025</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bv">1,205</span></div>
+            <p class="chart-note">59% of 2025 notifications (716) were malicious or criminal attacks. Source: OAIC media release on 2025 NDB statistics.</p>
+          </div>
+          <div class="chart-card">
+            <h3>Mega-breaches: over 1 million people affected</h3>
+            <p class="sub">Breaches recorded by the OAIC, financial years</p>
+            <div class="bar-row"><span class="bl">2024–25</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="bv">2</span></div>
+            <div class="bar-row"><span class="bl">2025–26</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bv">15</span></div>
+            <p class="chart-note">Source: OAIC Annual Report 2025–26, reported October 2026. Woolworths (December 2026) would join this list if its ~14-million-record database count is confirmed as affected individuals — on the evening of 10 December the impacted number was still being assessed, with no revised total disclosed.</p>
+          </div>
+        </div>
+
+        <div class="callout blue" style="margin-top:18px;">
+          <p><strong>The regulatory shift that matters:</strong> under Part 3 of the <em>Cyber Security Act 2024</em> (Cth), a reporting business entity (annual turnover ≥ A$3 million, or a SOCI critical-infrastructure responsible entity) that makes — or has made on its behalf — a ransomware or cyber-extortion payment must report it to ASD <strong>within 72 hours</strong>. The obligation commenced 30 May 2025, with an education-first phase to 31 December 2025 and compliance and enforcement from 1 January 2026. It is triggered by <em>payment</em>, not by a demand alone. <strong>No case in this study has a publicly confirmed payment</strong> — two involve claimant assertions of an agreement (Canvas, Origin) and the December health cluster involves live ransom deadlines, all labelled as such and none to be read as a confirmed payment. ASD also launched the ASD Essentials series in October 2026, evolving the Essential Eight; the playbook in this study references both.</p>
+        </div>
+
+        <div class="update-box">
+          <h3>The official picture at 10 December — wave, alert and statistics</h3>
+          <ul>
+            <li><strong>No common actor or supplier for the whole wave.</strong> Officials explicitly denied a single actor for Woolworths, Australia Post and NAB. The health cluster is the only credible common-actor <em>claim</em> (2027 Dataleaks listings plus multiple victim statements, with the datasets unconfirmed). The supplier incidents involve different named and unnamed providers — accesso, Bazaarvoice, Campaign Monitor, and unnamed providers for TFE, Boost, Crown and Flight Centre — with no evidence they are one supplier.</li>
+            <li><strong>ASD / ACSC critical alert, 10 December:</strong> active exploitation of Australian organisations via Microsoft .NET Framework <strong>CVE-2026-142748, &ldquo;NemesIIS&rdquo;</strong> — CVSS 9.8, pre-authentication remote code execution in ASP.NET/IIS. Reported to Microsoft on 2 December (Searchlight / OpenAI), patched 8 December US / 9 December Australia, in CISA&rsquo;s Known Exploited Vulnerabilities catalogue on 9 December; Huntress counted more than 1,579 servers and ~1,437 organisations by 21:00 UTC on 9 December. <strong>Temporal caution:</strong> public exploitation follows most early-December disclosures, and ASD did not name victims. Nothing in this study attributes any named case to NemesIIS.</li>
+            <li><strong>Regulators and industry, 10 December:</strong> ASIC, APRA and ASD briefed hundreds of banks, super funds and insurers — frontier AI, quantum and the post-quantum transition, strong fundamentals, and crisis preparedness as a 2027 priority. One report says the roundtable was scheduled before the latest attacks elevated concerns, so calling it purely an &ldquo;emergency&rdquo; meeting needs that qualification.</li>
+            <li><strong>OAIC:</strong> no new December enforcement or statement on the named victims was found. Privacy Commissioner Carly Kind renewed data-minimisation calls, describing loyalty programs as &ldquo;honey pots&rdquo; (reported 7–10 December). Aggregate, per a media summary of OAIC figures: 667 Notifiable Data Breach notifications in January–June 2026 versus 662 in the prior period, with breaches affecting a million or more people rising from four to seven.</li>
+          </ul>
+          <p class="sources">Sources: iTnews on NemesIIS — <a href="https://www.itnews.com.au/news/nemesiis-microsoft-web-server-flaw-found-by-melbourne-researcher-under-rapid-attack-631027" target="_blank" rel="noopener">itnews.com.au</a> · WA SOC advisory 20261210001 — <a href="https://soc.cyber.wa.gov.au/advisories/20261210001-NET-Framework-Vulnerability-KEV/" target="_blank" rel="noopener">soc.cyber.wa.gov.au</a> · Insurance News on the ASIC/APRA/ASD briefing — <a href="https://www.insurancenews.com.au/regulatory-government/regulators-and-industry-discuss-cyber-risk-as-concern-mounts" target="_blank" rel="noopener">insurancenews.com.au</a> · Mi3 on the Privacy Commissioner — <a href="http://www.mi-3.com.au/09-12-2026/privacy-policy-public-face-your-personal-data-practice-commissioners-first-ever" target="_blank" rel="noopener">mi-3.com.au</a> · ARN — <a href="https://www.arnnet.com.au/article/4258262/woolworths-australia-post-megaport-cyber-incidents-the-new-normal.html" target="_blank" rel="noopener">arnnet.com.au</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sections">
+      <div class="wrap">
+        <h2>Read the study</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="/australia-hacks/cases/"><h3>The 17 cases</h3><p>Filterable case files, the supplier and operational cluster, the Queensland Justice watchlist and the MediSecure comparator.</p><span class="hub-cta">Browse the cases →</span></a>
+          <a class="hub-card" href="/australia-hacks/red/"><h3>Red team</h3><p>What repeatedly worked, why it worked, and the MITRE ATT&amp;CK-style mapping across the cases.</p><span class="hub-cta">Read the red lens →</span></a>
+          <a class="hub-card" href="/australia-hacks/blue/"><h3>Blue team, purple loop &amp; playbook</h3><p>Why controls failed, joint exercises that prove detections fire, and the prioritised P0/P1/P2 playbook.</p><span class="hub-cta">Read the blue lens →</span></a>
+          <a class="hub-card" href="/australia-hacks/kill-chains/"><h3>Kill chain addendums</h3><p>The findings mapped to the Unified Kill Chain, Diamond Model and Lockheed Martin Cyber Kill Chain — including where cases break each framework.</p><span class="hub-cta">Read the addendums →</span></a>
+          <a class="hub-card" href="/australia-hacks/limits/"><h3>Limits &amp; unknowns</h3><p>Evidence labels, methods, what public reporting does not tell us, open questions and sources.</p><span class="hub-cta">Read the limits →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>

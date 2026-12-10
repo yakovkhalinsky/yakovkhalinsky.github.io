@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Seventeen publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Red Team · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakovkhalinsky/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/">Overview</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/red/" class="nav-red" aria-current="page">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/">Limits</a>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">Australia Hacks · Red team</p>
+        <h1>Red team</h1>
+        <p class="lede">The access patterns, extortion logics and technique mapping across the seventeen cases.</p>
+      </div>
+    </header>
+    <section id="red">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge red">RED TEAM</span><h2>What repeatedly worked — and why</h2></div>
+        <p class="section-intro">Defensive, educational analysis only, at the level of published technique reporting. Nothing here goes beyond what the published sources say.</p>
+
+        <h3 style="margin-top:22px;">R1 · Initial access: people and credentials beat exploits — and suppliers beat perimeters</h3>
+        <p class="section-intro" style="margin-top:8px;"><strong>10 December update:</strong> simultaneity is not coordination. At least four distinct logics now co-exist in the same week — data-theft extortion (health), a bulk consumer-data sale claim (Woolworths), DDoS (NAB and, in media reporting, other major banks), and supplier/SaaS compromise plus checkout capture. Officials have explicitly denied a single actor for Woolworths, Australia Post and NAB. Any red-team reading that merges December into one campaign is contradicted by the public record.</p>
+        <div class="pattern-grid">
+          <div class="pattern-card red-top">
+            <h3>Vishing &amp; helpdesk social engineering</h3>
+            <p>Offshore and outsourced contact centres are high-volume, helpfulness-incentivised, and can hold broad CRM access. The attacker needs fluent English and a plausible internal story, not a zero-day. Qantas required <strong>no stolen password and bypassed no MFA</strong> — the victim <em>authorised</em> the malicious app. ASD&rsquo;s 2025–26 report describes helpdesk password-reset and MFA-token attacks generally.</p>
+            <p class="cases-line"><strong>Cases:</strong> Qantas (OAIC-documented) · Monash IVF (organisation-confirmed) · December health cluster (researcher-reported IT-support impersonation)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Credential stuffing &amp; reuse</h3>
+            <p>Credentials from <em>earlier</em> breaches — the Optus/Medibank/Latitude era — are a permanent ammunition stock. Any large Australian consumer login without phishing-resistant MFA <em>at login</em> is testable at scale.</p>
+            <p class="cases-line"><strong>Cases:</strong> Super funds (confirmed)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>A single stolen credential</h3>
+            <p>Legacy, order and audit systems often sit outside the SSO, MFA and EDR hardening applied to &ldquo;core&rdquo; systems — yet aggregate population-scale data. One credential was enough, three separate times.</p>
+            <p class="cases-line"><strong>Cases:</strong> iiNet (confirmed) · Cabrini (one admin account, confirmed) · Origin (media-reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Third-party &amp; SaaS compromise</h3>
+            <p>The Australian organisation inherits the vendor&rsquo;s patching, defaults and support-desk risk. Contracts and ISO 27001 attestation (Qantas&rsquo;s provider) did not prevent a default-configuration plus human failure.</p>
+            <p class="cases-line"><strong>Cases:</strong> Qantas provider · Canvas (vendor XSS) · Flight Centre booking system · Megaport customer servers · Australia Post test/API environments (reported) · the December supplier cluster (Boost, TFE, Crown, Village Roadshow)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Edge &amp; remote-access entry</h3>
+            <p>Health and legacy estates run internet-facing remote access. Once inside, Genea reporting shows classic progression to file server, domain controller, backup and the line-of-business application.</p>
+            <p class="cases-line"><strong>Cases:</strong> Genea — Citrix (court order as reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Web application flaws</h3>
+            <p>Custom web, enquiry and discussion features are less hardened than core platforms. Canvas shows a <em>second flaw of the same class</em> surviving the first fix.</p>
+            <p class="cases-line"><strong>Cases:</strong> Canvas stored XSS ×2 (reported) · Monash IVF website vulnerability · Bunnings system vulnerability (CVE undisclosed — not equated with NemesIIS)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Weak federated edge</h3>
+            <p>A federation of 1,500+ sites is only as strong as its least-resourced school — while the asset behind it, the central database, is population-scale.</p>
+            <p class="cases-line"><strong>Cases:</strong> Victorian Education — one school (OVIC finding)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Production data in the wrong place</h3>
+            <p>Not an entry technique but a blast-radius multiplier: real personal data in code libraries, test environments and retained inactive records turned modest intrusions into population-scale breaches.</p>
+            <p class="cases-line"><strong>Cases:</strong> Uni of Sydney · Victorian Education · Australia Post (reported)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Checkout tampering</h3>
+            <p>Every other retail case in this study is a database; 4WD Supacentre is a till. Unauthorised changes to the website itself may have captured payment details as customers typed them, from a company that does not store card numbers. Entry point unknown, and &ldquo;skimming&rdquo; remains inference — but the pattern needs no database, no records at rest and no extortion to monetise.</p>
+            <p class="cases-line"><strong>Cases:</strong> 4WD Supacentre (changes confirmed, entry unknown)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Cloud control plane</h3>
+            <p>A provider&rsquo;s platform, API and back-office database are a master key cut for thousands of customers at once. Megaport confirmed 20 physical servers accessed and 5 compromised of ~13,000 analysed — a small numerator that still forced a platform shutdown, suspended VMs and a trading halt.</p>
+            <p class="cases-line"><strong>Cases:</strong> Megaport / Latitude.sh (entry undisclosed)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>Availability without intrusion</h3>
+            <p>DDoS needs no credential, no vulnerability in the application sense and no data. NAB lost internet banking and its app for roughly five hours on 9 December with, on the bank&rsquo;s account, no accounts or data compromised — and still sat alongside Woolworths and Australia Post in national coordination meetings.</p>
+            <p class="cases-line"><strong>Cases:</strong> NAB (confirmed) · other major banks (media, targets unverified)</p>
+          </div>
+          <div class="pattern-card red-top">
+            <h3>AI-accelerated vulnerability discovery — context, not per-case proof</h3>
+            <p>Burke&rsquo;s briefed example — vulnerability to exploitation in 31 minutes versus 2.5 years historically — and ASD&rsquo;s NemesIIS alert (patch to mass exploitation in about a day) describe a compressed window. But no named December victim in the sources found attributed its intrusion to AI. The per-case proof points are DoorDash globally and Kinatico&rsquo;s &ldquo;AI agent driven activity&rdquo; in late November. This study does not fill Woolworths, Australia Post or Bunnings with AI.</p>
+            <p class="cases-line"><strong>Cases:</strong> DoorDash · Kinatico (cluster notes) — official context for the rest</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px;">R2 · Privilege, collection &amp; exfiltration — where documented</h3>
+        <p class="section-intro">Qantas: an authorised connected app running <strong>bulk API queries</strong> — legitimate tool, legitimate API, malicious destination; the hardest pattern to distinguish from business use without allow-listing and baselines. Genea: domain controller and backup access implies privilege escalation, with ~940 GB staged out to attacker cloud storage over roughly two weeks of presence (31 January – 14 February). Canvas: OAuth token generation to regain and extend access. Partnered Health&rsquo;s actor claims describe multi-server/SQL collection — <strong>unverified</strong>. In most other cases (iiNet, Uni Sydney, Vic Ed, Woolworths, AusPost, Origin, Monash) <strong>public reporting stops at &ldquo;accessed/copied&rdquo;</strong> — dwell time, staging, egress channel and tooling are simply not published, and this study does not fill those gaps with generic ransomware playbooks. The update adds no new dwell or tooling detail either: Bunnings discloses a vulnerability in kind and a record count, Megaport a server numerator, 4WD a capture window, Flight Centre a locus — and NAB, usefully, has no intrusion to describe at all.</p>
+
+        <h3 style="margin-top:28px;">R3 · Extortion has diversified away from encryption</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card red-top"><h3>Pure data extortion, deadline publication</h3><p>Steal, threaten, publish on deadline. <strong>Qantas, Genea.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Sale instead of ransom</h3><p>The dataset is listed for outright sale rather than ransomed back. <strong>Woolworths forum claim; MediSecure&rsquo;s US$50,000 listing in 2024.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Claimed private settlement / deletion</h3><p>Cheap for a claimant to assert, hard for the public to verify, reputationally useful either way. <strong>Canvas, Origin</strong> — with very different organisational responses.</p></div>
+          <div class="pattern-card red-top"><h3>Mass listing, staggered countdowns, no encryption</h3><p>Many victims listed at once, no encryption claim, clearnet countdowns expiring hours apart — ForHealth, Cabrini and Albury Wodonga on the morning of 11 December in reporting, Monash on the 13th, Estia on the 14th. Each deadline is its own news cycle. <strong>2027 Dataleaks, December 2026.</strong></p></div>
+          <div class="pattern-card red-top"><h3>No extortion at all</h3><p>The intrusion itself was the monetisation, or no demand is reported. <strong>Super-fund fraud, iiNet, Uni Sydney, Vic Ed, 4WD checkout capture, NAB DDoS.</strong></p></div>
+          <div class="pattern-card red-top"><h3>Defacement as leverage</h3><p>A ransom note placed on ~300 organisations&rsquo; login pages via custom themes — extortion as public embarrassment at platform scale. <strong>Canvas, 7 May 2026.</strong></p></div>
+        </div>
+
+        <h3 style="margin-top:28px;">R4 · Sector pattern</h3>
+        <p class="section-intro"><strong>Health</strong> is #1 by OAIC notification volume and dominates the severe-sensitivity cases (Genea, Partnered Health, Monash, the December cluster) — fragmented providers, legacy clinical and audit files, high blackmail sensitivity. <strong>Retail/loyalty and postal</strong> databases are #1 by record count (Woolworths, AusPost, Qantas) — identity-graph data (name + address + DOB + phone + email) whose main downstream harm is <strong>convincing scams and phishing</strong>, which every organisation&rsquo;s statement now warns about. <strong>Education</strong> is #1 by institution count, via shared platforms (Canvas, Vic Ed). The update widens the sector map without changing its centre of gravity: travel and hospitality suppliers (Flight Centre, TFE), loyalty and rewards providers (Boost, Crown, Dan Murphy&rsquo;s — the Privacy Commissioner&rsquo;s &ldquo;honey pots&rdquo;), a cloud provider (Megaport) and a big-four bank&rsquo;s channels (NAB). Health still owns the sensitivity, retail and postal still own the record counts, and <strong>suppliers now own the frequency</strong>.</p>
+
+        <h3 style="margin-top:28px;">MITRE ATT&amp;CK-style summary — only where evidence supports a mapping</h3>
+        <p class="section-intro">A blank means <em>insufficient public evidence</em> — not &ldquo;did not happen&rdquo;. The blanks are themselves a finding of this study.</p>
+        <div class="mitre">
+          <div class="mitre-row"><div class="mt">Phishing — voice (vishing) / impersonation<span class="code">T1566 · T1656</span></div><div class="mc"><span class="hit">Qantas</span> (OAIC) · <span class="hit">Monash IVF</span> (organisation) — social engineering</div></div>
+          <div class="mitre-row"><div class="mt">Valid accounts / credential stuffing<span class="code">T1078 · T1110.004</span></div><div class="mc"><span class="hit">Super funds</span> (stuffing, confirmed) · <span class="hit">iiNet</span> (stolen credential) · <span class="partial">Origin — media-reported only</span></div></div>
+          <div class="mitre-row"><div class="mt">Exploit public-facing application<span class="code">T1190</span></div><div class="mc"><span class="hit">Canvas</span> (XSS, reported) · <span class="hit">Monash IVF</span> (website vulnerability, detail not disclosed) · <span class="partial">Genea — Citrix, court-order report</span> · <span class="partial">Vic Ed — one school, detail not disclosed</span> · <span class="hit">Bunnings</span> (system vulnerability, technique unspecified — not equated with NemesIIS)</div></div>
+          <div class="mitre-row"><div class="mt">Supply chain / trusted relationship<span class="code">T1199 · T1195</span></div><div class="mc"><span class="hit">Qantas</span> (contracted provider) · <span class="hit">Canvas</span> (vendor) · <span class="partial">Origin — provider, media</span> · <span class="partial">AusPost — test environments, reported</span> · <span class="hit">Flight Centre</span> (third-party booking system) · <span class="hit">December supplier cluster</span> (Boost, TFE, Crown; Village Roadshow media-only)</div></div>
+          <div class="mitre-row"><div class="mt">OAuth connected app / token abuse<span class="code">T1550 · T1098</span></div><div class="mc"><span class="hit">Qantas</span> (connected app) · <span class="hit">Canvas</span> (OAuth token, reported)</div></div>
+          <div class="mitre-row"><div class="mt">Privilege escalation / domain controller compromise<span class="code">T1068 · T1003 (general)</span></div><div class="mc"><span class="hit">Genea</span> (DC accessed, reported) · <span class="partial">Partnered Health — actor claim only</span></div></div>
+          <div class="mitre-row"><div class="mt">Collection from local systems / central databases<span class="code">T1005 · T1213</span></div><div class="mc"><span class="hit">Every data case</span> — CRM, account data, patient systems, order systems, code-repo files, student DB, LMS data, clinic data, customer databases, test/payroll systems, audit files, a booking system, a cloud back-office database. <strong>NAB is the exception: no collection at all.</strong></div></div>
+          <div class="mitre-row"><div class="mt">Exfiltration via web / API / cloud<span class="code">T1567 · T1048</span></div><div class="mc"><span class="hit">Qantas</span> (bulk API) · <span class="hit">Genea</span> (~940 GB to cloud, reported) · <span class="hit">iiNet</span> (&ldquo;extracted&rdquo; per TPG) · <span class="hit">Uni Sydney</span> (downloaded) · <span class="hit">Vic Ed</span> (copied) · <span class="hit">Partnered Health</span> (taken; 11 files published) · <span class="hit">Monash</span> (copied) · <span class="partial">Woolworths — sample claimed</span> · super funds: fraud, not exfiltration-led</div></div>
+          <div class="mitre-row"><div class="mt">Data encrypted for impact<span class="code">T1486</span></div><div class="mc">Confirmed in the <span class="hit">MediSecure</span> comparator (database server). <span class="partial">Genea — ransomware, encryption scope not disclosed. Partnered Health — group is ransomware, encryption not disclosed.</span> Absent or unreported across the rest of the set.</div></div>
+          <div class="mitre-row"><div class="mt">Defacement / extortion note<span class="code">T1491</span></div><div class="mc"><span class="hit">Canvas</span> — ransom note on ~300 organisations&rsquo; login pages</div></div>
+          <div class="mitre-row"><div class="mt">Web portal capture — checkout<span class="code">T1056.003</span></div><div class="mc"><span class="partial">4WD Supacentre — unauthorised website changes confirmed, payment capture &ldquo;may have&rdquo; occurred; skimming is inference, entry unknown</span></div></div>
+          <div class="mitre-row"><div class="mt">Network denial of service<span class="code">T1498</span></div><div class="mc"><span class="hit">NAB</span> (DDoS, ~5 hours, no data compromised on the bank&rsquo;s account) · <span class="partial">other major banks — media, exact targets unverified</span></div></div>
+          <div class="mitre-row"><div class="mt">Financial theft<span class="code">T1657</span></div><div class="mc"><span class="hit">Super funds</span> — ~A$500,000 across four accounts</div></div>
+        </div>
+        <p class="mitre-legend">Solid case names = supported by an organisation or regulator statement, or strong reporting as labelled in the case file. Amber = partial, media-reported or actor-claimed only.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>

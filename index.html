@@ -9,6 +9,35 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     <link rel="stylesheet" href="/styles.css">
+    <style id="homepage-compact">
+        /* Homepage only: compact hero cards, newest first.
+           Scoped here rather than in /styles.css so no other page changes. */
+        .hero { padding: clamp(2.5rem, 7vh, 4.5rem) 1.5rem; }
+        .hero-content { width: min(920px, 100%); max-width: 920px; }
+        .hero .tagline { margin-bottom: 1.5rem; }
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin: 0 auto 1.5rem;
+            text-align: left;
+        }
+        .hero-cards .hero-card {
+            display: flex;
+            flex-direction: column;
+            max-width: none;
+            margin: 0;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+        .hero-cards .hero-card-label { margin-bottom: 0.35rem; font-size: 0.68rem; }
+        .hero-cards .hero-card-title { margin-bottom: 0.35rem; font-size: 1.1rem; line-height: 1.3; }
+        .hero-cards .hero-card-desc { flex: 1; margin-bottom: 0.75rem; font-size: 0.9rem; line-height: 1.45; }
+        .hero-cards .hero-card-cta { font-size: 0.9rem; }
+        @media (max-width: 700px) {
+            .hero-cards { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <main class="page">
@@ -19,42 +48,44 @@
                 <p class="tagline">
                     Exploring software systems, AI operations, and the engineering practices that make products reliable.
                 </p>
-                <a class="hero-card" href="/agent-fleet-research/">
-                    <span class="hero-card-label">Research · 4 July 2026</span>
-                    <strong class="hero-card-title">Agent Fleet Research</strong>
-                    <span class="hero-card-desc">Five papers on multi-agent operations, failure modes, role taxonomy, and evaluation.</span>
-                    <span class="hero-card-cta">Read the papers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
-                <a class="hero-card" href="/memory-systems-for-agent-fleets/">
-                    <span class="hero-card-label">Research · 7 July 2026</span>
-                    <strong class="hero-card-title">Memory Systems for Agent Fleets</strong>
-                    <span class="hero-card-desc">Four papers on local-first memory runtimes, sync contracts, explicit identity, and federated failure modes.</span>
-                    <span class="hero-card-cta">Read the papers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
-                <a class="hero-card" href="/agent-role-perspectives/">
-                    <span class="hero-card-label">Research · 8 July 2026</span>
-                    <strong class="hero-card-title">Agent Role Perspectives</strong>
-                    <span class="hero-card-desc">How each role in a six-role operations fleet experiences collaboration, with companion artefact pages.</span>
-                    <span class="hero-card-cta">Read the paper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
-                <a class="hero-card" href="/agentic-team-protocol/">
-                    <span class="hero-card-label">Research · 11 July 2026</span>
-                    <strong class="hero-card-title">Agentic Team Protocol</strong>
-                    <span class="hero-card-desc">A harness-agnostic protocol for role-based agent teams, with pi.dev, Claude, and Cursor instantiation patterns.</span>
-                    <span class="hero-card-cta">Read the paper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
-                <a class="hero-card" href="/s2ui/">
-                    <span class="hero-card-label">Protocol · 23 November 2026</span>
-                    <strong class="hero-card-title">S2UI — Supervisor-to-UI</strong>
-                    <span class="hero-card-desc">A profile of A2UI 1.0 that standardises how a supervisor of agent teams publishes run state to a user interface.</span>
-                    <span class="hero-card-cta">Read the spec <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
-                <a class="hero-card" href="/australia-hacks/">
-                    <span class="hero-card-label">Research · 9 December 2026</span>
-                    <strong class="hero-card-title">Australia Hacks — Red vs Blue Study</strong>
-                    <span class="hero-card-desc">Seventeen publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses.</span>
-                    <span class="hero-card-cta">Read the study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </a>
+                <div class="hero-cards">
+                    <a class="hero-card" href="/australia-hacks/">
+                        <span class="hero-card-label">Research · 9 December 2026</span>
+                        <strong class="hero-card-title">Australia Hacks — Red vs Blue Study</strong>
+                        <span class="hero-card-desc">Seventeen publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses.</span>
+                        <span class="hero-card-cta">Read the study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                    <a class="hero-card" href="/s2ui/">
+                        <span class="hero-card-label">Protocol · 23 November 2026</span>
+                        <strong class="hero-card-title">S2UI — Supervisor-to-UI</strong>
+                        <span class="hero-card-desc">A profile of A2UI 1.0 that standardises how a supervisor of agent teams publishes run state to a user interface.</span>
+                        <span class="hero-card-cta">Read the spec <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                    <a class="hero-card" href="/agentic-team-protocol/">
+                        <span class="hero-card-label">Research · 11 July 2026</span>
+                        <strong class="hero-card-title">Agentic Team Protocol</strong>
+                        <span class="hero-card-desc">A harness-agnostic protocol for role-based agent teams, with pi.dev, Claude, and Cursor instantiation patterns.</span>
+                        <span class="hero-card-cta">Read the paper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                    <a class="hero-card" href="/agent-role-perspectives/">
+                        <span class="hero-card-label">Research · 8 July 2026</span>
+                        <strong class="hero-card-title">Agent Role Perspectives</strong>
+                        <span class="hero-card-desc">How each role in a six-role operations fleet experiences collaboration, with companion artefact pages.</span>
+                        <span class="hero-card-cta">Read the paper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                    <a class="hero-card" href="/memory-systems-for-agent-fleets/">
+                        <span class="hero-card-label">Research · 7 July 2026</span>
+                        <strong class="hero-card-title">Memory Systems for Agent Fleets</strong>
+                        <span class="hero-card-desc">Four papers on local-first memory runtimes, sync contracts, explicit identity, and federated failure modes.</span>
+                        <span class="hero-card-cta">Read the papers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                    <a class="hero-card" href="/agent-fleet-research/">
+                        <span class="hero-card-label">Research · 4 July 2026</span>
+                        <strong class="hero-card-title">Agent Fleet Research</strong>
+                        <span class="hero-card-desc">Five papers on multi-agent operations, failure modes, role taxonomy, and evaluation.</span>
+                        <span class="hero-card-cta">Read the papers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </a>
+                </div>
                 <nav class="cta" aria-label="Primary">
                     <a class="button-secondary" href="/music/">Music</a>
                     <a class="button-secondary" href="https://github.com/yakovkhalinsky">GitHub</a>
@@ -67,21 +98,21 @@
             <div class="container">
                 <h2>Research</h2>
                 <div class="link-grid">
-                    <a class="card" href="/agent-fleet-research/">
-                        <span class="icon" aria-hidden="true">AF</span>
-                        <div><strong>Agent Fleet Research</strong><span>4 July 2026</span><span>Multi-agent operations fleets, roles, failure modes, and evaluation</span></div>
-                    </a>
-                    <a class="card" href="/memory-systems-for-agent-fleets/">
-                        <span class="icon" aria-hidden="true">MS</span>
-                        <div><strong>Memory Systems for Agent Fleets</strong><span>7 July 2026</span><span>Local-first memory, sync, identity, and federated failure modes</span></div>
+                    <a class="card" href="/agentic-team-protocol/">
+                        <span class="icon" aria-hidden="true">TP</span>
+                        <div><strong>Agentic Team Protocol</strong><span>11 July 2026</span><span>Harness-agnostic protocol for role-based agent teams</span></div>
                     </a>
                     <a class="card" href="/agent-role-perspectives/">
                         <span class="icon" aria-hidden="true">RP</span>
                         <div><strong>Agent Role Perspectives</strong><span>8 July 2026</span><span>How each role in a six-role operations fleet experiences collaboration</span></div>
                     </a>
-                    <a class="card" href="/agentic-team-protocol/">
-                        <span class="icon" aria-hidden="true">TP</span>
-                        <div><strong>Agentic Team Protocol</strong><span>11 July 2026</span><span>Harness-agnostic protocol for role-based agent teams</span></div>
+                    <a class="card" href="/memory-systems-for-agent-fleets/">
+                        <span class="icon" aria-hidden="true">MS</span>
+                        <div><strong>Memory Systems for Agent Fleets</strong><span>7 July 2026</span><span>Local-first memory, sync, identity, and federated failure modes</span></div>
+                    </a>
+                    <a class="card" href="/agent-fleet-research/">
+                        <span class="icon" aria-hidden="true">AF</span>
+                        <div><strong>Agent Fleet Research</strong><span>4 July 2026</span><span>Multi-agent operations fleets, roles, failure modes, and evaluation</span></div>
                     </a>
                 </div>
             </div>

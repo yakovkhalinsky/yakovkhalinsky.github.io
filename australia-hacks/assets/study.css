@@ -502,3 +502,17 @@ body [id] { scroll-margin-top:var(--anchor-offset); }
 .back-to-top a { color:var(--ink-2); }
 @media (max-width:860px) { .reading-paths { grid-template-columns:1fr; } .case-jump ul { grid-template-columns:1fr 1fr; } }
 @media (max-width:540px) { .page-pager { grid-template-columns:1fr; } .pager-next { text-align:left; } .case-jump ul { grid-template-columns:1fr; } }
+
+/* ===== v4 dated updates ===== */
+.update-list { display:grid; gap:12px; margin-top:18px; }
+.update-date { font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin:0 0 6px; }
+.update-card .update-covers, .update-covers { font-size:.85rem; color:var(--ink-3); margin-top:8px; }
+.latest-update { margin-top:0; }
+.latest-update h2 { margin-bottom:8px; }
+.update-meta { font-size:.88rem; color:var(--ink-3); }
+@media (max-width:600px) { .study-subnav a { padding:6px 9px; font-size:.82rem; } }
+.svf { border-top-color:var(--site-accent); }
+.svf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:12px; }
+.svf-col h4 { font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; margin:0 0 8px; }
+.svf-col ul { padding-left:18px; }
+@media (max-width:860px) { .svf-grid { grid-template-columns:1fr; } }

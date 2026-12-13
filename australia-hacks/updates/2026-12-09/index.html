@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Twelve publicly reported Australian breaches from 2025–26. The headline finding: the biggest breaches were mostly not encryption-first ransomware against core systems." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Update — Wednesday 9 December 2026 · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/">Overview</a>
+        <a href="/australia-hacks/updates/" aria-current="page">Updates</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/red/" class="nav-red">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/">Limits</a>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">Australia Hacks · Update · Initial study · Position 9 December 2026</p>
+        <h1>The study is published: 12 cases, red vs blue</h1>
+        <p class="lede">Twelve publicly reported Australian breaches from 2025–26. The headline finding: the biggest breaches were mostly not encryption-first ransomware against core systems.</p>
+      </div>
+    </header>
+    <section id="update">
+      <div class="wrap">
+        <p class="update-meta"><a href="/australia-hacks/updates/">← All updates</a> · Published Wednesday 9 December 2026 · Initial study · Position 9 December 2026</p>
+        <p class="section-intro">This study was first published with a 9 December position and 12 cases. Case files have been updated since; this entry records what was published that day, not a frozen copy of each case.</p>
+        <div class="update-box">
+          <h3>The initial study</h3>
+          <ul>
+            <li><strong>Twelve cases.</strong> <a href="/australia-hacks/cases/#case-qantas">01 Qantas</a> · <a href="/australia-hacks/cases/#case-super">02 Super funds</a> · <a href="/australia-hacks/cases/#case-genea">03 Genea</a> · <a href="/australia-hacks/cases/#case-iinet">04 iiNet / TPG</a> · <a href="/australia-hacks/cases/#case-usyd">05 University of Sydney</a> · <a href="/australia-hacks/cases/#case-viced">06 Victorian Education</a> · <a href="/australia-hacks/cases/#case-canvas">07 Instructure Canvas</a> · <a href="/australia-hacks/cases/#case-partnered">08 Partnered Health</a> · <a href="/australia-hacks/cases/#case-origin">09 Origin Energy</a> · <a href="/australia-hacks/cases/#case-woolworths">10 Woolworths</a> · <a href="/australia-hacks/cases/#case-auspost">11 Australia Post</a> · <a href="/australia-hacks/cases/#case-monash">12 Monash IVF &amp; Dec health cluster</a>.</li>
+            <li><strong>The headline finding:</strong> the biggest breaches were mostly not encryption-first ransomware against core systems. They were people, credentials, trusted platforms and data left in the wrong place.</li>
+            <li><strong>Evidence labels from the start.</strong> <span class="chip confirmed">Confirmed</span> <span class="chip official">Official finding</span> <span class="chip media">Media report</span> <span class="chip actor">Actor claim</span> <span class="chip unknown">Not disclosed</span> <span class="chip developing">Developing</span> — actor claims are never presented as facts. See <a href="/australia-hacks/limits/#evidence-labels">how the labels work</a>.</li>
+            <li><span class="chip developing">Developing</span> The December cases — Woolworths, Australia Post and Monash IVF / the health cluster — were still developing at publication, with vectors and totals largely <span class="chip unknown">Not disclosed</span>.</li>
+          </ul>
+          <p class="sources">Sources: primary and official sources were prioritised throughout, and full per-case sources are listed in each <a href="/australia-hacks/cases/">case file</a>. Methods and limits: <a href="/australia-hacks/limits/#about-study">About this study</a>.</p>
+        </div>
+        <div class="update-box svf" id="statements-vs-facts">
+          <h3>Statements vs facts</h3>
+          <p>Who said what, what is actually established, and what nobody has shown yet. <a href="/australia-hacks/updates/#how-to-read">How to read this</a>.</p>
+          <div class="svf-grid">
+          <div class="svf-col"><h4>Said or claimed</h4><ul><li><strong>A forum seller, &ldquo;KrimCo&rdquo;</strong> (reported 7 Dec): 10.3 million Woolworths records for sale. <span class="chip actor">Actor / seller claim</span> Woolworths said a sample claimed to relate to its customers was not yet verified.</li><li><strong>A person claiming to be the Origin hacker</strong>: &ldquo;we already settled everything with Origin Energy privately&rdquo;. Origin did not confirm any agreement.</li><li><strong>Instructure</strong> (May 2026) told customers it had reached an agreement with the Canvas actor and been given evidence copies were deleted.</li></ul></div>
+          <div class="svf-col"><h4>Established</h4><ul><li><strong>OAIC</strong> on Qantas: an agent was talked into authorising a malicious connected app — no password stolen, no MFA bypassed. <span class="chip official">Official finding</span></li><li><strong>OVIC</strong> on Victorian Education: one compromised school, then the central student database. <span class="chip official">Official finding</span></li><li><strong>Monash IVF</strong> (8 Dec): 53 patients confirmed with financial information affected — a subset, not a total. <span class="chip confirmed">Confirmed</span></li></ul></div>
+          <div class="svf-col"><h4>Still unknown</h4><ul><li>December vectors and totals, largely <span class="chip unknown">Not disclosed</span>.</li><li>Whether anyone paid, in any case: an agreement story is not a confirmed payment, and &ldquo;no confirmed payment&rdquo; is not proof nobody paid.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="page-pager wrap" aria-label="Updates"><span></span><a class="pager-next" rel="next" href="/australia-hacks/updates/2026-12-10/"><span class="pager-eyebrow">Newer update →</span><strong>Thursday 10 December 2026</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>

@@ -5,7 +5,7 @@
         var details = Array.prototype.slice.call(document.querySelectorAll('#caseDetails .case-detail[data-patterns]'));
         var countEl = document.getElementById('filterCount');
         var labels = {
-          all: 'all 17 cases',
+          all: 'all 22 cases',
           social: 'social engineering cases',
           credential: 'credential cases',
           thirdparty: 'third-party / SaaS cases',
@@ -24,7 +24,7 @@
           }
           cards.forEach(function (c) { var m = match(c); c.classList.toggle('hidden-case', !m); if (m) n++; });
           details.forEach(function (d) { d.classList.toggle('hidden-case', !match(d)); });
-          if (countEl) countEl.textContent = key === 'all' ? 'Showing all 17 cases' : 'Showing ' + n + ' of 17 — ' + labels[key];
+          if (countEl) countEl.textContent = key === 'all' ? 'Showing all 22 cases' : 'Showing ' + n + ' of 22 — ' + labels[key];
         }
         buttons.forEach(function (b) {
           b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });

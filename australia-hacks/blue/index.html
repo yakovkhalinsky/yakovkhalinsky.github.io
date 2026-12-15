@@ -54,7 +54,7 @@
           </div>
           <div class="pattern-card blue-top">
             <h3>Credential stuffing — super funds</h3>
-            <p><strong>MFA at login, not just at transaction</strong>; breached-password screening (k-anonymity lists); rate-limiting and bot management; device and behavioural anomaly detection; step-up verification for withdrawals and bank-detail changes; withdrawal cooling-off periods. Detection worked unevenly: Rest&rsquo;s portal shutdown limited its loss to zero, while AustralianSuper&rsquo;s four accounts show transaction monitoring must be tied to login-risk signals.</p>
+            <p><strong>MFA at login, not just at transaction</strong>; breached-password screening (k-anonymity lists); rate-limiting and bot management; device and behavioural anomaly detection; step-up verification for withdrawals and bank-detail changes; withdrawal cooling-off periods. Detection worked unevenly: Rest&rsquo;s portal shutdown limited its loss to zero, while AustralianSuper&rsquo;s 10 affected members show transaction monitoring must be tied to login-risk signals.</p>
           </div>
           <div class="pattern-card blue-top">
             <h3>Single credential &amp; legacy systems — iiNet, Cabrini, Origin (reported)</h3>
@@ -118,7 +118,7 @@
 
   <div class="pattern-card blue-top">
     <h3>2. Credential stuffing and the withdrawal chain</h3>
-    <p><strong>Teaches:</strong> a login is not the loss event; the chain is. The <a href="/australia-hacks/cases/#case-super">super funds</a> (confirmed stuffing with credentials from earlier, unrelated breaches) split on what happened next: AustralianSuper reported four members losing ~A$500,000 in total, Rest no funds transferred after its portal shutdown. Contemporary reporting, not a regulator finding, described the login-MFA asymmetry. Carry login risk into detail changes and withdrawals.</p>
+    <p><strong>Teaches:</strong> a login is not the loss event; the chain is. The <a href="/australia-hacks/cases/#case-super">super funds</a> (confirmed stuffing with credentials from earlier, unrelated breaches) split on what happened next: AustralianSuper reported 10 members with a combined $750,000 transferred out, fully reimbursed (11 April 2025), Rest no funds transferred after its portal shutdown. Contemporary reporting, not a regulator finding, described the login-MFA asymmetry. Carry login risk into detail changes and withdrawals.</p>
     <p><strong>Would not have helped, alone:</strong> transaction-time MFA that ignores how the session began, or a breached-password list checked only at registration. Weakly sourced SIM-swap claims are not established.</p>
   </div>
 
@@ -213,7 +213,7 @@
           <article class="exercise-card">
             <div class="ex-top"><span class="ex-num">EXERCISE 02 · TECHNICAL</span><span class="chip confirmed">From Case 02</span></div>
             <h3>The super-funds exercise — the reused-password chain</h3>
-            <p class="ex-source"><strong>Built from:</strong> Super funds, Mar–Apr 2025 — credential stuffing with passwords from earlier, unrelated breaches. AustralianSuper: ~600 accounts probed, 4 members lost ~A$500,000 in total. Rest: ~8,000 members, no funds transferred after a fast portal shutdown.</p>
+            <p class="ex-source"><strong>Built from:</strong> Super funds, Mar–Apr 2025 — credential stuffing with passwords from earlier, unrelated breaches. AustralianSuper: ~600 accounts probed, 10 members had a combined $750,000 transferred out, fully reimbursed. Rest: ~8,000 members, no funds transferred after a fast portal shutdown.</p>
             <div class="ex-cols">
               <div class="red-col"><h4>Red emulates</h4><p>A controlled credential-stuffing run against test accounts using <strong>known breached passwords</strong> (from a breached-password corpus, never real member credentials), followed by a simulated bank-detail change and withdrawal attempt on any account that gets in.</p></div>
               <div class="blue-col"><h4>Blue watches live for</h4><p><strong>Login MFA coverage</strong> (at login, not only at transaction), breached-password screening hits, rate-limit / bot signals, and whether <strong>login-risk feeds transaction step-up</strong> — a risky login should raise the bar for the withdrawal that follows.</p></div>

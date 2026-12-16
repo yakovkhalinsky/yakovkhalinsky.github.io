@@ -516,3 +516,41 @@ body [id] { scroll-margin-top:var(--anchor-offset); }
 .svf-col h4 { font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; margin:0 0 8px; }
 .svf-col ul { padding-left:18px; }
 @media (max-width:860px) { .svf-grid { grid-template-columns:1fr; } }
+
+/* ===== Connections page (prototype, 17 Dec 2026) =====
+   Type tags are deliberately neutral: .chip colours mean evidence only.
+   The hub-spoke look is the accessible list itself (hub bar + railed
+   member list), so it works with no JS, on mobile, and in a screen reader. */
+.conn-index-group{margin-top:14px}
+.conn-index-group:first-of-type{margin-top:4px}
+.conn-index-group h3{font-size:.85rem;margin-bottom:7px}
+.conn-index-group h3 a{color:var(--ink);text-decoration:none}
+.conn-index-group h3 a:hover{color:var(--site-accent)}
+.conn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.conn-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--site-accent);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.conn-wide{grid-column:1/-1}
+.conn-hub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.conn-hub h3{font-size:1.15rem;margin:0}
+.conn-tag{font-family:var(--site-mono);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--surface)}
+.conn-basis{font-size:.93rem;color:var(--ink-2);margin-bottom:12px}
+.conn-members{list-style:none;margin:0 0 12px 10px;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.conn-members li{position:relative;padding:6px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px}
+.conn-members li::before{content:"";position:absolute;left:-18px;top:50%;width:14px;border-top:2px solid var(--line)}
+.conn-wide .conn-members{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.conn-member{display:inline-flex;align-items:center;min-height:37px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600;background:var(--surface)}
+.conn-member:hover{background:var(--surface-2);border-color:var(--site-accent)}
+.conn-note{flex-basis:100%;font-size:.84rem;color:var(--ink-3)}
+.conn-not{font-size:.88rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+.conn-not strong{color:var(--ink)}
+.conn-subhead{margin-top:30px}
+.conn-pills{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:14px 0;padding:0}
+.conn-pills a{display:inline-flex;align-items:center;min-height:37px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
+.conn-pills a:hover{background:var(--surface-2);border-color:var(--site-accent)}
+.conn-backlink{font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+@media (max-width:860px){.conn-grid,.conn-wide .conn-members{grid-template-columns:1fr}}
+/* 8th nav item, measured: subnav 55px desktop, 93px at 375-600px (existing 113px offset covers it), 133px at <=360px */
+@media (max-width:370px){:root{--anchor-offset:150px}}
+.conn-wide .conn-members{border-left:none;margin-left:0;padding-left:0}
+.conn-wide .conn-members li{border-left:2px solid var(--line);padding-left:16px}
+.conn-wide .conn-members li::before{left:0;width:12px}
+@media (max-width:860px){.conn-wide .conn-members li{border-left:none;padding-left:0}.conn-wide .conn-members{border-left:2px solid var(--line);margin-left:10px;padding-left:18px}.conn-wide .conn-members li::before{left:-18px;width:14px}}

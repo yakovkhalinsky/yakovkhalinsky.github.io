@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Twenty-four publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses." />
+    <meta name="description" content="Publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses, with evidence labels kept separate." />
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
   </head>
   <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap site-header-in">
         <a class="site-wordmark" href="/">Yakov Khalinsky</a>
@@ -34,12 +35,13 @@
         <a href="/australia-hacks/limits/">Limits</a>
       </div>
     </nav>
-
+    <main id="main">
     <header class="page-head">
       <div class="wrap">
         <p class="dateline">Australia Hacks · Blue and purple teams</p>
         <h1>Blue team, purple loop &amp; playbook</h1>
         <p class="lede">The controls that would have changed the outcome, exercises to prove they fire, and what to do first.</p>
+        <p class="synthesis-note">Synthesis with dated notes to 14 December 2026 on earlier cases; cases to 17 December 2026. The cases and clusters added from 14 December onward (Quest, the booking platforms, Canva, Yotpo, Corrective Services NSW among them) are not drawn on below yet.</p>
         <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#blue">Why controls failed</a></li><li><a href="#learnings">Learnings</a></li><li><a href="#what-worked">What worked</a></li><li><a href="#purple">Purple loop</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#run-sheets">Run sheets 01–07</a></li><li><a href="#mitre-hypotheses">MITRE hypotheses</a></li><li><a href="#playbook">Playbook</a></li><li><a href="#playbook-p0">P0 · 30 days</a></li><li><a href="#playbook-p1">P1 · 90 days</a></li><li><a href="#playbook-p2">P2 · 12 months</a></li><li><a href="#actions">Owner &amp; proof</a></li></ul></nav>
       </div>
     </header>
@@ -200,7 +202,7 @@
 
         <div class="exercise-grid">
           <article class="exercise-card">
-            <div class="ex-top"><span class="ex-num">EXERCISE 01 · TECHNICAL + PROCESS</span><span class="chip official">From Case 01</span></div>
+            <div class="ex-top"><span class="ex-num">EXERCISE 01 · TECHNICAL + PROCESS</span><span class="tag-neutral">From Case 01</span></div>
             <h3>The Qantas exercise — the helpful authorisation</h3>
             <p class="ex-source"><strong>Built from:</strong> Qantas — vishing of an overseas contact-centre agent who authorised a malicious Salesforce Data Loader connected app; bulk API exfiltration followed. OAIC finding: a default configuration let any end user authorise a third-party app.</p>
             <div class="ex-cols">
@@ -212,7 +214,7 @@
           </article>
 
           <article class="exercise-card">
-            <div class="ex-top"><span class="ex-num">EXERCISE 02 · TECHNICAL</span><span class="chip confirmed">From Case 02</span></div>
+            <div class="ex-top"><span class="ex-num">EXERCISE 02 · TECHNICAL</span><span class="tag-neutral">From Case 02</span></div>
             <h3>The super-funds exercise — the reused-password chain</h3>
             <p class="ex-source"><strong>Built from:</strong> Super funds, Mar–Apr 2025 — credential stuffing with passwords from earlier, unrelated breaches. AustralianSuper: ~600 accounts probed, 10 members had a combined $750,000 transferred out, fully reimbursed. Rest: ~8,000 members, no funds transferred after a fast portal shutdown.</p>
             <div class="ex-cols">
@@ -224,7 +226,7 @@
           </article>
 
           <article class="exercise-card">
-            <div class="ex-top"><span class="ex-num">EXERCISE 03 · TECHNICAL</span><span class="chip media">From Cases 03 + 06</span></div>
+            <div class="ex-top"><span class="ex-num">EXERCISE 03 · TECHNICAL</span><span class="tag-neutral">From Cases 03 + 06</span></div>
             <h3>The edge-to-core exercise — one weak entry, one central asset</h3>
             <p class="ex-source"><strong>Built from:</strong> Genea — entry via the Citrix environment (per court order as reported), then file server, domain controller, backup program and patient system, with ~940 GB exfiltrated; and Victorian Education — one school&rsquo;s IT system compromised, then the central student database (OVIC finding).</p>
             <div class="ex-cols">
@@ -236,7 +238,7 @@
           </article>
 
           <article class="exercise-card">
-            <div class="ex-top"><span class="ex-num">EXERCISE 04 · TABLETOP</span><span class="chip confirmed">From Case 09</span></div>
+            <div class="ex-top"><span class="ex-num">EXERCISE 04 · TABLETOP</span><span class="tag-neutral">From Case 09</span></div>
             <h3>The Origin exercise — the claimant at the door</h3>
             <p class="ex-source"><strong>Built from:</strong> Origin Energy — aware of a possible breach on 2 July 2026, initially assessed as not credible; unauthorised access confirmed and notifications begun on 22 July. No technical intrusion is emulated here — the failure was triage, not tooling.</p>
             <div class="ex-cols">
@@ -253,7 +255,7 @@
 
 <div class="exercise-grid">
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">RUN SHEET 01 · QANTAS PATTERN</span><span class="chip official">Existing</span></div>
+    <div class="ex-top"><span class="ex-num">RUN SHEET 01 · QANTAS PATTERN</span><span class="tag-neutral">Existing</span></div>
     <h3>The helpful authorisation</h3>
     <p><strong>Objective:</strong> prove a persuaded agent still cannot create bulk access. <strong>Red:</strong> scripted &ldquo;IT&rdquo; call, then bulk test-tenant queries if consent succeeds. <strong>Blue:</strong> callback; grant, publisher and volume visible live.</p>
     <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: pass only if process or policy stops consent, or the app is revoked before the synthetic query set completes.</li></ul></div>
@@ -261,7 +263,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">RUN SHEET 02 · SUPER-FUNDS PATTERN</span><span class="chip confirmed">Existing</span></div>
+    <div class="ex-top"><span class="ex-num">RUN SHEET 02 · SUPER-FUNDS PATTERN</span><span class="tag-neutral">Existing</span></div>
     <h3>The reused-password chain</h3>
     <p><strong>Objective:</strong> prove login risk changes what a session may do next. <strong>Red:</strong> test-account stuffing with breached passwords (never real credentials), then detail change and withdrawal. <strong>Blue:</strong> screening, rate limits, login MFA, step-up joined up.</p>
     <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: no flagged test session completes both a detail change and a withdrawal without step-up or cooling-off.</li><li>Pre-agree who may mitigate at portal level.</li></ul></div>
@@ -269,7 +271,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">RUN SHEET 03 · EDGE-TO-CORE</span><span class="chip media">Existing</span></div>
+    <div class="ex-top"><span class="ex-num">RUN SHEET 03 · EDGE-TO-CORE</span><span class="tag-neutral">Existing</span></div>
     <h3>One weak entry, one central asset</h3>
     <p><strong>Objective:</strong> find the choke point before an intruder does. <strong>Red:</strong> authorised gateway/site entry, path to core, synthetic egress. <strong>Blue:</strong> segmentation blocks; EDR, backup and egress alerts page a person.</p>
     <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: movement blocked at the named segment, and egress alerted before an agreed fraction of the synthetic set leaves.</li></ul></div>
@@ -277,7 +279,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">RUN SHEET 04 · ORIGIN PATTERN</span><span class="chip confirmed">Existing tabletop</span></div>
+    <div class="ex-top"><span class="ex-num">RUN SHEET 04 · ORIGIN PATTERN</span><span class="tag-neutral">Existing tabletop</span></div>
     <h3>The claimant at the door</h3>
     <p><strong>Objective:</strong> remove credibility from the escalation decision. <strong>Red:</strong> synthetic sample, media deadline, contradictory follow-ups including an unagreed &ldquo;settled privately&rdquo; line. <strong>Blue:</strong> named verifier, rule-based escalation, holding line.</p>
     <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: sample plus deadline escalates automatically, whatever the room&rsquo;s initial scepticism.</li><li>Set your maximum time to a verified / not-verified call.</li></ul></div>
@@ -285,7 +287,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">EXERCISE 05 · NEW TABLETOP</span><span class="chip developing">Woolworths / Megaport / Bunnings</span></div>
+    <div class="ex-top"><span class="ex-num">EXERCISE 05 · NEW TABLETOP</span><span class="tag-neutral">Woolworths / Megaport / Bunnings</span></div>
     <h3>Offline, or fix it live?</h3>
     <p class="ex-source">December made defender-imposed outage first-class, with <a href="/australia-hacks/cases/#case-bunnings">Bunnings</a> as the bounded-fix contrast. No vector is assumed for <a href="/australia-hacks/cases/#case-woolworths">Woolworths</a> or <a href="/australia-hacks/cases/#case-megaport">Megaport</a>.</p>
     <p><strong>Objective:</strong> decide on evidence and blast radius, then operate manually. <strong>Red / facilitator:</strong> unusual activity, unverified sample, second system, restoration pressure before forensics finish. <strong>Blue:</strong> named authority, preservation, manual operations, staged-restoration criteria.</p>
@@ -294,7 +296,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">EXERCISE 06 · NEW</span><span class="chip confirmed">Canvas / Flight Centre pattern</span></div>
+    <div class="ex-top"><span class="ex-num">EXERCISE 06 · NEW</span><span class="tag-neutral">Canvas / Flight Centre pattern</span></div>
     <h3>The supplier is the incident</h3>
     <p class="ex-source"><a href="/australia-hacks/cases/#case-canvas">Canvas</a> (mechanism reported) and <a href="/australia-hacks/cases/#case-flightcentre">Flight Centre</a> (supplier and vector unnamed) leave customers explaining systems they do not run.</p>
     <p><strong>Objective:</strong> bound, revoke and communicate before the supplier&rsquo;s final report. <strong>Red / facilitator:</strong> incomplete notice, larger actor claim, second access after &ldquo;contained&rdquo;. <strong>Blue:</strong> own logs/scopes checked, keys rotated, fallback invoked, facts kept separate.</p>
@@ -303,7 +305,7 @@
   </article>
 
   <article class="exercise-card">
-    <div class="ex-top"><span class="ex-num">EXERCISE 07 · NEW TABLETOP</span><span class="chip actor">Countdown pattern</span></div>
+    <div class="ex-top"><span class="ex-num">EXERCISE 07 · NEW TABLETOP</span><span class="tag-neutral">Countdown pattern</span></div>
     <h3>Extortion deadline, public clock</h3>
     <p class="ex-source">the <a href="/australia-hacks/cases/#case-monash">health cluster&rsquo;s</a> staggered 11&ndash;14 December deadlines are actor/media-reported pressure; <a href="/australia-hacks/cases/#case-auspost">Australia Post</a> shows who was told when becoming the incident. No dataset or payment is assumed.</p>
     <p><strong>Objective:</strong> separate verification, continuity, notification and payment governance under a countdown. <strong>Red / facilitator:</strong> unconfirmable row counts, deadline moved forward, journalist learning first, injunction that removes nothing. <strong>Blue:</strong> evidence-labelled record, pre-decided payment authority and legal checks, ASD/ACSC and OAIC engagement, Part 3 clock starting only if a reporting entity pays.</p>
@@ -409,6 +411,8 @@
 
     <nav class="page-pager wrap" aria-label="Study pages"><a class="pager-prev" rel="prev" href="/australia-hacks/red/"><span class="pager-eyebrow">← Previous</span><strong>Red team</strong></a><a class="pager-next" rel="next" href="/australia-hacks/kill-chains/"><span class="pager-eyebrow">Next →</span><strong>Kill chain addendums</strong></a></nav>
     <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
 
     <footer class="site-footer">
       <div class="wrap">

@@ -26,9 +26,16 @@
           details.forEach(function (d) { d.classList.toggle('hidden-case', !match(d)); });
           if (countEl) countEl.textContent = key === 'all' ? 'Showing all ' + cards.length + ' cases' : 'Showing ' + n + ' of ' + cards.length + ' — ' + labels[key];
         }
+        // Button counts derived from data-patterns, never hard-coded in labels
         buttons.forEach(function (b) {
-          b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+          var key = b.getAttribute('data-filter');
+          var n = cards.filter(function (c) {
+            return key === 'all' || (c.getAttribute('data-patterns') || '').split(' ').indexOf(key) !== -1;
+          }).length;
+          b.textContent = b.textContent.trim() + ' · ' + n;
+          b.addEventListener('click', function () { applyFilter(key); });
         });
+        if (buttons.length) applyFilter('all');
 
         // Expand / collapse all case files
         var allDetails = Array.prototype.slice.call(document.querySelectorAll('#caseDetails .case-detail'));
@@ -46,10 +53,30 @@
           var id = window.location.hash.replace('#', '');
           if (!id) return;
           var el = document.getElementById(id);
-          if (el && el.classList.contains('hidden-case')) applyFilter('all');
-          if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+          if (!el) return;
+          var box = el.tagName === 'DETAILS' ? el : el.closest('details');
+          if (box && box.classList.contains('hidden-case')) applyFilter('all');
+          if (box) { box.open = true; el.scrollIntoView(); }
         }
         window.addEventListener('hashchange', openFromHash);
         openFromHash();
 
+        // Organisation index filter (optional: the full A-Z list works without JS)
+        var orgInput = document.getElementById('orgFilter');
+        if (orgInput) {
+          var orgCount = document.getElementById('orgCount');
+          var sections = Array.prototype.slice.call(document.querySelectorAll('.org-section'));
+          orgInput.addEventListener('input', function () {
+            var q = orgInput.value.trim().toLowerCase(), shown = 0;
+            sections.forEach(function (sec) {
+              var any = false;
+              Array.prototype.forEach.call(sec.querySelectorAll('li'), function (li) {
+                var m = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+                li.hidden = !m; if (m) { any = true; shown++; }
+              });
+              sec.hidden = !any;
+            });
+            if (orgCount) orgCount.textContent = q ? shown + ' matching organisation' + (shown === 1 ? '' : 's') : '';
+          });
+        }
       })();

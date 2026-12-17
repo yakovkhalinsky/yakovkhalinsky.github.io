@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Twenty-four publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses." />
+    <meta name="description" content="Publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses, with evidence labels kept separate." />
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
   </head>
   <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap site-header-in">
         <a class="site-wordmark" href="/">Yakov Khalinsky</a>
@@ -34,12 +35,13 @@
         <a href="/australia-hacks/limits/">Limits</a>
       </div>
     </nav>
-
+    <main id="main">
     <header class="page-head">
       <div class="wrap">
         <p class="dateline">Australia Hacks · Red team</p>
         <h1>Red team</h1>
-        <p class="lede">The access patterns, extortion logics and technique mapping across the twenty-four cases.</p>
+        <p class="lede">The access patterns, extortion logics and technique mapping across the cases in this study.</p>
+        <p class="synthesis-note">Synthesis current to 16 December 2026 material; cases to 17 December 2026. Corrective Services NSW (Case 24, vector not disclosed) and the Yotpo watchlist cluster are not folded into the patterns below yet.</p>
         <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#r1">R1 · Initial access</a></li><li><a href="#r2">R2 · Collection &amp; exfiltration</a></li><li><a href="#r3">R3 · Extortion</a></li><li><a href="#r4">R4 · Sector pattern</a></li><li><a href="#mitre">MITRE ATT&amp;CK summary</a></li></ul></nav>
       </div>
     </header>
@@ -51,7 +53,7 @@
         <h3 id="r1" style="margin-top:22px;">R1 · Initial access: people and credentials beat exploits — and suppliers beat perimeters</h3>
         <p class="section-intro" style="margin-top:8px;"><strong>10 December update:</strong> simultaneity is not coordination. At least four distinct logics now co-exist in the same week — data-theft extortion (health), a bulk consumer-data sale claim (Woolworths), DDoS (NAB and, in media reporting, other major banks), and supplier/SaaS compromise plus checkout capture. Officials have explicitly denied a single actor for Woolworths, Australia Post and NAB. Any red-team reading that merges December into one campaign is contradicted by the public record.</p>
         <p class="section-intro" style="margin-top:8px;"><strong>14 December additions:</strong> booking platforms and standing connections sharpen the supplier pattern without changing it. Quest was a provider-side vulnerability into a historical database; RMS involved compromised login credentials in its further incident and fraudulent messages that may carry genuine booking details; Canva, on media reporting, was a legitimate third-party tool already connected into Salesforce — no vishing established. RMS and Bookeasy are not linked to each other, and Regional Australia Bank and David Jones disclosed no vector, so neither is mapped to a pattern or a kill chain. See <a href="/australia-hacks/cases/#case-quest">Cases 18–22</a>.</p>
-        <p class="section-intro" style="margin-top:8px;"><strong>16 December afternoon:</strong> Universal Store (<a href="/australia-hacks/cases/#case-universal-store">Case 23</a>) disclosed no vector, so it is mapped to no pattern and no kill chain; Origin&rsquo;s portal vector details are likewise undisclosed. <span class="chip media">Media report — AAP</span> Legal Aid NSW&rsquo;s reported IT help-desk impersonation echoes the Qantas help-desk pattern as a reported method only — it establishes no link, no shared actor and no campaign.</p>
+        <p class="section-intro" style="margin-top:8px;"><strong>16 December afternoon:</strong> Universal Store (<a href="/australia-hacks/cases/#case-universal-store">Case 23</a>) disclosed no vector, so it is mapped to no pattern and no kill chain; Origin&rsquo;s portal vector details are likewise undisclosed. <span class="chip media">Media report</span> <span class="chip-note">AAP</span> Legal Aid NSW&rsquo;s reported IT help-desk impersonation echoes the Qantas help-desk pattern as a reported method only — it establishes no link, no shared actor and no campaign.</p>
         <div class="pattern-grid">
           <div class="pattern-card red-top">
             <h3>Vishing &amp; helpdesk social engineering</h3>
@@ -154,6 +156,8 @@
 
     <nav class="page-pager wrap" aria-label="Study pages"><a class="pager-prev" rel="prev" href="/australia-hacks/connections/"><span class="pager-eyebrow">← Previous</span><strong>Connections</strong></a><a class="pager-next" rel="next" href="/australia-hacks/blue/"><span class="pager-eyebrow">Next →</span><strong>Blue team, purple loop &amp; playbook</strong></a></nav>
     <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
 
     <footer class="site-footer">
       <div class="wrap">

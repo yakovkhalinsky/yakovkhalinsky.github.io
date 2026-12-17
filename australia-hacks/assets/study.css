@@ -554,3 +554,143 @@ body [id] { scroll-margin-top:var(--anchor-offset); }
 .conn-wide .conn-members li{border-left:2px solid var(--line);padding-left:16px}
 .conn-wide .conn-members li::before{left:0;width:12px}
 @media (max-width:860px){.conn-wide .conn-members li{border-left:none;padding-left:0}.conn-wide .conn-members{border-left:2px solid var(--line);margin-left:10px;padding-left:18px}.conn-wide .conn-members li::before{left:-18px;width:14px}}
+
+/* ===== v14 UX bundle (17 Dec 2026): Q1 chips/grids, Q2 canonical chips,
+   Q4 contrast/focus/skip/measure/type, M1 organisation index,
+   M2 absence matrix, M3 scale dot plot. Plain static, no library. ===== */
+:root{--ink-3:#546654;--chip-media-ink:#7d5400;--text-sm:.86rem;--text-md:.94rem}
+@media (prefers-color-scheme:dark){:root{--ink-3:#8fa89b;--chip-media-ink:var(--amber)}}
+html{scroll-behavior:auto} /* hash arrival is instant, not a smooth-scroll ride */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface);color:var(--ink);
+  padding:10px 16px;border:2px solid var(--site-accent);border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+  outline:2px solid var(--site-accent);outline-offset:3px}
+/* Q1/Q2: a chip is one of six labels and always fits its container;
+   provenance is plain muted text, non-evidence tags are neutral. */
+.chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left;
+  font-size:.75rem;line-height:1.35;padding:3px 9px}
+.chip.media{color:var(--chip-media-ink)}
+.chip.unknown{color:var(--ink-3)}
+.chip-note{color:var(--ink-3);font-size:var(--text-sm)}
+.tag-neutral,.conn-tag{display:inline-flex;align-items:center;font-family:var(--site-mono);
+  font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--surface);
+  max-width:100%;overflow-wrap:anywhere;line-height:1.35;vertical-align:middle}
+.conn-grid,.conn-wide .conn-members,.hub-grid,.chart-grid,.pattern-grid,.lens-split,
+.exercise-grid,.diamond-grid,.ex-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-grid,.reading-paths,.svf-grid,.phase-groups,.case-jump ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat-strip,.notation-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.loop-flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mitre-row,.hypo-row{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.page-pager{grid-template-columns:repeat(2,minmax(0,1fr))}
+.conn-grid>*,.case-grid>*,.hub-grid>*,.pattern-grid>*,.chart-grid>*,.svf-grid>*,.reading-paths>*{min-width:0}
+@media (max-width:860px){
+  .conn-grid,.conn-wide .conn-members,.reading-paths,.svf-grid,.chart-grid,.pattern-grid,.lens-split,
+  .exercise-grid,.notation-grid,.phase-groups,.diamond-grid{grid-template-columns:minmax(0,1fr)}
+  .case-grid,.stat-strip,.loop-flow,.case-jump ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-cols,.mitre-row,.hypo-row{grid-template-columns:minmax(0,1fr)}
+  /* header association kept for screen readers instead of display:none */
+  .rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .rtable thead tr{display:block}
+}
+@media (max-width:760px){.hub-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:540px){.case-grid,.page-pager,.loop-flow,.case-jump ul{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:minmax(0,92px) minmax(0,1fr) 46px}}
+img,table{max-width:100%}
+/* Q4 measure: the densest text gets a readable line, ~72ch */
+.cd-body p,.cd-body li,.update-box p,.update-box li,.limit-item,.conn-basis,.conn-not,
+.pattern-card p,.callout p,.verdict p,section .wrap>p{max-width:72ch}
+.cd-body .sources,.update-box .sources{max-width:72ch}
+/* Q4 type: two sub-1rem sizes for body-ish text, chips/tags >=12px above */
+.cd-body p,.cd-body li,.update-box p,.update-box li,.pattern-card p,.lens-card p,.conn-basis,
+.callout,.limit-item,.ex-cols p,.metric-box,.phase-group ol,.diamond-cell{font-size:var(--text-md)}
+.sources,.chart-note,.sub,.conn-note,.conn-not,.stat .lbl,.case-card .vector,.rtable,.tstep,
+.cases-line,.mitre-legend,.update-covers,.filter-count,.cd-meta,.section-intro .chip-note{font-size:var(--text-sm)}
+.synthesis-note{color:var(--ink-3);font-size:var(--text-sm);max-width:72ch;margin-top:10px;
+  border-left:3px solid var(--line);padding-left:12px}
+/* Q5 Today in 30 seconds */
+.today-30{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--site-accent);
+  border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:18px 0}
+.today-30 h2{font-size:1.15rem;margin-bottom:8px}
+.today-30 ul{margin:0;padding-left:20px}
+.today-30 li{margin:6px 0;color:var(--ink-2);font-size:var(--text-md);max-width:72ch}
+.today-30 li strong{color:var(--ink)}
+/* M1 organisation index */
+.org-filter{margin:18px 0 6px}
+.org-filter label{font-weight:700;display:block;margin-bottom:6px}
+.org-filter input{font:inherit;width:min(100%,420px);padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);color:var(--ink)}
+.org-letter{margin-top:26px;font-size:1.2rem}
+.org-list{list-style:none;margin:8px 0 0;padding:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow)}
+.org-list li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.org-list li:last-child{border-bottom:none}
+.org-list .org-name{font-weight:700;color:var(--ink);text-decoration:none}
+.org-list .org-name:hover{color:var(--site-accent);text-decoration:underline}
+.org-kind{color:var(--ink-3);font-size:var(--text-sm)}
+.org-note{flex-basis:100%;color:var(--ink-2);font-size:var(--text-sm);max-width:72ch}
+.org-list li[hidden],.org-section[hidden]{display:none}
+/* M2 absence matrix (prototype 01): the table IS the visualisation */
+.absence{margin-top:34px}
+.headlines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.headlines div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.headlines b{font-size:1.7rem;display:block;line-height:1.1}
+.headlines span{font-size:var(--text-sm);color:var(--ink-2)}
+.matrix-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);margin-top:18px}
+.matrix{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.matrix th,.matrix td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.matrix thead th{background:var(--surface-2);text-transform:uppercase;letter-spacing:.05em}
+.matrix .num{font-family:var(--site-mono);color:var(--ink-3);font-weight:700}
+.matrix .case{font-weight:650}
+.cell{display:block;border-left:4px solid var(--line);padding:2px 0 2px 9px;color:var(--ink-2)}
+.cell strong{color:var(--ink);display:block}
+.cell.est{border-color:var(--green)} .cell.off{border-color:var(--blue)}
+.cell.part{border-color:var(--purple);border-left-style:dashed}
+.cell.med{border-color:var(--amber)} .cell.claim{border-color:var(--red)}
+.cell.none{border-color:var(--line);color:var(--ink-3);
+  background:repeating-linear-gradient(-45deg,transparent 0 7px,var(--grey-soft) 7px 8px)}
+.cell.none strong{color:var(--ink-2)}
+.viz-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:var(--text-sm);color:var(--ink-2);margin:12px 0}
+.viz-legend span{border-left:4px solid var(--line);padding-left:8px}
+.viz-legend .est{border-color:var(--green)} .viz-legend .off{border-color:var(--blue)}
+.viz-legend .part{border-color:var(--purple);border-left-style:dashed}
+.viz-legend .med{border-color:var(--amber)} .viz-legend .claim{border-color:var(--red)}
+/* M3 scale dot plot (prototype 03, log). Position = (log10(v)-4)/3, axis 10k-10m */
+.plot{margin-top:10px}
+.prow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,170px);gap:12px;
+  align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--text-sm)}
+.prow .who{font-weight:650} .prow .who small{display:block;color:var(--ink-3);font-weight:500}
+.prow .val{font-family:var(--site-mono);font-size:.8rem}
+.track{position:relative;height:22px;border-radius:6px;
+  background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/33.333% 100% repeat-x,var(--surface-2)}
+.dot{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--blue);border:2px solid var(--blue)}
+.dot.hedged{background:var(--surface)}
+.dot.open{background:var(--purple);border-color:var(--purple);border-radius:3px}
+.open-arrow{position:absolute;top:50%;height:0;border-top:2px dashed var(--purple);transform:translateY(-50%)}
+.open-arrow::after{content:"›";position:absolute;right:-2px;top:-13px;color:var(--purple);font-weight:700}
+.axis{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,170px);gap:12px;
+  font-family:var(--site-mono);font-size:.75rem;color:var(--ink-3)}
+.axis .ticks{display:flex;justify-content:space-between}
+.tray{border:1px dashed var(--ink-3);border-radius:var(--radius);padding:16px 18px;margin-top:16px}
+.tray ul{margin:6px 0 0;padding-left:20px;color:var(--ink-2);font-size:var(--text-md)}
+.tray li{max-width:72ch;margin:5px 0}
+table.plain{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin-top:10px}
+table.plain th,table.plain td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:860px){
+  .headlines{grid-template-columns:minmax(0,1fr)}
+  .matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
+  .matrix caption{display:block;width:100%;text-align:left}
+  .matrix tr{border-bottom:2px solid var(--line);padding:8px 0}
+  .matrix td{border-bottom:none;padding:5px 6px}
+  .matrix td[data-l]::before{content:attr(data-l);display:block;font-size:.75rem;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin-bottom:2px}
+  .prow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .axis{grid-template-columns:minmax(0,1fr)} .axis span:empty{display:none}
+}
+.matrix caption{text-align:left;padding:6px 0}
+.cc-top{flex-wrap:wrap;gap:6px}
+.case-detail>summary{flex-wrap:wrap}

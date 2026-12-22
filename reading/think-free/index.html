@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A friendly guide to thinking for yourself in a noisy world — a reading list about how minds are moved, and how to keep yours your own.">
+<meta name="theme-color" content="#0a120f">
+<title>Think Free · Yakov Khalinsky</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<style>
+:root{--bg:#0a120f;--surface:#112019;--surface-2:#1b3228;--text:#f7f9f6;--text-muted:#9fb3a8;--accent:#4ade80;--accent-2:#22c55e;--hover:#86efac;--shadow:rgba(0,0,0,.4);--radius:12px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8f4;--surface:#ffffff;--surface-2:#e6ede7;--text:#111c16;--text-muted:#4d6255;--accent:#15803d;--accent-2:#166534;--hover:#14532d;--shadow:rgba(0,0,0,.08)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{width:min(1100px,90%);margin:0 auto}
+.read{max-width:760px}
+a{color:var(--accent)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--surface-2)}
+.topbar .home{color:var(--text);text-decoration:none;font-weight:700}
+.topbar nav a{color:var(--text-muted);text-decoration:none;margin-left:1.25rem}
+.topbar nav a:hover{color:var(--hover)}
+.crumb{color:var(--text-muted);font-size:.9rem;margin:1.5rem 0 .5rem}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.02em;margin:.2rem 0 1rem}
+.subtitle{margin:0 0 .75rem;font-size:1.15rem;font-style:italic}
+.subtitle .attrib{display:block;font-style:normal;font-size:.95rem;color:var(--text-muted);margin-top:.35rem}
+.spirit{color:var(--text-muted);margin:0 0 1.5rem}
+.jumpnav{position:sticky;top:0;z-index:10;background:var(--bg);border-top:1px solid var(--surface-2);border-bottom:1px solid var(--surface-2);padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+.jumpnav a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
+.jumpnav a:hover{color:var(--hover)}
+section.list{padding:1.75rem 0 .5rem;border-bottom:1px solid var(--surface-2)}
+section.list h2{font-size:1.45rem;margin:0 0 1rem}
+.book{padding:1rem 0;border-top:1px dashed var(--surface-2)}
+.book:first-of-type{border-top:none}
+.book-row{display:flex;gap:1rem}
+.cover{width:70px;height:105px;object-fit:cover;border-radius:4px;flex:0 0 auto;background:var(--surface)}
+.cover.fallback{display:flex;align-items:center;justify-content:center}
+.cover.fallback span{font-size:2rem;font-weight:800;color:rgba(255,255,255,.85)}
+.book-main{min-width:0}
+.book-title{margin:0 0 .45rem;font-size:1.08rem;line-height:1.35}
+.book-title .author{font-weight:400}
+.book-title .year{font-weight:400;color:var(--text-muted)}
+.book-title .num{color:var(--accent);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.45rem}
+.chip{font-size:.78rem;padding:.12rem .55rem;border-radius:999px;border:1px solid var(--surface-2);background:var(--surface);color:var(--text-muted)}
+.chip.form{background:var(--accent-2);border-color:var(--accent-2);color:#06130b;font-weight:600}
+@media (prefers-color-scheme: light){.chip.form{color:#fff}}
+.chip.kind{border-color:var(--accent);color:var(--accent)}
+button.chip{cursor:pointer;font:inherit;font-size:.78rem}
+button.chip:hover{border-color:var(--accent);color:var(--text)}
+.note{margin:.2rem 0 .45rem;color:var(--text)}
+.verses .verse{margin:.15rem 0;font-size:.95rem;color:var(--text-muted)}
+.verses .verse a{color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
+.verses .verse a:hover{color:var(--hover)}
+.list-verses{margin:1rem 0 1.25rem;padding:.8rem 1rem;border:1px solid var(--surface-2);border-radius:var(--radius);background:var(--surface)}
+.list-verses .lv-head{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem;font-weight:600}
+.list-verses .verse{margin:.15rem 0;font-size:.95rem;color:var(--text-muted)}
+.list-verses .verse a{color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
+#all-books{padding:1.75rem 0 .5rem}
+#all-books h2{font-size:1.45rem;margin:0 0 1rem}
+.controls{margin-bottom:1rem}
+.controls input{width:100%;padding:.65rem .8rem;border-radius:var(--radius);border:1px solid var(--surface-2);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.filter-chips .chip[aria-pressed="true"]{background:var(--accent-2);border-color:var(--accent-2);color:#06130b;font-weight:600}
+@media (prefers-color-scheme: light){.filter-chips .chip[aria-pressed="true"]{color:#fff}}
+#countline{display:none;color:var(--text-muted);margin:.6rem 0 0}
+#countline button{background:none;border:none;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline}
+.chunk-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--surface-2);padding-top:1.25rem;margin-top:1.25rem}
+.chunk-head h3{margin:0;font-size:1.15rem}
+.chunk-head a,.backtop{font-size:.9rem;color:var(--text-muted);text-decoration:none}
+.chunk-head a:hover,.backtop:hover{color:var(--hover)}
+.backtop{display:block;text-align:right;padding:.5rem 0 1rem}
+.site-footer{border-top:1px solid var(--surface-2);margin-top:2.5rem;padding:1.5rem 0 2rem;text-align:center;color:var(--text-muted)}
+@media (max-width:600px){.cover{width:54px;height:81px}.cover.fallback span{font-size:1.5rem}}
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <div class="topbar">
+    <a class="home" href="/">Yakov Khalinsky</a>
+    <nav aria-label="Primary">
+      <a href="/music/">Music</a>
+      <a href="https://github.com/yakovkhalinsky">GitHub</a>
+      <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+    </nav>
+  </div>
+  <main class="read">
+    <p class="crumb">Reading / think-free</p>
+    <h1>A friendly guide to thinking for yourself in a noisy world</h1>
+    <blockquote class="subtitle">&ldquo;The only direct and concrete carrier of life is the individual personality&rdquo;<span class="attrib">— Carl Jung, <cite>The Undiscovered Self</cite></span></blockquote>
+    <p class="spirit">Understand how minds are moved — so you can keep yours free, clear, and your own.</p>
+    <nav class="jumpnav" aria-label="Reading lists">
+<a href="#how-influence-works">How influence works</a>
+<a href="#when-influence-becomes-control">When influence becomes control</a>
+<a href="#subversion-in-real-life">Subversion, in real life</a>
+<a href="#keeping-your-own-mind">Keeping your own mind</a>
+<a href="#all-books">All books</a></nav>
+<section class="list" id="how-influence-works"><h2>How influence works</h2>
+<article class="book" data-title="the prince" data-author="niccolò machiavelli" data-labels="power control mass mind individual influence state fear">
+  <div class="book-row"><img class="cover" src="covers/the-prince.jpg" alt="Cover of The Prince" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Prince <span class="sep">·</span> <span class="author">Niccolò Machiavelli</span> <span class="year">(1532)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      <p class="note">How power is gained, held, and lost.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NIV" target="_blank" rel="noopener">1 Samuel 8</a> — Samuel warns Israel in detail what a king will take from them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2020%3A25-28&version=NIV" target="_blank" rel="noopener">Matthew 20:25-28</a> — Rulers lord it over their people; among Jesus&#x27; followers, greatness is serving.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="public opinion" data-author="walter lippmann" data-labels="power mass mind influence media truth">
+  <div class="book-row"><img class="cover" src="covers/public-opinion.jpg" alt="Cover of Public Opinion" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Public Opinion <span class="sep">·</span> <span class="author">Walter Lippmann</span> <span class="year">(1922)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%2011&version=NIV" target="_blank" rel="noopener">Genesis 11</a> — At Babel everyone speaks one language and builds one city and tower; God confuses their speech and scatters them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%202&version=NIV" target="_blank" rel="noopener">Acts 2</a> — At Pentecost the apostles speak, and each listener hears them in their own language.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="propaganda" data-author="edward bernays" data-labels="power control mass mind individual influence conformity language truth">
+  <div class="book-row"><img class="cover" src="covers/propaganda.jpg" alt="Cover of Propaganda" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Propaganda <span class="sep">·</span> <span class="author">Edward Bernays</span> <span class="year">(1928)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      <p class="note">Manufacture of consent, PR, shaping public opinion.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Proverbs%2018%3A21&version=NIV" target="_blank" rel="noopener">Proverbs 18:21</a> — The tongue carries the power of life and death.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%204%3A3-4&version=NIV" target="_blank" rel="noopener">2 Timothy 4:3-4</a> — People gather teachers who say what their itching ears want to hear.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the crowd" data-author="gustave le bon" data-labels="power mass mind individual influence fear">
+  <div class="book-row"><img class="cover" src="covers/the-crowd.jpg" alt="Cover of The Crowd" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Crowd <span class="sep">·</span> <span class="author">Gustave Le Bon</span> <span class="year">(1895)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Exodus%2023%3A2&version=NIV" target="_blank" rel="noopener">Exodus 23:2</a> — Israel is told not to follow the crowd in doing wrong, or to sway testimony toward the many.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Numbers%2014%3A1-4&version=NIV" target="_blank" rel="noopener">Numbers 14:1-4</a> — After the spies&#x27; frightening report, the whole congregation weeps and talks of choosing a leader and going back to Egypt.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="propaganda: the formation of men&#x27;s attitudes" data-author="jacques ellul" data-labels="power control mass mind influence media technology">
+  <div class="book-row"><img class="cover" src="covers/propaganda-the-formation-of-men-s-attitudes.jpg" alt="Cover of Propaganda: The Formation of Men&#x27;s Attitudes" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Propaganda: The Formation of Men&#x27;s Attitudes <span class="sep">·</span> <span class="author">Jacques Ellul</span> <span class="year">(1962)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Deuteronomy%2013%3A1-5&version=NIV" target="_blank" rel="noopener">Deuteronomy 13:1-5</a> — A prophet or dreamer whose sign comes true is still not to be followed if he leads people away from God.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2023%3A16%2C%2021-32&version=NIV" target="_blank" rel="noopener">Jeremiah 23:16, 21-32</a> — God warns against prophets who speak visions from their own minds and run without being sent.</p></div>
+    </div>
+  </div>
+</article>
+<div class="list-verses"><p class="lv-head">For this list</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Deuteronomy%2018%3A21-22&version=NIV" target="_blank" rel="noopener">Deuteronomy 18:21-22</a> — A word spoken in God&#x27;s name that does not take place is a word God has not spoken.</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p></div></section>
+<section class="list" id="when-influence-becomes-control"><h2>When influence becomes control</h2>
+<article class="book" data-title="1984" data-author="george orwell" data-labels="power control mass mind individual influence state conformity language fear truth resistance">
+  <div class="book-row"><img class="cover" src="covers/1984.jpg" alt="Cover of 1984" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">1984 <span class="sep">·</span> <span class="author">George Orwell</span> <span class="year">(1949)</span></h4>
+      <div class="chips"><span class="chip form">Fiction</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      <p class="note">Surveillance, totalitarianism, control of truth and language.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%208%3A32&version=NIV" target="_blank" rel="noopener">John 8:32</a> — Jesus promises that the truth will set people free.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="animal farm" data-author="george orwell" data-labels="power control mass mind individual influence state conformity language fear truth">
+  <div class="book-row"><img class="cover" src="covers/animal-farm.jpg" alt="Cover of Animal Farm" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Animal Farm <span class="sep">·</span> <span class="author">George Orwell</span> <span class="year">(1945)</span></h4>
+      <div class="chips"><span class="chip form">Fiction / Satire</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      <p class="note">Political satire and allegory: power corrupting a revolution.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20146%3A3&version=NIV" target="_blank" rel="noopener">Psalm 146:3</a> — A warning not to put trust in princes or in mortal men.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%204%3A8-10&version=NIV" target="_blank" rel="noopener">Matthew 4:8-10</a> — Jesus is offered all the kingdoms of the world in return for worship, and refuses.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="brave new world" data-author="aldous huxley" data-labels="power control mass mind individual influence conformity technology">
+  <div class="book-row"><img class="cover" src="covers/brave-new-world.jpg" alt="Cover of Brave New World" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Brave New World <span class="sep">·</span> <span class="author">Aldous Huxley</span> <span class="year">(1932)</span></h4>
+      <div class="chips"><span class="chip form">Fiction</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Technology">Technology</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%202%3A15-17&version=NIV" target="_blank" rel="noopener">1 John 2:15-17</a> — The world and its desires pass away; love for the Father leaves no room for love of the world.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the origins of totalitarianism" data-author="hannah arendt" data-labels="power control state mass mind fear truth">
+  <div class="book-row"><img class="cover" src="covers/the-origins-of-totalitarianism.jpg" alt="Cover of The Origins of Totalitarianism" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Origins of Totalitarianism <span class="sep">·</span> <span class="author">Hannah Arendt</span> <span class="year">(1951)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Isaiah%2041%3A10&version=NIV" target="_blank" rel="noopener">Isaiah 41:10</a> — God tells his people not to fear, for he is with them and will strengthen and help them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%201%3A7&version=NIV" target="_blank" rel="noopener">2 Timothy 1:7</a> — God gives a spirit not of fear, but of power, love and self-discipline.</p></div>
+    </div>
+  </div>
+</article>
+<div class="list-verses"><p class="lv-head">For this list</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2017%3A14-16&version=NIV" target="_blank" rel="noopener">John 17:14-16</a> — Jesus prays for his followers, who are in the world but not of it, as he is not of it.</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=James%201%3A27&version=NIV" target="_blank" rel="noopener">James 1:27</a> — Religion that God accepts includes keeping oneself from being polluted by the world.</p></div></section>
+<section class="list" id="subversion-in-real-life"><h2>Subversion, in real life</h2>
+<article class="book" data-title="love letter to america" data-author="yuri bezmenov (as tomas schuman)" data-labels="power control mass mind influence state subversion">
+  <div class="book-row"><img class="cover" src="covers/love-letter-to-america.jpg" alt="Cover of Love Letter to America" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Love Letter to America <span class="sep">·</span> <span class="author">Yuri Bezmenov (as Tomas Schuman)</span> <span class="year">(1984)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Subversion">Subversion</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2023%3A16%2C%2021-32&version=NIV" target="_blank" rel="noopener">Jeremiah 23:16, 21-32</a> — God warns against prophets who speak visions from their own minds and run without being sent.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%204%3A1-3&version=NIV" target="_blank" rel="noopener">1 John 4:1-3</a> — The spirits are to be tested; the spirit that acknowledges Jesus has come in the flesh is from God.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="active measures" data-author="thomas rid" data-labels="power control mass mind influence state subversion truth">
+  <div class="book-row"><img class="cover" src="covers/active-measures.jpg" alt="Cover of Active Measures" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Active Measures <span class="sep">·</span> <span class="author">Thomas Rid</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><span class="chip form">History</span><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2024%3A11%2C%2024-25&version=NIV" target="_blank" rel="noopener">Matthew 24:11, 24-25</a> — False prophets perform great signs and wonders to deceive, if possible even the elect.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%2011%3A13-15&version=NIV" target="_blank" rel="noopener">2 Corinthians 11:13-15</a> — False apostles masquerade as apostles of Christ, as Satan masquerades as an angel of light.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="merchants of doubt" data-author="naomi oreskes &amp; erik m. conway" data-labels="power mass mind influence media truth doubt">
+  <div class="book-row"><img class="cover" src="covers/merchants-of-doubt.jpg" alt="Cover of Merchants of Doubt" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Merchants of Doubt <span class="sep">·</span> <span class="author">Naomi Oreskes &amp; Erik M. Conway</span> <span class="year">(2010)</span></h4>
+      <div class="chips"><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Doubt">Doubt</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Ezekiel%2013%3A2-10&version=NIV" target="_blank" rel="noopener">Ezekiel 13:2-10</a> — Prophets who follow their own spirit proclaim peace when there is no peace, and whitewash a flimsy wall.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Micah%203%3A5%2C%2011&version=NIV" target="_blank" rel="noopener">Micah 3:5, 11</a> — Prophets cry peace when they are fed, and declare war against those who feed them nothing.</p></div>
+    </div>
+  </div>
+</article>
+<div class="list-verses"><p class="lv-head">For this list</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A20-22&version=NIV" target="_blank" rel="noopener">1 Thessalonians 5:20-22</a> — Prophecies are not to be treated with contempt, but tested; hold on to what is good and reject every kind of evil.</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Revelation%202%3A2&version=NIV" target="_blank" rel="noopener">Revelation 2:2</a> — The church in Ephesus is commended for testing those who claim to be apostles but are not, and finding them false.</p></div></section>
+<section class="list" id="keeping-your-own-mind"><h2>Keeping your own mind</h2>
+<article class="book" data-title="the fight with the shadow" data-author="carl jung" data-labels="individual mass mind power control conformity resistance shadow">
+  <div class="book-row"><div class="cover fallback" style="background:#2f5a7d" aria-hidden="true"><span>T</span></div>
+    <div class="book-main">
+      <h4 class="book-title">The Fight with the Shadow <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1946)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Shadow">Shadow</button></div>
+      <p class="note">A 1946 BBC talk / essay, first published in The Listener and collected in Civilization in Transition (Collected Works Vol. 10). The companion and earlier statement of The Undiscovered Self.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%204&version=NIV" target="_blank" rel="noopener">Genesis 4</a> — Cain, angry and downcast, envies his brother Abel and kills him in the field.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20139%3A23-24&version=NIV" target="_blank" rel="noopener">Psalm 139:23-24</a> — The psalmist asks God to search his heart and know his anxious thoughts.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the undiscovered self" data-author="carl jung" data-labels="power control mass mind individual influence state conformity resistance">
+  <div class="book-row"><img class="cover" src="covers/the-undiscovered-self.jpg" alt="Cover of The Undiscovered Self" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Undiscovered Self <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1957)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      <p class="note">The individual vs mass society: self-knowledge and individuation as resistance to collectivism and conformity.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A27&version=NIV" target="_blank" rel="noopener">Genesis 1:27</a> — God creates humankind in his own image.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="escape from freedom" data-author="erich fromm" data-labels="power control mass mind individual conformity fear">
+  <div class="book-row"><img class="cover" src="covers/escape-from-freedom.jpg" alt="Cover of Escape from Freedom" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Escape from Freedom <span class="sep">·</span> <span class="author">Erich Fromm</span> <span class="year">(1941)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%205%3A1&version=NIV" target="_blank" rel="noopener">Galatians 5:1</a> — A call to stand firm in freedom and not be burdened again by a yoke of slavery.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the parasitic mind" data-author="gad saad" data-labels="power mass mind individual influence conformity truth reason identity">
+  <div class="book-row"><img class="cover" src="covers/the-parasitic-mind.jpg" alt="Cover of The Parasitic Mind" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Parasitic Mind <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Identity">Identity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2018%3A38&version=NIV" target="_blank" rel="noopener">John 18:38</a> — Pilate, questioning Jesus before the crucifixion, asks what truth is.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the madness of crowds" data-author="douglas murray" data-labels="mass mind conformity culture identity media truth">
+  <div class="book-row"><img class="cover" src="covers/the-madness-of-crowds.jpg" alt="Cover of The Madness of Crowds" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">The Madness of Crowds <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2019)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2027%3A20-23&version=NIV" target="_blank" rel="noopener">Matthew 27:20-23</a> — The chief priests persuade the crowd to ask for Barabbas and to shout for Jesus to be crucified.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Mark%2015%3A11-14&version=NIV" target="_blank" rel="noopener">Mark 15:11-14</a> — The crowd, stirred up by the chief priests, shouts all the more for Jesus to be crucified.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="good christians break bad laws" data-author="topher field" data-labels="resistance state power religion individual">
+  <div class="book-row"><img class="cover" src="covers/good-christians-break-bad-laws.jpg" alt="Cover of Good Christians Break Bad Laws" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title">Good Christians Break Bad Laws <span class="sep">·</span> <span class="author">Topher Field</span> <span class="year">(2024)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Individual">Individual</button></div>
+      <p class="note">A Christian theology of civil disobedience — Romans 13 and 1 Peter 2 re-read through Daniel, Moses and the apostles, written out of Melbourne&#x27;s lockdowns: obey God over government when the two conflict.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%205%3A29&version=NIV" target="_blank" rel="noopener">Acts 5:29</a> — The apostles, ordered to stop teaching, reply that they must obey God rather than men.</p></div>
+    </div>
+  </div>
+</article>
+<div class="list-verses"><p class="lv-head">For this list</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%201%3A1-2&version=NIV" target="_blank" rel="noopener">Psalm 1:1-2</a> — The blessed person does not walk in step with the wicked, but delights in the law and meditates on it day and night.</p><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%201&version=NIV" target="_blank" rel="noopener">Daniel 1</a> — Daniel resolves not to defile himself with the royal food and wine, and asks for vegetables and water instead.</p></div></section>
+<section id="all-books"><h2>All books · 70 books</h2>
+<div class="controls"><input id="search" type="search" placeholder="Search title or author" aria-label="Search title or author"><div class="filter-chips" id="filterchips">
+<button type="button" class="chip" data-filter="Mass Mind" aria-pressed="false">Mass Mind · 59</button>
+<button type="button" class="chip" data-filter="Power" aria-pressed="false">Power · 49</button>
+<button type="button" class="chip" data-filter="Influence" aria-pressed="false">Influence · 38</button>
+<button type="button" class="chip" data-filter="Individual" aria-pressed="false">Individual · 31</button>
+<button type="button" class="chip" data-filter="Truth" aria-pressed="false">Truth · 27</button>
+<button type="button" class="chip" data-filter="State" aria-pressed="false">State · 24</button>
+<button type="button" class="chip" data-filter="Control" aria-pressed="false">Control · 22</button>
+<button type="button" class="chip" data-filter="Culture" aria-pressed="false">Culture · 20</button>
+<button type="button" class="chip" data-filter="Conformity" aria-pressed="false">Conformity · 17</button>
+<button type="button" class="chip" data-filter="Media" aria-pressed="false">Media · 17</button>
+<button type="button" class="chip" data-filter="Resistance" aria-pressed="false">Resistance · 14</button>
+<button type="button" class="chip" data-filter="Identity" aria-pressed="false">Identity · 12</button>
+<button type="button" class="chip" data-filter="Religion" aria-pressed="false">Religion · 11</button>
+<button type="button" class="chip" data-filter="Revolution" aria-pressed="false">Revolution · 10</button>
+<button type="button" class="chip" data-filter="Technology" aria-pressed="false">Technology · 9</button>
+<button type="button" class="chip" data-filter="Fear" aria-pressed="false">Fear · 8</button>
+<button type="button" class="chip" data-filter="West" aria-pressed="false">West · 8</button>
+<button type="button" class="chip" data-filter="Reason" aria-pressed="false">Reason · 7</button>
+<button type="button" class="chip" data-filter="Subversion" aria-pressed="false">Subversion · 7</button>
+<button type="button" class="chip" data-filter="Shadow" aria-pressed="false">Shadow · 5</button>
+<button type="button" class="chip" data-filter="Evolution" aria-pressed="false">Evolution · 5</button>
+<button type="button" class="chip" data-filter="Speech" aria-pressed="false">Speech · 5</button>
+<button type="button" class="chip" data-filter="Doubt" aria-pressed="false">Doubt · 4</button>
+<button type="button" class="chip" data-filter="Language" aria-pressed="false">Language · 3</button>
+</div><p id="countline"><span id="counttext"></span> <button type="button" id="clear">Clear filters</button></p></div>
+<div class="chunk-head"><h3>Books 1–18</h3><a href="#top">↑ Back to top</a></div>
+<div class="chunk">
+<article class="book" data-title="1984" data-author="george orwell" data-labels="power control mass mind individual influence state conformity language fear truth resistance">
+  <div class="book-row"><img class="cover" src="covers/1984.jpg" alt="Cover of 1984" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">1.</span> 1984 <span class="sep">·</span> <span class="author">George Orwell</span> <span class="year">(1949)</span></h4>
+      <div class="chips"><span class="chip form">Fiction</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      <p class="note">Surveillance, totalitarianism, control of truth and language.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%208%3A32&version=NIV" target="_blank" rel="noopener">John 8:32</a> — Jesus promises that the truth will set people free.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="animal farm" data-author="george orwell" data-labels="power control mass mind individual influence state conformity language fear truth">
+  <div class="book-row"><img class="cover" src="covers/animal-farm.jpg" alt="Cover of Animal Farm" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">2.</span> Animal Farm <span class="sep">·</span> <span class="author">George Orwell</span> <span class="year">(1945)</span></h4>
+      <div class="chips"><span class="chip form">Fiction / Satire</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      <p class="note">Political satire and allegory: power corrupting a revolution.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20146%3A3&version=NIV" target="_blank" rel="noopener">Psalm 146:3</a> — A warning not to put trust in princes or in mortal men.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%204%3A8-10&version=NIV" target="_blank" rel="noopener">Matthew 4:8-10</a> — Jesus is offered all the kingdoms of the world in return for worship, and refuses.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the prince" data-author="niccolò machiavelli" data-labels="power control mass mind individual influence state fear">
+  <div class="book-row"><img class="cover" src="covers/the-prince.jpg" alt="Cover of The Prince" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">3.</span> The Prince <span class="sep">·</span> <span class="author">Niccolò Machiavelli</span> <span class="year">(1532)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      <p class="note">How power is gained, held, and lost.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NIV" target="_blank" rel="noopener">1 Samuel 8</a> — Samuel warns Israel in detail what a king will take from them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2020%3A25-28&version=NIV" target="_blank" rel="noopener">Matthew 20:25-28</a> — Rulers lord it over their people; among Jesus&#x27; followers, greatness is serving.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="propaganda" data-author="edward bernays" data-labels="power control mass mind individual influence conformity language truth">
+  <div class="book-row"><img class="cover" src="covers/propaganda.jpg" alt="Cover of Propaganda" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">4.</span> Propaganda <span class="sep">·</span> <span class="author">Edward Bernays</span> <span class="year">(1928)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Language">Language</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      <p class="note">Manufacture of consent, PR, shaping public opinion.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Proverbs%2018%3A21&version=NIV" target="_blank" rel="noopener">Proverbs 18:21</a> — The tongue carries the power of life and death.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%204%3A3-4&version=NIV" target="_blank" rel="noopener">2 Timothy 4:3-4</a> — People gather teachers who say what their itching ears want to hear.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the undiscovered self" data-author="carl jung" data-labels="power control mass mind individual influence state conformity resistance">
+  <div class="book-row"><img class="cover" src="covers/the-undiscovered-self.jpg" alt="Cover of The Undiscovered Self" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">5.</span> The Undiscovered Self <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1957)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      <p class="note">The individual vs mass society: self-knowledge and individuation as resistance to collectivism and conformity.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A27&version=NIV" target="_blank" rel="noopener">Genesis 1:27</a> — God creates humankind in his own image.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the fight with the shadow" data-author="carl jung" data-labels="individual mass mind power control conformity resistance shadow">
+  <div class="book-row"><div class="cover fallback" style="background:#2f5a7d" aria-hidden="true"><span>T</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">6.</span> The Fight with the Shadow <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1946)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Shadow">Shadow</button></div>
+      <p class="note">A 1946 BBC talk / essay, first published in The Listener and collected in Civilization in Transition (Collected Works Vol. 10). The companion and earlier statement of The Undiscovered Self.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%204&version=NIV" target="_blank" rel="noopener">Genesis 4</a> — Cain, angry and downcast, envies his brother Abel and kills him in the field.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20139%3A23-24&version=NIV" target="_blank" rel="noopener">Psalm 139:23-24</a> — The psalmist asks God to search his heart and know his anxious thoughts.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="civilization in transition" data-author="carl jung" data-labels="individual mass mind power control conformity resistance shadow state">
+  <div class="book-row"><img class="cover" src="covers/civilization-in-transition.jpg" alt="Cover of Civilization in Transition" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">7.</span> Civilization in Transition <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1964)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Shadow">Shadow</button><button type="button" class="chip label" data-label="State">State</button></div>
+      <p class="note">Collected Works Vol. 10 — the container volume for The Fight with the Shadow and The Undiscovered Self.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%204&version=NIV" target="_blank" rel="noopener">Genesis 4</a> — Cain, angry and downcast, envies his brother Abel and kills him in the field.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%207%3A15-20&version=NIV" target="_blank" rel="noopener">Romans 7:15-20</a> — Paul describes the inner conflict of doing the evil he does not want to do.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the parasitic mind" data-author="gad saad" data-labels="power mass mind individual influence conformity truth reason identity">
+  <div class="book-row"><img class="cover" src="covers/the-parasitic-mind.jpg" alt="Cover of The Parasitic Mind" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">8.</span> The Parasitic Mind <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Identity">Identity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2018%3A38&version=NIV" target="_blank" rel="noopener">John 18:38</a> — Pilate, questioning Jesus before the crucifixion, asks what truth is.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="suicidal empathy" data-author="gad saad" data-labels="mass mind individual influence conformity identity west">
+  <div class="book-row"><img class="cover" src="covers/suicidal-empathy.jpg" alt="Cover of Suicidal Empathy" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">9.</span> Suicidal Empathy <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2026)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="West">West</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%204%3A3-4&version=NIV" target="_blank" rel="noopener">2 Timothy 4:3-4</a> — People gather teachers who say what their itching ears want to hear.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the consuming instinct" data-author="gad saad" data-labels="evolution mass mind influence">
+  <div class="book-row"><img class="cover" src="covers/the-consuming-instinct.jpg" alt="Cover of The Consuming Instinct" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">10.</span> The Consuming Instinct <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2011)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Evolution">Evolution</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=James%204%3A4&version=NIV" target="_blank" rel="noopener">James 4:4</a> — Friendship with the world is described as enmity against God.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%202%3A15-17&version=NIV" target="_blank" rel="noopener">1 John 2:15-17</a> — The world and its desires pass away; love for the Father leaves no room for love of the world.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the evolutionary bases of consumption" data-author="gad saad" data-labels="evolution mass mind influence">
+  <div class="book-row"><img class="cover" src="covers/the-evolutionary-bases-of-consumption.jpg" alt="Cover of The Evolutionary Bases of Consumption" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">11.</span> The Evolutionary Bases of Consumption <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2007)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Evolution">Evolution</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%202%3A15-17&version=NIV" target="_blank" rel="noopener">1 John 2:15-17</a> — The world and its desires pass away; love for the Father leaves no room for love of the world.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the saad truth about happiness" data-author="gad saad" data-labels="individual reason evolution">
+  <div class="book-row"><img class="cover" src="covers/the-saad-truth-about-happiness.jpg" alt="Cover of The Saad Truth About Happiness" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">12.</span> The Saad Truth About Happiness <span class="sep">·</span> <span class="author">Gad Saad</span> <span class="year">(2023)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Evolution">Evolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%201%3A1-2&version=NIV" target="_blank" rel="noopener">Psalm 1:1-2</a> — The blessed person does not walk in step with the wicked, but delights in the law and meditates on it day and night.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Philippians%204%3A8&version=NIV" target="_blank" rel="noopener">Philippians 4:8</a> — Whatever is true, noble, right, pure and lovely is worth thinking about.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the strange death of europe" data-author="douglas murray" data-labels="power state mass mind culture identity religion west">
+  <div class="book-row"><img class="cover" src="covers/the-strange-death-of-europe.jpg" alt="Cover of The Strange Death of Europe" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">13.</span> The Strange Death of Europe <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2017)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="West">West</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20146%3A3&version=NIV" target="_blank" rel="noopener">Psalm 146:3</a> — A warning not to put trust in princes or in mortal men.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the madness of crowds" data-author="douglas murray" data-labels="mass mind conformity culture identity media truth">
+  <div class="book-row"><img class="cover" src="covers/the-madness-of-crowds.jpg" alt="Cover of The Madness of Crowds" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">14.</span> The Madness of Crowds <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2019)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2027%3A20-23&version=NIV" target="_blank" rel="noopener">Matthew 27:20-23</a> — The chief priests persuade the crowd to ask for Barabbas and to shout for Jesus to be crucified.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Mark%2015%3A11-14&version=NIV" target="_blank" rel="noopener">Mark 15:11-14</a> — The crowd, stirred up by the chief priests, shouts all the more for Jesus to be crucified.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the war on the west" data-author="douglas murray" data-labels="power mass mind culture identity west truth">
+  <div class="book-row"><img class="cover" src="covers/the-war-on-the-west.jpg" alt="Cover of The War on the West" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">15.</span> The War on the West <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2022)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="on democracies and death cults" data-author="douglas murray" data-labels="power state religion west fear truth">
+  <div class="book-row"><img class="cover" src="covers/on-democracies-and-death-cults.jpg" alt="Cover of On Democracies and Death Cults" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">16.</span> On Democracies and Death Cults <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2025)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%204&version=NIV" target="_blank" rel="noopener">Genesis 4</a> — Cain, angry and downcast, envies his brother Abel and kills him in the field.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%208%3A32&version=NIV" target="_blank" rel="noopener">John 8:32</a> — Jesus promises that the truth will set people free.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="neoconservatism: why we need it" data-author="douglas murray" data-labels="power state west influence">
+  <div class="book-row"><img class="cover" src="covers/neoconservatism-why-we-need-it.jpg" alt="Cover of Neoconservatism: Why We Need It" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">17.</span> Neoconservatism: Why We Need It <span class="sep">·</span> <span class="author">Douglas Murray</span> <span class="year">(2006)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NIV" target="_blank" rel="noopener">1 Samuel 8</a> — Samuel warns Israel in detail what a king will take from them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20146%3A3&version=NIV" target="_blank" rel="noopener">Psalm 146:3</a> — A warning not to put trust in princes or in mortal men.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="love letter to america" data-author="yuri bezmenov (as tomas schuman)" data-labels="power control mass mind influence state subversion">
+  <div class="book-row"><img class="cover" src="covers/love-letter-to-america.jpg" alt="Cover of Love Letter to America" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">18.</span> Love Letter to America <span class="sep">·</span> <span class="author">Yuri Bezmenov (as Tomas Schuman)</span> <span class="year">(1984)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Subversion">Subversion</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2023%3A16%2C%2021-32&version=NIV" target="_blank" rel="noopener">Jeremiah 23:16, 21-32</a> — God warns against prophets who speak visions from their own minds and run without being sent.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%204%3A1-3&version=NIV" target="_blank" rel="noopener">1 John 4:1-3</a> — The spirits are to be tested; the spirit that acknowledges Jesus has come in the flesh is from God.</p></div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="chunk-head"><h3>Books 19–36</h3><a href="#top">↑ Back to top</a></div>
+<div class="chunk">
+<article class="book" data-title="active measures" data-author="thomas rid" data-labels="power control mass mind influence state subversion truth">
+  <div class="book-row"><img class="cover" src="covers/active-measures.jpg" alt="Cover of Active Measures" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">19.</span> Active Measures <span class="sep">·</span> <span class="author">Thomas Rid</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><span class="chip form">History</span><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2024%3A11%2C%2024-25&version=NIV" target="_blank" rel="noopener">Matthew 24:11, 24-25</a> — False prophets perform great signs and wonders to deceive, if possible even the elect.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%2011%3A13-15&version=NIV" target="_blank" rel="noopener">2 Corinthians 11:13-15</a> — False apostles masquerade as apostles of Christ, as Satan masquerades as an angel of light.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the sword and the shield: the mitrokhin archive" data-author="christopher andrew &amp; vasili mitrokhin" data-labels="power control state subversion influence">
+  <div class="book-row"><img class="cover" src="covers/the-sword-and-the-shield-the-mitrokhin-archive.jpg" alt="Cover of The Sword and the Shield: The Mitrokhin Archive" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">20.</span> The Sword and the Shield: The Mitrokhin Archive <span class="sep">·</span> <span class="author">Christopher Andrew &amp; Vasili Mitrokhin</span> <span class="year">(1999)</span></h4>
+      <div class="chips"><span class="chip form">History</span><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%2020%3A29-31&version=NIV" target="_blank" rel="noopener">Acts 20:29-31</a> — Paul warns the elders that savage wolves will come in among the flock and not spare it.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Peter%202%3A1-3&version=NIV" target="_blank" rel="noopener">2 Peter 2:1-3</a> — False teachers secretly introduce destructive ideas and exploit people with fabricated stories, out of greed.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the russian &quot;firehose of falsehood&quot; propaganda model" data-author="christopher paul &amp; miriam matthews (rand)" data-labels="power mass mind influence media truth doubt">
+  <div class="book-row"><img class="cover" src="covers/the-russian-firehose-of-falsehood-propaganda-model.jpg" alt="Cover of The Russian &quot;Firehose of Falsehood&quot; Propaganda Model" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">21.</span> The Russian &quot;Firehose of Falsehood&quot; Propaganda Model <span class="sep">·</span> <span class="author">Christopher Paul &amp; Miriam Matthews (RAND)</span> <span class="year">(2016)</span></h4>
+      <div class="chips"><span class="chip form">Report</span><span class="chip kind">Official report</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Doubt">Doubt</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%205%3A31&version=NIV" target="_blank" rel="noopener">Jeremiah 5:31</a> — The prophets prophesy lies, the priests rule by their own authority, and the people love it this way.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Peter%202%3A1-3&version=NIV" target="_blank" rel="noopener">2 Peter 2:1-3</a> — False teachers secretly introduce destructive ideas and exploit people with fabricated stories, out of greed.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the party speaks for you" data-author="alex joske (aspi)" data-labels="power control state influence subversion culture">
+  <div class="book-row"><img class="cover" src="covers/the-party-speaks-for-you.jpg" alt="Cover of The Party Speaks for You" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">22.</span> The Party Speaks for You <span class="sep">·</span> <span class="author">Alex Joske (ASPI)</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><span class="chip form">Report</span><span class="chip kind">Official report</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Culture">Culture</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%205%3A29&version=NIV" target="_blank" rel="noopener">Acts 5:29</a> — The apostles, ordered to stop teaching, reply that they must obey God rather than men.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="selections from the prison notebooks" data-author="antonio gramsci" data-labels="power control mass mind influence culture revolution">
+  <div class="book-row"><img class="cover" src="covers/selections-from-the-prison-notebooks.jpg" alt="Cover of Selections from the Prison Notebooks" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">23.</span> Selections from the Prison Notebooks <span class="sep">·</span> <span class="author">Antonio Gramsci</span> <span class="year">(1971)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%2011&version=NIV" target="_blank" rel="noopener">Genesis 11</a> — At Babel everyone speaks one language and builds one city and tower; God confuses their speech and scatters them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%204%3A3-4&version=NIV" target="_blank" rel="noopener">2 Timothy 4:3-4</a> — People gather teachers who say what their itching ears want to hear.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="on protracted war" data-author="mao zedong" data-labels="power control state mass mind revolution resistance">
+  <div class="book-row"><img class="cover" src="covers/on-protracted-war.jpg" alt="Cover of On Protracted War" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">24.</span> On Protracted War <span class="sep">·</span> <span class="author">Mao Zedong</span> <span class="year">(1938)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Revolution">Revolution</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%206&version=NIV" target="_blank" rel="noopener">Daniel 6</a> — Daniel keeps praying openly despite the decree, and spends the night in the lions&#x27; den.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="from dictatorship to democracy" data-author="gene sharp" data-labels="power mass mind individual resistance revolution">
+  <div class="book-row"><img class="cover" src="covers/from-dictatorship-to-democracy.jpg" alt="Cover of From Dictatorship to Democracy" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">25.</span> From Dictatorship to Democracy <span class="sep">·</span> <span class="author">Gene Sharp</span> <span class="year">(1993)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%205%3A29&version=NIV" target="_blank" rel="noopener">Acts 5:29</a> — The apostles, ordered to stop teaching, reply that they must obey God rather than men.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%205%3A1&version=NIV" target="_blank" rel="noopener">Galatians 5:1</a> — A call to stand firm in freedom and not be burdened again by a yoke of slavery.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="rules for radicals" data-author="saul alinsky" data-labels="power mass mind individual influence revolution">
+  <div class="book-row"><img class="cover" src="covers/rules-for-radicals.jpg" alt="Cover of Rules for Radicals" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">26.</span> Rules for Radicals <span class="sep">·</span> <span class="author">Saul Alinsky</span> <span class="year">(1971)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Proverbs%2018%3A21&version=NIV" target="_blank" rel="noopener">Proverbs 18:21</a> — The tongue carries the power of life and death.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="merchants of doubt" data-author="naomi oreskes &amp; erik m. conway" data-labels="power mass mind influence media truth doubt">
+  <div class="book-row"><img class="cover" src="covers/merchants-of-doubt.jpg" alt="Cover of Merchants of Doubt" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">27.</span> Merchants of Doubt <span class="sep">·</span> <span class="author">Naomi Oreskes &amp; Erik M. Conway</span> <span class="year">(2010)</span></h4>
+      <div class="chips"><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Doubt">Doubt</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Ezekiel%2013%3A2-10&version=NIV" target="_blank" rel="noopener">Ezekiel 13:2-10</a> — Prophets who follow their own spirit proclaim peace when there is no peace, and whitewash a flimsy wall.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Micah%203%3A5%2C%2011&version=NIV" target="_blank" rel="noopener">Micah 3:5, 11</a> — Prophets cry peace when they are fed, and declare war against those who feed them nothing.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="on guerrilla warfare" data-author="mao zedong" data-labels="power control state mass mind revolution resistance">
+  <div class="book-row"><img class="cover" src="covers/on-guerrilla-warfare.jpg" alt="Cover of On Guerrilla Warfare" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">28.</span> On Guerrilla Warfare <span class="sep">·</span> <span class="author">Mao Zedong</span> <span class="year">(1937)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Revolution">Revolution</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%2023&version=NIV" target="_blank" rel="noopener">Psalm 23</a> — David trusts God as his shepherd, and fears no evil even in the darkest valley.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%206&version=NIV" target="_blank" rel="noopener">Daniel 6</a> — Daniel keeps praying openly despite the decree, and spends the night in the lions&#x27; den.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="what is to be done?" data-author="vladimir lenin" data-labels="power control mass mind state revolution influence">
+  <div class="book-row"><img class="cover" src="covers/what-is-to-be-done.jpg" alt="Cover of What Is To Be Done?" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">29.</span> What Is To Be Done? <span class="sep">·</span> <span class="author">Vladimir Lenin</span> <span class="year">(1902)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Revolution">Revolution</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%2011&version=NIV" target="_blank" rel="noopener">Genesis 11</a> — At Babel everyone speaks one language and builds one city and tower; God confuses their speech and scatters them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="french turn / entryism writings" data-author="leon trotsky" data-labels="power mass mind revolution subversion influence">
+  <div class="book-row"><div class="cover fallback" style="background:#33523f" aria-hidden="true"><span>F</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">30.</span> French Turn / entryism writings <span class="sep">·</span> <span class="author">Leon Trotsky</span> <span class="year">(1934)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Revolution">Revolution</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%2020%3A29-31&version=NIV" target="_blank" rel="noopener">Acts 20:29-31</a> — Paul warns the elders that savage wolves will come in among the flock and not spare it.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="fabian essays" data-author="sidney webb &amp; the fabian society" data-labels="power mass mind state culture influence revolution">
+  <div class="book-row"><img class="cover" src="covers/fabian-essays.jpg" alt="Cover of Fabian Essays" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">31.</span> Fabian Essays <span class="sep">·</span> <span class="author">Sidney Webb &amp; the Fabian Society</span> <span class="year">(1889)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NIV" target="_blank" rel="noopener">1 Samuel 8</a> — Samuel warns Israel in detail what a king will take from them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20146%3A3&version=NIV" target="_blank" rel="noopener">Psalm 146:3</a> — A warning not to put trust in princes or in mortal men.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the politics of nonviolent action" data-author="gene sharp" data-labels="power mass mind individual resistance revolution">
+  <div class="book-row"><img class="cover" src="covers/the-politics-of-nonviolent-action.jpg" alt="Cover of The Politics of Nonviolent Action" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">32.</span> The Politics of Nonviolent Action <span class="sep">·</span> <span class="author">Gene Sharp</span> <span class="year">(1973)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%205%3A1&version=NIV" target="_blank" rel="noopener">Galatians 5:1</a> — A call to stand firm in freedom and not be burdened again by a yoke of slavery.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="secrets of crewe house" data-author="campbell stuart" data-labels="power state media mass mind influence truth">
+  <div class="book-row"><img class="cover" src="covers/secrets-of-crewe-house.jpg" alt="Cover of Secrets of Crewe House" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">33.</span> Secrets of Crewe House <span class="sep">·</span> <span class="author">Campbell Stuart</span> <span class="year">(1920)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%205%3A31&version=NIV" target="_blank" rel="noopener">Jeremiah 5:31</a> — The prophets prophesy lies, the priests rule by their own authority, and the people love it this way.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=James%203%3A5-6&version=NIV" target="_blank" rel="noopener">James 3:5-6</a> — The tongue is a small part of the body that makes great boasts, a fire that sets a whole forest ablaze.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="who paid the piper?" data-author="frances stonor saunders" data-labels="power state culture influence media mass mind">
+  <div class="book-row"><img class="cover" src="covers/who-paid-the-piper.jpg" alt="Cover of Who Paid the Piper?" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">34.</span> Who Paid the Piper? <span class="sep">·</span> <span class="author">Frances Stonor Saunders</span> <span class="year">(1999)</span></h4>
+      <div class="chips"><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%2011%3A13-15&version=NIV" target="_blank" rel="noopener">2 Corinthians 11:13-15</a> — False apostles masquerade as apostles of Christ, as Satan masquerades as an angel of light.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="why civil resistance works" data-author="erica chenoweth &amp; maria j. stephan" data-labels="power mass mind individual resistance revolution">
+  <div class="book-row"><img class="cover" src="covers/why-civil-resistance-works.jpg" alt="Cover of Why Civil Resistance Works" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">35.</span> Why Civil Resistance Works <span class="sep">·</span> <span class="author">Erica Chenoweth &amp; Maria J. Stephan</span> <span class="year">(2011)</span></h4>
+      <div class="chips"><span class="chip kind">Scholarship</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Revolution">Revolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%206&version=NIV" target="_blank" rel="noopener">Daniel 6</a> — Daniel keeps praying openly despite the decree, and spends the night in the lions&#x27; den.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%205%3A29&version=NIV" target="_blank" rel="noopener">Acts 5:29</a> — The apostles, ordered to stop teaching, reply that they must obey God rather than men.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the gerasimov article" data-author="valery gerasimov" data-labels="power state media subversion doubt">
+  <div class="book-row"><div class="cover fallback" style="background:#6b6b3a" aria-hidden="true"><span>T</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">36.</span> The Gerasimov Article <span class="sep">·</span> <span class="author">Valery Gerasimov</span> <span class="year">(2013)</span></h4>
+      <div class="chips"><span class="chip kind">Claim</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Doubt">Doubt</button></div>
+      <p class="note">The label attached to this article was coined by Mark Galeotti, who later retracted it. Flagged as a claim.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Deuteronomy%2018%3A21-22&version=NIV" target="_blank" rel="noopener">Deuteronomy 18:21-22</a> — A word spoken in God&#x27;s name that does not take place is a word God has not spoken.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A20-22&version=NIV" target="_blank" rel="noopener">1 Thessalonians 5:20-22</a> — Prophecies are not to be treated with contempt, but tested; hold on to what is good and reject every kind of evil.</p></div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="chunk-head"><h3>Books 37–54</h3><a href="#top">↑ Back to top</a></div>
+<div class="chunk">
+<article class="book" data-title="frankfurt school &#x27;cultural marxism plan&#x27; narrative" data-author="attributed narrative" data-labels="culture mass mind influence doubt">
+  <div class="book-row"><div class="cover fallback" style="background:#6b6b3a" aria-hidden="true"><span>F</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">37.</span> Frankfurt School &#x27;Cultural Marxism Plan&#x27; Narrative <span class="sep">·</span> <span class="author">Attributed narrative</span></h4>
+      <div class="chips"><span class="chip kind">Claim</span><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Doubt">Doubt</button></div>
+      <p class="note">Flagged as a claim: the &#x27;cultural Marxism plan&#x27; narrative is not established.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Deuteronomy%2018%3A21-22&version=NIV" target="_blank" rel="noopener">Deuteronomy 18:21-22</a> — A word spoken in God&#x27;s name that does not take place is a word God has not spoken.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Peter%202%3A1-3&version=NIV" target="_blank" rel="noopener">2 Peter 2:1-3</a> — False teachers secretly introduce destructive ideas and exploit people with fabricated stories, out of greed.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="brave new world" data-author="aldous huxley" data-labels="power control mass mind individual influence conformity technology">
+  <div class="book-row"><img class="cover" src="covers/brave-new-world.jpg" alt="Cover of Brave New World" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">38.</span> Brave New World <span class="sep">·</span> <span class="author">Aldous Huxley</span> <span class="year">(1932)</span></h4>
+      <div class="chips"><span class="chip form">Fiction</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Technology">Technology</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%202%3A15-17&version=NIV" target="_blank" rel="noopener">1 John 2:15-17</a> — The world and its desires pass away; love for the Father leaves no room for love of the world.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="brave new world revisited" data-author="aldous huxley" data-labels="power control mass mind influence media technology conformity">
+  <div class="book-row"><img class="cover" src="covers/brave-new-world-revisited.jpg" alt="Cover of Brave New World Revisited" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">39.</span> Brave New World Revisited <span class="sep">·</span> <span class="author">Aldous Huxley</span> <span class="year">(1958)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Conformity">Conformity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=James%204%3A4&version=NIV" target="_blank" rel="noopener">James 4:4</a> — Friendship with the world is described as enmity against God.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20John%202%3A15-17&version=NIV" target="_blank" rel="noopener">1 John 2:15-17</a> — The world and its desires pass away; love for the Father leaves no room for love of the world.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="public opinion" data-author="walter lippmann" data-labels="power mass mind influence media truth">
+  <div class="book-row"><img class="cover" src="covers/public-opinion.jpg" alt="Cover of Public Opinion" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">40.</span> Public Opinion <span class="sep">·</span> <span class="author">Walter Lippmann</span> <span class="year">(1922)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%2011&version=NIV" target="_blank" rel="noopener">Genesis 11</a> — At Babel everyone speaks one language and builds one city and tower; God confuses their speech and scatters them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%202&version=NIV" target="_blank" rel="noopener">Acts 2</a> — At Pentecost the apostles speak, and each listener hears them in their own language.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="manufacturing consent" data-author="edward s. herman &amp; noam chomsky" data-labels="power control mass mind influence media truth">
+  <div class="book-row"><img class="cover" src="covers/manufacturing-consent.jpg" alt="Cover of Manufacturing Consent" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">41.</span> Manufacturing Consent <span class="sep">·</span> <span class="author">Edward S. Herman &amp; Noam Chomsky</span> <span class="year">(1988)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Isaiah%208%3A20&version=NIV" target="_blank" rel="noopener">Isaiah 8:20</a> — The people are pointed back to God&#x27;s instruction and the testimony of warning.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%205%3A31&version=NIV" target="_blank" rel="noopener">Jeremiah 5:31</a> — The prophets prophesy lies, the priests rule by their own authority, and the people love it this way.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="propaganda: the formation of men&#x27;s attitudes" data-author="jacques ellul" data-labels="power control mass mind influence media technology">
+  <div class="book-row"><img class="cover" src="covers/propaganda-the-formation-of-men-s-attitudes.jpg" alt="Cover of Propaganda: The Formation of Men&#x27;s Attitudes" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">42.</span> Propaganda: The Formation of Men&#x27;s Attitudes <span class="sep">·</span> <span class="author">Jacques Ellul</span> <span class="year">(1962)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Deuteronomy%2013%3A1-5&version=NIV" target="_blank" rel="noopener">Deuteronomy 13:1-5</a> — A prophet or dreamer whose sign comes true is still not to be followed if he leads people away from God.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2023%3A16%2C%2021-32&version=NIV" target="_blank" rel="noopener">Jeremiah 23:16, 21-32</a> — God warns against prophets who speak visions from their own minds and run without being sent.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the origins of totalitarianism" data-author="hannah arendt" data-labels="power control state mass mind fear truth">
+  <div class="book-row"><img class="cover" src="covers/the-origins-of-totalitarianism.jpg" alt="Cover of The Origins of Totalitarianism" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">43.</span> The Origins of Totalitarianism <span class="sep">·</span> <span class="author">Hannah Arendt</span> <span class="year">(1951)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Isaiah%2041%3A10&version=NIV" target="_blank" rel="noopener">Isaiah 41:10</a> — God tells his people not to fear, for he is with them and will strengthen and help them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%201%3A7&version=NIV" target="_blank" rel="noopener">2 Timothy 1:7</a> — God gives a spirit not of fear, but of power, love and self-discipline.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="escape from freedom" data-author="erich fromm" data-labels="power control mass mind individual conformity fear">
+  <div class="book-row"><img class="cover" src="covers/escape-from-freedom.jpg" alt="Cover of Escape from Freedom" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">44.</span> Escape from Freedom <span class="sep">·</span> <span class="author">Erich Fromm</span> <span class="year">(1941)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%205%3A1&version=NIV" target="_blank" rel="noopener">Galatians 5:1</a> — A call to stand firm in freedom and not be burdened again by a yoke of slavery.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the crowd" data-author="gustave le bon" data-labels="power mass mind individual influence fear">
+  <div class="book-row"><img class="cover" src="covers/the-crowd.jpg" alt="Cover of The Crowd" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">45.</span> The Crowd <span class="sep">·</span> <span class="author">Gustave Le Bon</span> <span class="year">(1895)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Fear">Fear</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Exodus%2023%3A2&version=NIV" target="_blank" rel="noopener">Exodus 23:2</a> — Israel is told not to follow the crowd in doing wrong, or to sway testimony toward the many.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Numbers%2014%3A1-4&version=NIV" target="_blank" rel="noopener">Numbers 14:1-4</a> — After the spies&#x27; frightening report, the whole congregation weeps and talks of choosing a leader and going back to Egypt.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="amusing ourselves to death" data-author="neil postman" data-labels="mass mind influence media technology culture truth">
+  <div class="book-row"><img class="cover" src="covers/amusing-ourselves-to-death.jpg" alt="Cover of Amusing Ourselves to Death" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">46.</span> Amusing Ourselves to Death <span class="sep">·</span> <span class="author">Neil Postman</span> <span class="year">(1985)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%204%3A3-4&version=NIV" target="_blank" rel="noopener">2 Timothy 4:3-4</a> — People gather teachers who say what their itching ears want to hear.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=James%203%3A5-6&version=NIV" target="_blank" rel="noopener">James 3:5-6</a> — The tongue is a small part of the body that makes great boasts, a fire that sets a whole forest ablaze.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="understanding media" data-author="marshall mcluhan" data-labels="mass mind influence media technology culture">
+  <div class="book-row"><img class="cover" src="covers/understanding-media.jpg" alt="Cover of Understanding Media" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">47.</span> Understanding Media <span class="sep">·</span> <span class="author">Marshall McLuhan</span> <span class="year">(1964)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Culture">Culture</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%2011&version=NIV" target="_blank" rel="noopener">Genesis 11</a> — At Babel everyone speaks one language and builds one city and tower; God confuses their speech and scatters them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%202&version=NIV" target="_blank" rel="noopener">Acts 2</a> — At Pentecost the apostles speak, and each listener hears them in their own language.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="one-dimensional man" data-author="herbert marcuse" data-labels="power control mass mind individual conformity technology culture">
+  <div class="book-row"><img class="cover" src="covers/one-dimensional-man.jpg" alt="Cover of One-Dimensional Man" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">48.</span> One-Dimensional Man <span class="sep">·</span> <span class="author">Herbert Marcuse</span> <span class="year">(1964)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Control">Control</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Culture">Culture</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Colossians%203%3A2%2C%209-10&version=NIV" target="_blank" rel="noopener">Colossians 3:2, 9-10</a> — Minds are set on things above; the old self is put off and the new self put on.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="nothing is true and everything is possible" data-author="peter pomerantsev" data-labels="power state mass mind media influence truth">
+  <div class="book-row"><img class="cover" src="covers/nothing-is-true-and-everything-is-possible.jpg" alt="Cover of Nothing Is True and Everything Is Possible" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">49.</span> Nothing Is True and Everything Is Possible <span class="sep">·</span> <span class="author">Peter Pomerantsev</span> <span class="year">(2014)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2018%3A38&version=NIV" target="_blank" rel="noopener">John 18:38</a> — Pilate, questioning Jesus before the crucifixion, asks what truth is.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Peter%202%3A1-3&version=NIV" target="_blank" rel="noopener">2 Peter 2:1-3</a> — False teachers secretly introduce destructive ideas and exploit people with fabricated stories, out of greed.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="this is not propaganda" data-author="peter pomerantsev" data-labels="power mass mind media technology influence truth">
+  <div class="book-row"><img class="cover" src="covers/this-is-not-propaganda.jpg" alt="Cover of This Is Not Propaganda" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">50.</span> This Is Not Propaganda <span class="sep">·</span> <span class="author">Peter Pomerantsev</span> <span class="year">(2019)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2023%3A16%2C%2021-32&version=NIV" target="_blank" rel="noopener">Jeremiah 23:16, 21-32</a> — God warns against prophets who speak visions from their own minds and run without being sent.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%2024%3A11%2C%2024-25&version=NIV" target="_blank" rel="noopener">Matthew 24:11, 24-25</a> — False prophets perform great signs and wonders to deceive, if possible even the elect.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="messing with the enemy" data-author="clint watts" data-labels="power state mass mind media technology subversion influence">
+  <div class="book-row"><img class="cover" src="covers/messing-with-the-enemy.jpg" alt="Cover of Messing with the Enemy" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">51.</span> Messing with the Enemy <span class="sep">·</span> <span class="author">Clint Watts</span> <span class="year">(2018)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Subversion">Subversion</button><button type="button" class="chip label" data-label="Influence">Influence</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%2020%3A29-31&version=NIV" target="_blank" rel="noopener">Acts 20:29-31</a> — Paul warns the elders that savage wolves will come in among the flock and not spare it.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Revelation%202%3A2&version=NIV" target="_blank" rel="noopener">Revelation 2:2</a> — The church in Ephesus is commended for testing those who claim to be apostles but are not, and finding them false.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="cyberwar" data-author="kathleen hall jamieson" data-labels="power mass mind media technology influence truth">
+  <div class="book-row"><img class="cover" src="covers/cyberwar.jpg" alt="Cover of Cyberwar" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">52.</span> Cyberwar <span class="sep">·</span> <span class="author">Kathleen Hall Jamieson</span> <span class="year">(2018)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Technology">Technology</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Proverbs%2018%3A21&version=NIV" target="_blank" rel="noopener">Proverbs 18:21</a> — The tongue carries the power of life and death.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%208%3A32&version=NIV" target="_blank" rel="noopener">John 8:32</a> — Jesus promises that the truth will set people free.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the righteous mind" data-author="jonathan haidt" data-labels="mass mind individual culture reason truth identity">
+  <div class="book-row"><img class="cover" src="covers/the-righteous-mind.jpg" alt="Cover of The Righteous Mind" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">53.</span> The Righteous Mind <span class="sep">·</span> <span class="author">Jonathan Haidt</span> <span class="year">(2012)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Identity">Identity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A2&version=NIV" target="_blank" rel="noopener">Romans 12:2</a> — A call not to conform to the pattern of this world, but to be transformed by the renewing of the mind.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Philippians%201%3A9-10&version=NIV" target="_blank" rel="noopener">Philippians 1:9-10</a> — A prayer that love may abound in knowledge and depth of insight, so people can discern what is best.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the coddling of the american mind" data-author="jonathan haidt &amp; greg lukianoff" data-labels="mass mind individual conformity culture speech identity">
+  <div class="book-row"><img class="cover" src="covers/the-coddling-of-the-american-mind.jpg" alt="Cover of The Coddling of the American Mind" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">54.</span> The Coddling of the American Mind <span class="sep">·</span> <span class="author">Jonathan Haidt &amp; Greg Lukianoff</span> <span class="year">(2018)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Speech">Speech</button><button type="button" class="chip label" data-label="Identity">Identity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Proverbs%204%3A23&version=NIV" target="_blank" rel="noopener">Proverbs 4:23</a> — Above all else, guard your heart, for everything you do flows from it.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=1%20Peter%201%3A14&version=NIV" target="_blank" rel="noopener">1 Peter 1:14</a> — A call, as obedient children, not to conform to the evil desires of the old ignorance.</p></div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="chunk-head"><h3>Books 55–70</h3><a href="#top">↑ Back to top</a></div>
+<div class="chunk">
+<article class="book" data-title="the blank slate" data-author="steven pinker" data-labels="individual reason evolution truth mass mind">
+  <div class="book-row"><img class="cover" src="covers/the-blank-slate.jpg" alt="Cover of The Blank Slate" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">55.</span> The Blank Slate <span class="sep">·</span> <span class="author">Steven Pinker</span> <span class="year">(2002)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Evolution">Evolution</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A27&version=NIV" target="_blank" rel="noopener">Genesis 1:27</a> — God creates humankind in his own image.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%2051%3A6&version=NIV" target="_blank" rel="noopener">Psalm 51:6</a> — In David&#x27;s prayer after Nathan confronts him, God is said to desire truth in the inner self.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="enlightenment now" data-author="steven pinker" data-labels="reason individual truth west evolution">
+  <div class="book-row"><img class="cover" src="covers/enlightenment-now.jpg" alt="Cover of Enlightenment Now" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">56.</span> Enlightenment Now <span class="sep">·</span> <span class="author">Steven Pinker</span> <span class="year">(2018)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Evolution">Evolution</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%208%3A32&version=NIV" target="_blank" rel="noopener">John 8:32</a> — Jesus promises that the truth will set people free.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Philippians%204%3A8&version=NIV" target="_blank" rel="noopener">Philippians 4:8</a> — Whatever is true, noble, right, pure and lovely is worth thinking about.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="maps of meaning" data-author="jordan b. peterson" data-labels="individual religion culture mass mind truth">
+  <div class="book-row"><img class="cover" src="covers/maps-of-meaning.jpg" alt="Cover of Maps of Meaning" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">57.</span> Maps of Meaning <span class="sep">·</span> <span class="author">Jordan B. Peterson</span> <span class="year">(1999)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Joshua%201%3A8&version=NIV" target="_blank" rel="noopener">Joshua 1:8</a> — Joshua is told to meditate on the Book of the Law day and night, and to be careful to obey it.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A11%2C%2015&version=NIV" target="_blank" rel="noopener">Psalm 119:11, 15</a> — The psalmist hides God&#x27;s word in his heart, and meditates on his precepts and ways.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="12 rules for life" data-author="jordan b. peterson" data-labels="individual reason religion culture conformity">
+  <div class="book-row"><img class="cover" src="covers/12-rules-for-life.jpg" alt="Cover of 12 Rules for Life" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">58.</span> 12 Rules for Life <span class="sep">·</span> <span class="author">Jordan B. Peterson</span> <span class="year">(2018)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Conformity">Conformity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A27&version=NIV" target="_blank" rel="noopener">Genesis 1:27</a> — God creates humankind in his own image.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%201%3A1-2&version=NIV" target="_blank" rel="noopener">Psalm 1:1-2</a> — The blessed person does not walk in step with the wicked, but delights in the law and meditates on it day and night.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="infidel" data-author="ayaan hirsi ali" data-labels="religion individual west identity speech resistance">
+  <div class="book-row"><img class="cover" src="covers/infidel.jpg" alt="Cover of Infidel" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">59.</span> Infidel <span class="sep">·</span> <span class="author">Ayaan Hirsi Ali</span> <span class="year">(2007)</span></h4>
+      <div class="chips"><span class="chip form">Memoir</span><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Speech">Speech</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%206&version=NIV" target="_blank" rel="noopener">Daniel 6</a> — Daniel keeps praying openly despite the decree, and spends the night in the lions&#x27; den.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%205%3A1&version=NIV" target="_blank" rel="noopener">Galatians 5:1</a> — A call to stand firm in freedom and not be burdened again by a yoke of slavery.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="radical" data-author="maajid nawaz" data-labels="religion identity individual mass mind resistance">
+  <div class="book-row"><img class="cover" src="covers/radical.jpg" alt="Cover of Radical" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">60.</span> Radical <span class="sep">·</span> <span class="author">Maajid Nawaz</span> <span class="year">(2012)</span></h4>
+      <div class="chips"><span class="chip form">Memoir</span><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Resistance">Resistance</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Ezekiel%2036%3A26&version=NIV" target="_blank" rel="noopener">Ezekiel 36:26</a> — God promises to give his people a new heart and put a new spirit in them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%205%3A17&version=NIV" target="_blank" rel="noopener">2 Corinthians 5:17</a> — Anyone who is in Christ is a new creation; the old has gone and the new has come.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="fools, frauds and firebrands" data-author="roger scruton" data-labels="power mass mind culture west influence truth">
+  <div class="book-row"><img class="cover" src="covers/fools-frauds-and-firebrands.jpg" alt="Cover of Fools, Frauds and Firebrands" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">61.</span> Fools, Frauds and Firebrands <span class="sep">·</span> <span class="author">Roger Scruton</span> <span class="year">(2015)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="West">West</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jude%2016&version=NIV" target="_blank" rel="noopener">Jude 16</a> — Grumblers and faultfinders follow their own evil desires, boast about themselves, and flatter others for their own advantage.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="cynical theories" data-author="helen pluckrose &amp; james a. lindsay" data-labels="mass mind culture identity conformity speech truth">
+  <div class="book-row"><img class="cover" src="covers/cynical-theories.jpg" alt="Cover of Cynical Theories" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">62.</span> Cynical Theories <span class="sep">·</span> <span class="author">Helen Pluckrose &amp; James A. Lindsay</span> <span class="year">(2020)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Conformity">Conformity</button><button type="button" class="chip label" data-label="Speech">Speech</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%201%3A8-9&version=NIV" target="_blank" rel="noopener">Galatians 1:8-9</a> — Even an angel from heaven who preaches a different gospel is to be rejected.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%203%3A5-9&version=NIV" target="_blank" rel="noopener">2 Timothy 3:5-9</a> — People hold a form of godliness while denying its power, always learning and never able to come to a knowledge of the truth.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="woke racism" data-author="john mcwhorter" data-labels="mass mind culture identity religion speech conformity">
+  <div class="book-row"><img class="cover" src="covers/woke-racism.jpg" alt="Cover of Woke Racism" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">63.</span> Woke Racism <span class="sep">·</span> <span class="author">John McWhorter</span> <span class="year">(2021)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Speech">Speech</button><button type="button" class="chip label" data-label="Conformity">Conformity</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Galatians%201%3A8-9&version=NIV" target="_blank" rel="noopener">Galatians 1:8-9</a> — Even an angel from heaven who preaches a different gospel is to be rejected.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Timothy%203%3A5-9&version=NIV" target="_blank" rel="noopener">2 Timothy 3:5-9</a> — People hold a form of godliness while denying its power, always learning and never able to come to a knowledge of the truth.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="the end of race politics" data-author="coleman hughes" data-labels="identity culture individual mass mind truth">
+  <div class="book-row"><img class="cover" src="covers/the-end-of-race-politics.jpg" alt="Cover of The End of Race Politics" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">64.</span> The End of Race Politics <span class="sep">·</span> <span class="author">Coleman Hughes</span> <span class="year">(2024)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Identity">Identity</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A27&version=NIV" target="_blank" rel="noopener">Genesis 1:27</a> — God creates humankind in his own image.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Ezekiel%2018%3A20&version=NIV" target="_blank" rel="noopener">Ezekiel 18:20</a> — Each person answers for their own sin; a child does not share the guilt of a parent, nor a parent the guilt of a child.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="intellectuals and society" data-author="thomas sowell" data-labels="power mass mind influence culture media truth">
+  <div class="book-row"><img class="cover" src="covers/intellectuals-and-society.jpg" alt="Cover of Intellectuals and Society" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">65.</span> Intellectuals and Society <span class="sep">·</span> <span class="author">Thomas Sowell</span> <span class="year">(2010)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Influence">Influence</button><button type="button" class="chip label" data-label="Culture">Culture</button><button type="button" class="chip label" data-label="Media">Media</button><button type="button" class="chip label" data-label="Truth">Truth</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2028&version=NIV" target="_blank" rel="noopener">Jeremiah 28</a> — Hananiah promises the yoke will break within two years; Jeremiah answers that the prophet of peace is recognised only when his word comes true.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A15-20&version=NIV" target="_blank" rel="noopener">Matthew 7:15-20</a> — False prophets come in sheep&#x27;s clothing but are inwardly wolves; they are recognised by their fruit.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="letters to a young contrarian" data-author="christopher hitchens" data-labels="individual speech reason resistance truth religion">
+  <div class="book-row"><img class="cover" src="covers/letters-to-a-young-contrarian.jpg" alt="Cover of Letters to a Young Contrarian" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">66.</span> Letters to a Young Contrarian <span class="sep">·</span> <span class="author">Christopher Hitchens</span> <span class="year">(2001)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Speech">Speech</button><button type="button" class="chip label" data-label="Reason">Reason</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Truth">Truth</button><button type="button" class="chip label" data-label="Religion">Religion</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Exodus%2023%3A2&version=NIV" target="_blank" rel="noopener">Exodus 23:2</a> — Israel is told not to follow the crowd in doing wrong, or to sway testimony toward the many.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Luke%206%3A26&version=NIV" target="_blank" rel="noopener">Luke 6:26</a> — A warning against the day when everyone speaks well of you, for that is how false prophets were treated.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="wotan" data-author="carl jung" data-labels="mass mind power state shadow fear religion">
+  <div class="book-row"><div class="cover fallback" style="background:#2f5a7d" aria-hidden="true"><span>W</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">67.</span> Wotan <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1936)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Shadow">Shadow</button><button type="button" class="chip label" data-label="Fear">Fear</button><button type="button" class="chip label" data-label="Religion">Religion</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Genesis%204&version=NIV" target="_blank" rel="noopener">Genesis 4</a> — Cain, angry and downcast, envies his brother Abel and kills him in the field.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%207%3A15-20&version=NIV" target="_blank" rel="noopener">Romans 7:15-20</a> — Paul describes the inner conflict of doing the evil he does not want to do.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="after the catastrophe" data-author="carl jung" data-labels="individual mass mind shadow resistance power">
+  <div class="book-row"><div class="cover fallback" style="background:#2f5a7d" aria-hidden="true"><span>A</span></div>
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">68.</span> After the Catastrophe <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1945)</span></h4>
+      <div class="chips"><span class="chip form">Essay</span><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button><button type="button" class="chip label" data-label="Shadow">Shadow</button><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="Power">Power</button></div>
+      
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Psalm%20139%3A23-24&version=NIV" target="_blank" rel="noopener">Psalm 139:23-24</a> — The psalmist asks God to search his heart and know his anxious thoughts.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Romans%207%3A15-20&version=NIV" target="_blank" rel="noopener">Romans 7:15-20</a> — Paul describes the inner conflict of doing the evil he does not want to do.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="aion" data-author="carl jung" data-labels="individual shadow religion mass mind">
+  <div class="book-row"><img class="cover" src="covers/aion.jpg" alt="Cover of Aion" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">69.</span> Aion <span class="sep">·</span> <span class="author">Carl Jung</span> <span class="year">(1951)</span></h4>
+      <div class="chips"><button type="button" class="chip label" data-label="Individual">Individual</button><button type="button" class="chip label" data-label="Shadow">Shadow</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Mass Mind">Mass Mind</button></div>
+      <p class="note">The formal statement of the shadow concept.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Ezekiel%2036%3A26&version=NIV" target="_blank" rel="noopener">Ezekiel 36:26</a> — God promises to give his people a new heart and put a new spirit in them.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%203%3A18&version=NIV" target="_blank" rel="noopener">2 Corinthians 3:18</a> — Believers, beholding the Lord&#x27;s glory, are transformed into his image with ever-increasing glory.</p></div>
+    </div>
+  </div>
+</article>
+<article class="book" data-title="good christians break bad laws" data-author="topher field" data-labels="resistance state power religion individual">
+  <div class="book-row"><img class="cover" src="covers/good-christians-break-bad-laws.jpg" alt="Cover of Good Christians Break Bad Laws" width="70" height="105" loading="lazy">
+    <div class="book-main">
+      <h4 class="book-title"><span class="num">70.</span> Good Christians Break Bad Laws <span class="sep">·</span> <span class="author">Topher Field</span> <span class="year">(2024)</span></h4>
+      <div class="chips"><span class="chip form">Treatise</span><button type="button" class="chip label" data-label="Resistance">Resistance</button><button type="button" class="chip label" data-label="State">State</button><button type="button" class="chip label" data-label="Power">Power</button><button type="button" class="chip label" data-label="Religion">Religion</button><button type="button" class="chip label" data-label="Individual">Individual</button></div>
+      <p class="note">A Christian theology of civil disobedience — Romans 13 and 1 Peter 2 re-read through Daniel, Moses and the apostles, written out of Melbourne&#x27;s lockdowns: obey God over government when the two conflict.</p>
+      <div class="verses"><p class="verse"><a href="https://www.biblegateway.com/passage/?search=Daniel%203&version=NIV" target="_blank" rel="noopener">Daniel 3</a> — Shadrach, Meshach and Abednego refuse to bow to the king&#x27;s statue, and are thrown into the furnace.</p>
+<p class="verse"><a href="https://www.biblegateway.com/passage/?search=Acts%205%3A29&version=NIV" target="_blank" rel="noopener">Acts 5:29</a> — The apostles, ordered to stop teaching, reply that they must obey God rather than men.</p></div>
+    </div>
+  </div>
+</article>
+</div>
+<a class="backtop" href="#top">↑ Back to top</a></section>
+</main>
+  <footer class="site-footer"><p>© 2026 Yakov Khalinsky.</p></footer>
+</div>
+<script>
+(function(){
+  var activeLabel = null;
+  var searchEl = document.getElementById('search');
+  var countline = document.getElementById('countline');
+  var counttext = document.getElementById('counttext');
+  var catalog = document.getElementById('all-books');
+  var books = Array.prototype.slice.call(catalog.querySelectorAll('.book'));
+  var chunkHeads = Array.prototype.slice.call(catalog.querySelectorAll('.chunk-head'));
+  var backtops = Array.prototype.slice.call(catalog.querySelectorAll('.backtop'));
+  function apply(){
+    var q = searchEl.value.trim().toLowerCase();
+    var filtering = !!q || !!activeLabel;
+    var shown = 0;
+    books.forEach(function(b){
+      var ok = true;
+      if(q && b.getAttribute('data-title').indexOf(q) === -1 && b.getAttribute('data-author').indexOf(q) === -1) ok = false;
+      if(activeLabel && (' ' + b.getAttribute('data-labels') + ' ').indexOf(' ' + activeLabel.toLowerCase() + ' ') === -1) ok = false;
+      b.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    chunkHeads.forEach(function(h){ h.style.display = filtering ? 'none' : ''; });
+    backtops.forEach(function(h){ h.style.display = filtering ? 'none' : ''; });
+    countline.style.display = filtering ? 'block' : 'none';
+    if(filtering) counttext.textContent = 'Showing ' + shown + ' of 70 books';
+    document.querySelectorAll('#filterchips .chip').forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-filter') === activeLabel ? 'true' : 'false');
+    });
+  }
+  function setLabel(lab, scroll){
+    activeLabel = (activeLabel === lab) ? null : lab;
+    apply();
+    if(scroll) document.getElementById('all-books').scrollIntoView({behavior:'smooth'});
+  }
+  document.querySelectorAll('#filterchips .chip').forEach(function(c){
+    c.addEventListener('click', function(){ setLabel(c.getAttribute('data-filter'), false); });
+  });
+  document.querySelectorAll('.book .chip.label').forEach(function(c){
+    c.addEventListener('click', function(){ setLabel(c.getAttribute('data-label'), true); });
+  });
+  searchEl.addEventListener('input', apply);
+  document.getElementById('clear').addEventListener('click', function(){
+    activeLabel = null; searchEl.value = ''; apply();
+  });
+})();
+</script>
+</body>
+</html>

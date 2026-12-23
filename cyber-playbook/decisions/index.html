@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Three decision guides from the Australia Hacks cases: supplier onboarding and revocation, shutdown vs continue, and extortion-deadline triage." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Decisions · The Cyber Playbook · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/cyber-playbook/assets/playbook.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Playbook sections">
+      <div class="wrap">
+        <a href="/cyber-playbook/">Overview</a>
+        <a href="/cyber-playbook/patterns/">Patterns</a>
+        <a href="/cyber-playbook/playbook/">Playbook</a>
+        <a href="/cyber-playbook/purple/">Purple</a>
+        <a href="/cyber-playbook/decisions/" aria-current="page">Decisions</a>
+        <a href="/cyber-playbook/limits/">Limits &amp; method</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">The Cyber Playbook · Decisions</p>
+        <h1>Decisions</h1>
+        <p class="lede">Three decisions the cases forced on real organisations, written as decision structure: what to decide, in what order, and what to have decided beforehand. These guides structure a decision — they do not make it, and they never interpret your legal obligations. Where a clock or a duty might apply, the guide points to the primary source; your own advice governs.</p>
+        <p class="synthesis-note">Guidance current to 24 December 2026 — derived from Australia Hacks, cases to 24 December 2026.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#d-supplier">Supplier onboarding &amp; revocation</a></li><li><a href="#d-shutdown">Shutdown vs continue</a></li><li><a href="#d-extortion">Extortion-deadline triage</a></li></ul></nav>
+      </div>
+    </header>
+
+    <section id="d-supplier">
+      <div class="wrap">
+        <h2>1 · Supplier onboarding &amp; revocation</h2>
+        <p class="section-intro">The supplier pattern is the study&rsquo;s most repeated one. The time to win it is at onboarding; the time to survive it is at revocation. Both are decided by what you recorded before anything went wrong.</p>
+        <h3>Before you sign — demand evidence, not attestations</h3>
+        <ul class="check-list">
+          <li><strong>Data map:</strong> exactly what personal data they will hold, where, and for how long — including legacy and archive systems they run for you.</li>
+          <li><strong>Access map:</strong> what connections run between their estate and yours — API tokens, connected apps, federation links, delegated-admin rights. Each one named, scoped and owned.</li>
+          <li><strong>Configuration evidence:</strong> the settings that matter (app-consent policy, MFA at login, helpdesk proofing) inspected or demonstrated — not a questionnaire answer.</li>
+          <li><strong>Notification terms:</strong> how fast they tell you, what the first notice will contain, and who their incident contact is at 2am.</li>
+          <li><strong>Revocation route:</strong> the exact steps that cut their access, executable by you, without their cooperation. If it cannot be described, it does not exist.</li>
+          <li><strong>Fallback:</strong> what your business does while they are down or cut off — the manual mode, again.</li>
+        </ul>
+        <h3 style="margin-top:22px;">When their incident lands — decide in this order</h3>
+        <ol class="decision-steps">
+          <li><strong>Bound it from your own records first.</strong> What data and scopes do they hold for you? Answer from your register, not their press release.</li>
+          <li><strong>Revoke or restrict, then ask.</strong> Where the connection is live and the exposure is plausible, restrict first and restore on evidence — the cost of a reversible restriction is lower than the cost of a second access.</li>
+          <li><strong>Rotate what they could reach.</strong> Keys, tokens and credentials on your side of the connection, whether or not they confirm exposure.</li>
+          <li><strong>Communicate at your weight, not theirs.</strong> Their &ldquo;contained&rdquo; is their claim. Your statements keep their claim, your findings and the unknowns in separate columns.</li>
+          <li><strong>Record the decision.</strong> Who decided, on what evidence, with what review time. The next supplier decision starts from this record.</li>
+        </ol>
+        <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/connections/#conn-yotpo">The Yotpo cluster</a> — dozens of merchants answering for one provider · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-dicker-data">Case 32 — Dicker Data</a>: delegated admin across tenancies · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-golf">Case 29 — Golf Australia</a>: connections switched off the same evening — the study&rsquo;s clearest revocation that worked: <a href="https://yakov.khalinsky.com/australia-hacks/blue/#what-worked">Study — What worked</a> · <a href="https://yakov.khalinsky.com/australia-hacks/connections/#conn-simpology">AMP Bank via Simpology</a> and <a href="https://yakov.khalinsky.com/australia-hacks/connections/#conn-epiq">ACT Courts via Epiq</a>.</p>
+      </div>
+    </section>
+
+    <section id="d-shutdown">
+      <div class="wrap">
+        <h2>2 · Shutdown vs continue</h2>
+        <p class="section-intro">In the recent cases, availability loss was often defender-imposed — a correct, sometimes ministerially endorsed call. The failures were not the shutdowns; they were shutdowns nobody was authorised to order, and manual modes nobody had practised.</p>
+        <h3>Decide beforehand</h3>
+        <ul class="check-list">
+          <li><strong>Named authority:</strong> one role that can take a service offline, named in the incident plan, reachable after hours. If the plan says &ldquo;the executive team&rdquo;, nobody is authorised.</li>
+          <li><strong>Trigger conditions:</strong> the observable states that justify shutdown (unbounded exfiltration in progress, integrity unknown, safety impact) written down in advance.</li>
+          <li><strong>Manual operating mode:</strong> for each critical service, what the business does on paper, who staffs it, and how long it can run — 72 hours is the study&rsquo;s recurring test.</li>
+          <li><strong>Review clock:</strong> every shutdown carries a review time when the decision is re-made on fresh evidence, not left to drift.</li>
+        </ul>
+        <h3 style="margin-top:22px;">On the day — decide in this order</h3>
+        <ol class="decision-steps">
+          <li><strong>Is harm still moving?</strong> Data leaving, integrity degrading, customers being reached? A moving harm argues for shutdown; a contained one argues for evidence preservation.</li>
+          <li><strong>What does shutdown actually stop?</strong> Name the mechanism. If the access is through a supplier or a credential, the switch that matters may be revocation, not your power button.</li>
+          <li><strong>What does shutdown cost, per hour, in the open?</strong> Revenue, safety, contractual and public consequences — stated by the business owner in the room, not estimated by the SOC.</li>
+          <li><strong>Decide, record, set the review time.</strong> Decision, reasons, decider, review clock — at each inject, no drift into outage.</li>
+          <li><strong>Re-make the decision at the review time</strong> on the evidence then available, including the option of staying down.</li>
+        </ol>
+        <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/blue/#defender-shutdown">Study — Blue: pre-emptive shutdown &amp; manual operations</a> · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-woolworths">Case 10 — Woolworths</a>: eCommerce closed, supply chain run manually · the shutdown tabletop is Purple Exercise 05: <a href="https://yakov.khalinsky.com/australia-hacks/purple/#run-sheets">Study — run sheets</a>.</p>
+      </div>
+    </section>
+
+    <section id="d-extortion">
+      <div class="wrap">
+        <h2>3 · Extortion-deadline triage</h2>
+        <p class="section-intro">A claimant sets a clock to make you decide badly. The counter is a triage structure decided in advance: verify before you value, keep the columns separate, and never let the deadline become your communications plan. This guide does not advise paying or not paying — it structures the hours before that question is even well-formed.</p>
+        <h3>Decide in this order</h3>
+        <ol class="decision-steps">
+          <li><strong>Verify the claimant, not the claim.</strong> Is this party plausibly the intruder? A sample proves access to <em>something</em>; it does not prove the dataset, the scale, or the deletion on offer.</li>
+          <li><strong>Open three columns and keep them separate:</strong> what the claimant says, what your investigation has established, what is still unknown. Every internal and external statement is drafted from the columns, never merged.</li>
+          <li><strong>Find your clocks before theirs.</strong> Assessment and notification duties and any payment-reporting obligations run on their own timelines, independent of a countdown. Identify which apply to you from the primary sources and your own advice — pointers in <a href="/cyber-playbook/limits/">Limits &amp; method</a>.</li>
+          <li><strong>Set the who-is-told-when timeline now.</strong> Staff, customers, regulators, ministers, media — in your order, at your times. The recorded failure mode is a stakeholder learning their part from the news.</li>
+          <li><strong>Treat the deadline as an inject, not a decision point.</strong> Deadlines in the study passed, moved, and were followed by publication in some cases and silence in others. Absence of publication is not evidence of anything either way.</li>
+          <li><strong>Record every decision and its basis.</strong> If a payment question reaches the table, it arrives with the verification record, the columns, and the clocks already documented — and with legal advice, not this page.</li>
+        </ol>
+        <div class="callout warn">
+          <p><strong>A note on payments:</strong> the study cannot tell you whether anyone paid in its cases — public confirmation is structurally absent, for reasons the study sets out: <a href="https://yakov.khalinsky.com/australia-hacks/limits/#payments-unknowable">Study — Limits: why payments are unknowable</a>. Anyone who tells you &ldquo;nobody pays&rdquo; or &ldquo;everyone pays&rdquo; from public data is guessing.</p>
+        </div>
+        <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-monash">Case 12 — Monash IVF</a>: publication confirmed in kind after the deadline; an injunction did not prevent it · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-origin">Case 09 — Origin Energy</a>: claimant assertions worked through the media, never confirmed · the countdown tabletop is Purple Exercise 07: <a href="https://yakov.khalinsky.com/australia-hacks/purple/#run-sheets">Study — run sheets</a>.</p>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Playbook pages"><a class="pager-prev" rel="prev" href="/cyber-playbook/purple/"><span class="pager-eyebrow">← Previous</span><strong>Purple</strong></a><a class="pager-next" rel="next" href="/cyber-playbook/limits/"><span class="pager-eyebrow">Next →</span><strong>Limits &amp; method</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

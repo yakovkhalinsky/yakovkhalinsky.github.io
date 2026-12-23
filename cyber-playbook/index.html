@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Red vs blue + purple strategy guidance for practitioners, derived from and cited to the Australia Hacks study of publicly reported Australian breaches." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>The Cyber Playbook · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/cyber-playbook/assets/playbook.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Playbook sections">
+      <div class="wrap">
+        <a href="/cyber-playbook/" aria-current="page">Overview</a>
+        <a href="/cyber-playbook/patterns/">Patterns</a>
+        <a href="/cyber-playbook/playbook/">Playbook</a>
+        <a href="/cyber-playbook/purple/">Purple</a>
+        <a href="/cyber-playbook/decisions/">Decisions</a>
+        <a href="/cyber-playbook/limits/">Limits &amp; method</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <p class="dateline">The Cyber Playbook · Strategy guidance</p>
+        <h1>What the breaches teach — <span class="r">red</span>, <span class="b">blue</span>, and proved <span style="color:var(--purple)">purple</span></h1>
+        <p class="lede">The <a href="https://yakov.khalinsky.com/australia-hacks/">Australia Hacks study</a> answers <em>what actually happened</em> — publicly reported Australian breaches, evidence-labelled, updated daily. This site answers the next question: <strong>so what do we do on Monday?</strong> Every recommendation here is guidance for practitioners and MSPs at mid-size organisations, and every one is anchored to a named case in the study via an &ldquo;Evidence:&rdquo; link. This site never restates the cases; it cites them. Case facts, figures and evidence labels live only in the study.</p>
+        <p class="synthesis-note">Guidance current to 24 December 2026 — derived from Australia Hacks, cases to 24 December 2026. Guidance is folded in when the study&rsquo;s synthesis moves, with a monthly backstop review; it is not updated daily. See <a href="/cyber-playbook/limits/">Limits &amp; method</a> for how the citation model works. This is a personal project, published alongside the study — general information only, not professional advice.</p>
+
+        <div class="lens-split">
+          <div class="lens-card red">
+            <h3>Patterns — know what keeps working</h3>
+            <p>Nine attack patterns account for nearly everything in the study: helpdesk vishing and OAuth consent, credential stuffing, supplier blast radius, production data in the wrong place, defender-imposed shutdowns, and more. For each: what to do, and what would <em>not</em> have helped.</p>
+            <p class="highlight-link"><a href="/cyber-playbook/patterns/">Work the patterns →</a></p>
+          </div>
+          <div class="lens-card blue">
+            <h3>Playbook — do these first</h3>
+            <p>A prioritised P0 / P1 / P2 sequence — 30 days, 90 days, 12 months — with an owner, a done-state and a proof test for every item. Ordered by how directly each step blocks a pattern documented in the study.</p>
+            <p class="highlight-link"><a href="/cyber-playbook/playbook/">Open the playbook →</a></p>
+          </div>
+          <div class="lens-card purple">
+            <h3>Purple — prove the controls fire</h3>
+            <p>Owning a control is not the same as it working. The purple loop turns each pattern into a joint red–blue exercise, run live, with pass thresholds agreed <em>before</em> red starts — and a fill-in plan template so you can run your own.</p>
+            <p class="highlight-link"><a href="/cyber-playbook/purple/">Run the loop →</a></p>
+          </div>
+        </div>
+
+        <div class="legend">
+          <h3>How the evidence labels carry over</h3>
+          <p>Guidance is only as strong as the evidence under it. Where a recommendation rests on a case, its Evidence line keeps the study&rsquo;s label — a recommendation drawn from a media-reported case is never presented with confirmed-case weight.</p>
+          <div class="chips">
+            <span class="chip confirmed">Confirmed</span>
+            <span class="chip official">Official finding</span>
+            <span class="chip media">Media report</span>
+            <span class="chip actor">Actor claim</span>
+            <span class="chip unknown">Not disclosed</span>
+            <span class="chip developing">Developing</span>
+          </div>
+          <p style="margin-top:12px;margin-bottom:0;">The full legend, and what each label means, is in the study: <a href="https://yakov.khalinsky.com/australia-hacks/#overview">How to read the evidence labels →</a></p>
+        </div>
+      </div>
+    </header>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>Start here</h2>
+        <p class="section-intro">Three moves, in order. Each takes you to a page on this site; the evidence behind every step is one click further, in the study.</p>
+        <ol class="decision-steps">
+          <li><strong>Run the P0 five this month.</strong> Kill user-consented app authorisation, enforce MFA at login, proof your helpdesk, find production data outside production, and patch the incident plan. <a href="/cyber-playbook/playbook/#p0">The P0 list →</a></li>
+          <li><strong>Check your estate against the nine patterns.</strong> For each pattern, the honest question is not &ldquo;do we have a control?&rdquo; but &ldquo;would it have fired?&rdquo; <a href="/cyber-playbook/patterns/">The patterns →</a></li>
+          <li><strong>Prove one control with a purple exercise.</strong> Pick the pattern that would hurt you most, agree the threshold first, run it, fix in the session, re-test. <a href="/cyber-playbook/purple/#template">The exercise-plan template →</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="paths">
+      <div class="wrap">
+        <h2>Reading paths</h2>
+        <div class="hub-grid">
+          <div class="hub-card">
+            <h3>Practitioner / MSP track</h3>
+            <p>You run the controls. Start with the <a href="/cyber-playbook/patterns/">patterns</a>, sequence the work with the <a href="/cyber-playbook/playbook/">playbook</a>, then use <a href="/cyber-playbook/purple/">purple</a> to prove each control fires before you call it done. The <a href="/cyber-playbook/decisions/">decision guides</a> are for the day a pattern lands on you.</p>
+          </div>
+          <div class="hub-card">
+            <h3>Executive track</h3>
+            <p>You own the risk and the budget. Read the pattern summaries on the <a href="/cyber-playbook/patterns/">patterns page</a>, the blast-radius item in the <a href="/cyber-playbook/playbook/#p2">P2 playbook</a> — records reachable by one account, one vendor or one site, reported as a standing metric — and the three <a href="/cyber-playbook/decisions/">decision guides</a>, which are the decisions that cannot be delegated on the day.</p>
+          </div>
+        </div>
+        <div class="callout blue" style="margin-top:18px;">
+          <p><strong>The evidence base:</strong> everything here derives from <a href="https://yakov.khalinsky.com/australia-hacks/">Australia Hacks — Red vs Blue Study</a>. If a claim on this site and a case file in the study ever disagree, the study is right — it is corrected first, and this site follows at the next fold-in. How that works: <a href="/cyber-playbook/limits/">Limits &amp; method</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Playbook pages"><span></span><a class="pager-next" rel="next" href="/cyber-playbook/patterns/"><span class="pager-eyebrow">Next →</span><strong>Patterns</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

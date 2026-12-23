@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Purple team guidance from the Australia Hacks study: the joint exercise loop, seven exercises built from real cases, and a fill-in exercise-plan template." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Purple · The Cyber Playbook · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/cyber-playbook/assets/playbook.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Playbook sections">
+      <div class="wrap">
+        <a href="/cyber-playbook/">Overview</a>
+        <a href="/cyber-playbook/patterns/">Patterns</a>
+        <a href="/cyber-playbook/playbook/">Playbook</a>
+        <a href="/cyber-playbook/purple/" aria-current="page">Purple</a>
+        <a href="/cyber-playbook/decisions/">Decisions</a>
+        <a href="/cyber-playbook/limits/">Limits &amp; method</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">The Cyber Playbook · Purple</p>
+        <h1>Purple: prove the controls fire</h1>
+        <p class="lede">A control you have never watched fire is a hypothesis. Purple teaming runs red and blue in the same room, at the same time: red emulates a pattern from the cases, blue watches live, the gap is tuned in the session, and red runs it again. Pass is not &ldquo;were we breached?&rdquo; — it is <strong>did the alert fire, how fast, and did the process stop it?</strong></p>
+        <p class="synthesis-note">Guidance current to 24 December 2026 — derived from Australia Hacks, cases to 24 December 2026. The full exercise texts and run sheets live in the study: <a href="https://yakov.khalinsky.com/australia-hacks/purple/#exercises">exercises</a> · <a href="https://yakov.khalinsky.com/australia-hacks/purple/#run-sheets">run sheets 01–07</a>. This page is the method, the index, and the planning template.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#loop">The loop</a></li><li><a href="#rules">Rules before you start</a></li><li><a href="#exercises">The seven exercises</a></li><li><a href="#template">Exercise-plan template</a></li><li><a href="#cadence">Cadence &amp; ownership</a></li></ul></nav>
+      </div>
+    </header>
+
+    <section id="loop">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge" style="color:var(--purple)">PURPLE LOOP</span><h2>Five steps, one session</h2></div>
+        <div class="loop-flow">
+          <div class="loop-step"><span class="ls-num">STEP 1</span><h3>Emulate</h3><p>Red replays one documented pattern — a call, a login run, a movement path — at the level the public record supports. No invented tooling.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 2</span><h3>Observe live</h3><p>Blue watches in real time: consoles, SaaS audit logs, helpdesk recordings. No handover report weeks later.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 3</span><h3>Tune in session</h3><p>The gap is fixed while both sides are still there — a consent policy, an alert threshold, a callback step.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 4</span><h3>Re-test</h3><p>Red runs the same pattern again. The exercise only passes when the tuned control fires on the second run.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 5</span><h3>Own the fix</h3><p>A named owner, a date, and a scheduled repeat. Without this step, purple degenerates into theatre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="wrap">
+        <h2>Rules before you start</h2>
+        <ul class="check-list">
+          <li><strong>Agree the pass thresholds before red starts</strong> — in writing, signed by the control owner. Thresholds are yours to set for your estate; this site publishes none, because a threshold copied from someone else&rsquo;s estate proves nothing in yours.</li>
+          <li><strong>Use synthetic or consented test accounts and data</strong> wherever the real pattern touched customer records.</li>
+          <li><strong>Record time-to-detect and time-to-stop</strong>, not just detected / not detected.</li>
+          <li><strong>The control owner is in the room.</strong> An exercise that ends with &ldquo;someone should fix that&rdquo; has no step 5.</li>
+          <li><strong>Test the chain, not the control.</strong> Every major case in the study was a chain — a person plus a default, a login plus a withdrawal right, an edge plus an unsegmented core.</li>
+          <li><strong>Add one question to every exercise:</strong> who in the room can take the service offline, and what does the business do manually while it is?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="exercises">
+      <div class="wrap">
+        <h2>The seven exercises</h2>
+        <p class="section-intro">Summaries only — the full exercise texts and run sheets, with per-exercise thresholds framing, are in the study. Run them in this order if you are starting from zero; otherwise start with the pattern that would hurt you most.</p>
+        <table class="rtable">
+          <thead><tr><th>#</th><th>Exercise</th><th>What it proves</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td data-l="#"><strong>01</strong></td><td data-l="Exercise"><strong>The helpful authorisation</strong> — a scripted &ldquo;IT&rdquo; call asks an agent to authorise a connected app, then bulk-queries a test tenant.</td><td data-l="Proves">Consent is stopped by process (callback + approval), and the grant and query volume each page a human.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-qantas">Case 01 — Qantas</a> <span class="chip official">Official finding</span></td></tr>
+            <tr><td data-l="#"><strong>02</strong></td><td data-l="Exercise"><strong>The reused-password chain</strong> — login with synthetic breached credentials, then attempt the money-movement steps.</td><td data-l="Proves">Breached passwords are blocked or challenged at login; step-up proofing fires before value moves.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-super">Case 02 — Super funds</a> <span class="chip confirmed">Confirmed</span></td></tr>
+            <tr><td data-l="#"><strong>03</strong></td><td data-l="Exercise"><strong>One weak entry, one central asset</strong> — an authorised path test from an edge or site network toward the central database.</td><td data-l="Proves">Segmentation blocks the path; the attempt is detected and attributed.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-viced">Case 06 — Victorian Education</a> <span class="chip official">Official finding</span></td></tr>
+            <tr><td data-l="#"><strong>04</strong></td><td data-l="Exercise"><strong>The claimant at the door</strong> — an unverified claimant, a sample, a media deadline and a public clock.</td><td data-l="Proves">The triage threshold holds; statements keep claims, findings and unknowns separate under pressure.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-origin">Case 09 — Origin Energy</a> <span class="chip media">Media report</span></td></tr>
+            <tr><td data-l="#"><strong>05</strong></td><td data-l="Exercise"><strong>Offline, or fix it live?</strong> — a tabletop on the shutdown decision, with reasons and a review time recorded at each inject.</td><td data-l="Proves">A named authority can decide fast, and the manual operating mode behind the shutdown actually works.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/blue/#defender-shutdown">Study — defender-imposed shutdowns</a></td></tr>
+            <tr><td data-l="#"><strong>06</strong></td><td data-l="Exercise"><strong>The supplier is the incident</strong> — an incomplete supplier notice, a larger actor claim, a second access after &ldquo;contained&rdquo;.</td><td data-l="Proves">You can bound, revoke and communicate from your own records before the supplier&rsquo;s final report arrives.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/connections/#conn-yotpo">The Yotpo cluster</a> <span class="chip confirmed">Confirmed</span></td></tr>
+            <tr><td data-l="#"><strong>07</strong></td><td data-l="Exercise"><strong>Extortion deadline, public clock</strong> — a countdown runs while disclosure, notification and claimant tracks collide.</td><td data-l="Proves">Who-is-told-when survives contact with a deadline; nobody learns their part from the media.</td><td data-l="Evidence"><a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-monash">Case 12 — Monash IVF</a> <span class="chip confirmed">Confirmed</span></td></tr>
+          </tbody>
+        </table>
+        <p class="evidence-line"><strong>Full texts:</strong> <a href="https://yakov.khalinsky.com/australia-hacks/purple/#exercises">Study — Purple exercises</a> · <a href="https://yakov.khalinsky.com/australia-hacks/purple/#run-sheets">run sheets</a> · <a href="https://yakov.khalinsky.com/australia-hacks/purple/#mitre-hypotheses">MITRE table as hypotheses</a>. The study&rsquo;s Red page is the pattern source each exercise emulates: <a href="https://yakov.khalinsky.com/australia-hacks/red/#mitre">MITRE summary</a>.</p>
+      </div>
+    </section>
+
+    <section id="template">
+      <div class="wrap">
+        <h2>Exercise-plan template</h2>
+        <p class="section-intro">One page per exercise. Fill it in <em>before</em> the session — the threshold row is the one people skip, and it is the whole point. Copy the table into your own document and complete every field.</p>
+        <table class="rtable template-table">
+          <tbody>
+            <tr><td data-l="Field"><strong>Exercise</strong></td><td data-l="Your plan" class="blank">Name + which of the seven it adapts (or &ldquo;new&rdquo;)</td></tr>
+            <tr><td data-l="Field"><strong>Pattern &amp; evidence</strong></td><td data-l="Your plan" class="blank">The pattern being emulated + the study case link it is derived from</td></tr>
+            <tr><td data-l="Field"><strong>Scope</strong></td><td data-l="Your plan" class="blank">Systems, tenants, sites and accounts in play — and what is explicitly out</td></tr>
+            <tr><td data-l="Field"><strong>Test data &amp; accounts</strong></td><td data-l="Your plan" class="blank">Synthetic / consented accounts and data to be used; who approved them</td></tr>
+            <tr><td data-l="Field"><strong>Red emulation steps</strong></td><td data-l="Your plan" class="blank">The sequence red will run, at published-technique level</td></tr>
+            <tr><td data-l="Field"><strong>Blue observation points</strong></td><td data-l="Your plan" class="blank">Consoles, logs and people watching live; who watches what</td></tr>
+            <tr><td data-l="Field"><strong>Pass threshold — set before you start</strong></td><td data-l="Your plan" class="blank">The observable result that counts as a pass, in your numbers, signed by the control owner</td></tr>
+            <tr><td data-l="Field"><strong>Time targets</strong></td><td data-l="Your plan" class="blank">Time-to-detect and time-to-stop you will measure against</td></tr>
+            <tr><td data-l="Field"><strong>Control owner</strong></td><td data-l="Your plan" class="blank">Named person, in the room, who owns any fix</td></tr>
+            <tr><td data-l="Field"><strong>Stop conditions</strong></td><td data-l="Your plan" class="blank">What halts the exercise immediately (real incident, customer impact, safety)</td></tr>
+            <tr><td data-l="Field"><strong>Result</strong></td><td data-l="Your plan" class="blank">Detected? Stopped? Times recorded. First run and re-test recorded separately</td></tr>
+            <tr><td data-l="Field"><strong>Fix &amp; re-test date</strong></td><td data-l="Your plan" class="blank">The agreed fix, its owner, and the scheduled repeat — set before the room disperses</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cadence">
+      <div class="wrap">
+        <h2>Cadence &amp; ownership</h2>
+        <p>Run the loop on a rhythm your estate can sustain: one exercise per pattern rotation beats an annual purple week nobody remembers. Re-run an exercise after any material change to the control it tests — a tenant migration, a new supplier, a helpdesk restructure — not just on the calendar. The ownership rule is the discipline: every gap leaves the room with a named owner and a date, or it leaves as an explicitly accepted risk, recorded as such.</p>
+        <p>What purple cannot do: it cannot prove a control you do not have, substitute for patching the edge, or turn an untested incident plan into a tested one by discussion alone. The study&rsquo;s own framing, including who needs to be in the room: <a href="https://yakov.khalinsky.com/australia-hacks/purple/#running-purple">Study — Running purple without turning it into theatre</a>.</p>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Playbook pages"><a class="pager-prev" rel="prev" href="/cyber-playbook/playbook/"><span class="pager-eyebrow">← Previous</span><strong>Playbook</strong></a><a class="pager-next" rel="next" href="/cyber-playbook/decisions/"><span class="pager-eyebrow">Next →</span><strong>Decisions</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

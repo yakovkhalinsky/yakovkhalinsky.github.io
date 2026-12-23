@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The nine attack patterns behind the Australia Hacks cases, written as guidance: what to do, what would not have helped, and the case evidence for each." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Patterns · The Cyber Playbook · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/cyber-playbook/assets/playbook.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Playbook sections">
+      <div class="wrap">
+        <a href="/cyber-playbook/">Overview</a>
+        <a href="/cyber-playbook/patterns/" aria-current="page">Patterns</a>
+        <a href="/cyber-playbook/playbook/">Playbook</a>
+        <a href="/cyber-playbook/purple/">Purple</a>
+        <a href="/cyber-playbook/decisions/">Decisions</a>
+        <a href="/cyber-playbook/limits/">Limits &amp; method</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">The Cyber Playbook · Patterns</p>
+        <h1>Patterns</h1>
+        <p class="lede">Nine patterns drive nearly everything in the study. Each is written here as instruction: what to do about it, what would not have helped, and the case evidence it comes from. Red content stays at the level of published technique reporting — patterns and technique classes, never operational how-to.</p>
+        <p class="synthesis-note">Guidance current to 24 December 2026 — derived from Australia Hacks, cases to 24 December 2026. The study&rsquo;s full pattern analysis is on its <a href="https://yakov.khalinsky.com/australia-hacks/red/">Red</a> and <a href="https://yakov.khalinsky.com/australia-hacks/blue/">Blue</a> pages; this page is the working version.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#p-helpdesk">Helpdesk &amp; OAuth consent</a></li><li><a href="#p-credentials">Credential stuffing</a></li><li><a href="#p-single-credential">Single credential &amp; legacy</a></li><li><a href="#p-supplier">Supplier blast radius</a></li><li><a href="#p-wrong-place">Data in the wrong place</a></li><li><a href="#p-edge">Edge to core</a></li><li><a href="#p-checkout">Checkout integrity</a></li><li><a href="#p-availability">Availability &amp; shutdowns</a></li><li><a href="#p-extortion">Extortion &amp; claimants</a></li></ul></nav>
+      </div>
+    </header>
+
+    <section id="patterns">
+      <div class="wrap">
+        <div class="pattern-grid">
+
+          <div class="pattern-card red-top" id="p-helpdesk">
+            <h3>1 · Helpdesk vishing &amp; OAuth consent</h3>
+            <p><strong>Do this:</strong> disable user-consented third-party app authorisation in every SaaS tenant — admin-only allow-listing, every existing grant owned, scoped and expiring. Run a helpdesk identity-proofing SOP: no password, MFA or app change on an inbound call alone; callback to a number on file plus manager approval; log and audit every reset. Extend the same SOP to any provider running your helpdesk.</p>
+            <p><strong>What would not have helped:</strong> MFA alone. Where the victim legitimately authorises the app, no password is stolen and no MFA prompt fires.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip official">Official finding</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-qantas">Case 01 — Qantas</a>: an agent authorised a malicious connected app; OAIC documented the default that allowed it. Pattern analysis: <a href="https://yakov.khalinsky.com/australia-hacks/red/#r1">Study — R1, initial access</a>.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-credentials">
+            <h3>2 · Credential stuffing &amp; the withdrawal chain</h3>
+            <p><strong>Do this:</strong> enforce MFA <em>at login</em>, not only at transaction time. Screen passwords against breached-corpus lists and force a reset on match. Treat the login-to-money-movement chain as one control problem: step-up proofing on payee changes and first withdrawals matters as much as the login itself.</p>
+            <p><strong>What would not have helped:</strong> transaction-time MFA on its own, when the session was established with a reused password.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-super">Case 02 — Super funds</a>: credential stuffing at login, losses at withdrawal. Lesson: <a href="https://yakov.khalinsky.com/australia-hacks/blue/#learnings">Study — Blue learnings, #2</a>.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-single-credential">
+            <h3>3 · A single stolen credential &amp; legacy systems</h3>
+            <p><strong>Do this:</strong> inventory the systems outside SSO — legacy, order, audit and retired systems aggregate population-scale data while sitting outside the hardening applied to &ldquo;core&rdquo;. Bring them inside MFA and monitoring, isolate them, or retire them. Assume one credential will leak, and ask what it reaches on its own.</p>
+            <p><strong>What would not have helped:</strong> hardening the core estate while the legacy system next door keeps its own password file.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-iinet">Case 04 — iiNet</a>: one stolen employee credential. Same shape, media-reported, at Origin&rsquo;s portal: <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-origin">Case 09 — Origin Energy</a>.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-supplier">
+            <h3>4 · Supplier &amp; SaaS blast radius</h3>
+            <p><strong>Do this:</strong> keep a register of every supplier touching personal data or holding a connection into your estate — including delegated-admin arrangements and federation connections. For each, record what data they hold, what scopes they hold, how you revoke, how fast they must notify you, and what your fallback is. Verify configuration by inspection and exercise, not questionnaire. Pre-agree the revocation route; on the day, you will not have time to negotiate it. The full decision structure is in <a href="/cyber-playbook/decisions/#d-supplier">Decisions — supplier onboarding &amp; revocation</a>.</p>
+            <p><strong>What would not have helped:</strong> contract clauses and attestations by themselves — they did not prevent a default-configuration plus human failure at a certified provider.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/connections/#conn-yotpo">The Yotpo cluster</a> — one provider incident, dozens of merchants answering for it · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-dicker-data">Case 32 — Dicker Data</a>: delegated admin as a master key · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-golf">Case 29 — Golf Australia</a>: federation connection credentials. More: <a href="https://yakov.khalinsky.com/australia-hacks/connections/">Study — Connections</a>.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-wrong-place">
+            <h3>5 · Production data in the wrong place</h3>
+            <p><strong>Do this:</strong> scan code repositories, test and pre-production systems, file shares and retired systems for production personal data. Delete it or tokenise it; give whatever remains an owner and a retention date. Repeat the scan on a cycle — this pattern regrows. Include supplier-held archives: legacy systems your providers still run for you hold your data under your name.</p>
+            <p><strong>What would not have helped:</strong> perimeter controls around production, when the copy that leaks sits in a test system nobody patches.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-usyd">Case 05 — University of Sydney</a>: historical test files in a code library · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-nib">Case 33 — nib</a>: a supplier&rsquo;s legacy ticketing system. The study&rsquo;s absence matrix counts how often the access path is never disclosed: <a href="https://yakov.khalinsky.com/australia-hacks/cases/#what-we-dont-know">Cases — What we don&rsquo;t know</a>.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-edge">
+            <h3>6 · Edge to core</h3>
+            <p><strong>Do this:</strong> patch edge, remote-access and internet-facing systems inside the ASD timeframes — and faster, in hours, on an ASD critical alert. Segment so that one weak edge cannot reach a central asset: separate site networks from central systems, backups from production, test from both. Give backups distinct privileges and immutable or offline copies, and prove a restore, not a backup-success report.</p>
+            <p><strong>What would not have helped:</strong> a strong core behind an unsegmented edge — the path, not the vault, is the failure.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip official">Official finding</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-viced">Case 06 — Victorian Department of Education</a>: one compromised school reached the central student database (OVIC finding) · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-genea">Case 03 — Genea</a>: remote-access entry, per court order as reported.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-checkout">
+            <h3>7 · Checkout &amp; page integrity</h3>
+            <p><strong>Do this:</strong> monitor the production website and checkout for unauthorised change — file integrity, script inventory, and alerting a human owns. Treat third-party scripts and plugins as part of the attack surface: know what runs on the payment page, and re-check after every CMS or plugin update. On shared hosting, your neighbour&rsquo;s compromise can become your server&rsquo;s compromise; know your host&rsquo;s isolation and patching story.</p>
+            <p><strong>What would not have helped:</strong> network detection alone, when the tampering is a small change to a page you serve yourself.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-4wd">Case 15 — 4WD Supacentre</a>: website changes, checkout card capture · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-synergy-wholesale">Case 35 — Synergy Wholesale / VentraIP</a>: WordPress compromises chained to a hosting control-plane flaw.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-availability">
+            <h3>8 · Availability &amp; defender-imposed shutdowns</h3>
+            <p><strong>Do this:</strong> treat availability as a first-class incident class, not a side-effect. Name the shutdown authority in the incident plan <em>before</em> the incident — who can take a service offline, on what trigger, with what review clock. Build the manual operating mode behind the shutdown: what the business does on paper, and for how long it can keep doing it. The decision structure is in <a href="/cyber-playbook/decisions/#d-shutdown">Decisions — shutdown vs continue</a>.</p>
+            <p><strong>What would not have helped:</strong> an encryption-focused plan. In the recent cases the outage was often the defender&rsquo;s own correct call — the loss came from having no practised manual mode behind it.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/blue/#defender-shutdown">Study — Blue: pre-emptive shutdown &amp; manual operations</a> · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-nab">Case 16 — NAB</a>: DDoS, no data compromise · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-woolworths">Case 10 — Woolworths</a>: eCommerce closed by the defender&rsquo;s response.</p>
+          </div>
+
+          <div class="pattern-card red-top" id="p-extortion">
+            <h3>9 · Extortion &amp; claimant triage</h3>
+            <p><strong>Do this:</strong> build the claimant threshold into the incident plan now: what sample, verified how, triggers which response — decided in a calm room, not against a countdown. Keep actor claims, your own findings and media reporting in separate columns from the first hour; a claim is evidence someone said it, not that it is true. Assign who is told, when, before the claimant sets the timeline for you. The full triage structure is in <a href="/cyber-playbook/decisions/#d-extortion">Decisions — extortion-deadline triage</a>.</p>
+            <p><strong>What would not have helped:</strong> treating every claimant as verified — or every claim as noise. Both errors are in the record.</p>
+            <p class="evidence-line"><strong>Evidence:</strong> <span class="chip confirmed">Confirmed</span> <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-monash">Case 12 — Monash IVF</a>: publication confirmed in kind; actor figures never confirmed · <a href="https://yakov.khalinsky.com/australia-hacks/cases/#case-origin">Case 09 — Origin Energy</a>: an unverified claimant worked through the media. Why payment outcomes stay unknowable in public: <a href="https://yakov.khalinsky.com/australia-hacks/limits/#payments-unknowable">Study — Limits: payments</a>.</p>
+          </div>
+
+        </div>
+
+        <div class="callout blue" style="margin-top:18px;">
+          <p><strong>Patterns are not connections.</strong> Two cases sharing a pattern does not mean they share an actor or a campaign — officials explicitly denied a single actor for the December cases. The study tracks what is actually connected, and what is not established, on its <a href="https://yakov.khalinsky.com/australia-hacks/connections/">Connections page</a>. Guidance drawn from a pattern never upgrades a link the study has not established.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Playbook pages"><a class="pager-prev" rel="prev" href="/cyber-playbook/"><span class="pager-eyebrow">← Previous</span><strong>Overview</strong></a><a class="pager-next" rel="next" href="/cyber-playbook/playbook/"><span class="pager-eyebrow">Next →</span><strong>Playbook</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

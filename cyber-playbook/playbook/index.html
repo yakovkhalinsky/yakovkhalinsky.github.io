@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The prioritised P0/P1/P2 playbook from the Australia Hacks study, reframed as a standalone artefact: owner, done-state and proof for every item." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Playbook · The Cyber Playbook · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/cyber-playbook/assets/playbook.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Playbook sections">
+      <div class="wrap">
+        <a href="/cyber-playbook/">Overview</a>
+        <a href="/cyber-playbook/patterns/">Patterns</a>
+        <a href="/cyber-playbook/playbook/" aria-current="page">Playbook</a>
+        <a href="/cyber-playbook/purple/">Purple</a>
+        <a href="/cyber-playbook/decisions/">Decisions</a>
+        <a href="/cyber-playbook/limits/">Limits &amp; method</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">The Cyber Playbook · Playbook</p>
+        <h1>The playbook</h1>
+        <p class="lede">Thirteen items, sequenced P0 (30 days), P1 (90 days), P2 (12 months) — ordered by how directly each blocks a pattern documented in the study, not by framework order. Every item carries an owner, a done-state and a proof: a test that shows the control fires, not a policy that says it exists. Read each item as a purple hypothesis as well; the <a href="/cyber-playbook/purple/">Purple page</a> shows how to prove it.</p>
+        <p class="synthesis-note">Guidance current to 24 December 2026 — derived from Australia Hacks, cases to 24 December 2026. This sequence is adapted from the study&rsquo;s Blue page, where the per-pattern reasoning sits: <a href="https://yakov.khalinsky.com/australia-hacks/blue/#playbook">Study — Blue playbook</a> · <a href="https://yakov.khalinsky.com/australia-hacks/blue/#actions">owner, done-state and proof table</a>. Framework references (Essential Eight, ASD guidance) are pointers, not compliance claims — see <a href="/cyber-playbook/limits/">Limits &amp; method</a>.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#p0">P0 · 30 days</a></li><li><a href="#p1">P1 · 90 days</a></li><li><a href="#p2">P2 · 12 months</a></li><li><a href="#proof">Owner, done-state &amp; proof</a></li></ul></nav>
+      </div>
+    </header>
+
+    <section id="playbook">
+      <div class="wrap">
+
+        <div class="phase" id="p0">
+          <div class="phase-head"><span class="phase-tag">P0</span><h3>Next 30 days</h3><span class="when">Cheap — blocks the documented patterns</span></div>
+          <ol class="play-list">
+            <li data-n="1"><strong>Kill user-consented app authorisation.</strong> Disable user-consented third-party/OAuth app authorisation in Microsoft 365, Google, Salesforce and every other SaaS tenant. Inventory and review every existing connected app and API token; revoke what nobody owns.</li>
+            <li data-n="2"><strong>MFA at login, everywhere.</strong> Enforce MFA at login — including legacy, order and audit systems. Start passkey/FIDO2 rollout for admins, helpdesk, finance and anyone with bulk-export rights. Screen passwords against breached lists; force a reset on match.</li>
+            <li data-n="3"><strong>Helpdesk identity-proofing SOP.</strong> No password, MFA or app changes on an inbound call alone: callback to a number on file, manager approval, every reset logged and audited. Bind your providers to the same SOP.</li>
+            <li data-n="4"><strong>Find production data outside production.</strong> Scan code repos, test/pre-prod, file shares and retired systems. Delete or tokenise real personal data; set retention rules with named owners for what remains.</li>
+            <li data-n="5"><strong>Patch the incident plan.</strong> Add the notification steps and clocks that apply to you (pointers in <a href="/cyber-playbook/limits/">Limits &amp; method</a>), a claimant-sample triage threshold, a named shutdown authority with manual-operations fallbacks, a who-is-told-when timeline, and pre-approved holding statements.</li>
+          </ol>
+        </div>
+
+        <div class="phase" id="p1">
+          <div class="phase-head"><span class="phase-tag">P1</span><h3>90 days</h3><span class="when">Identity, boundary and detection</span></div>
+          <ol class="play-list">
+            <li data-n="6"><strong>Patch the edge fast.</strong> Patch edge, remote-access and internet-facing systems within the ASD timeframes for known-exploited vulnerabilities — and faster, in hours, on an ASD critical alert. Remove or isolate legacy technology.</li>
+            <li data-n="7"><strong>Detection that can see bulk theft.</strong> EDR on servers and domain controllers; centralised, tamper-resistant logging with alerts on bulk export, bulk API query volume and large egress, tuned per SaaS and database; unauthorised-change monitoring on the production website and checkout.</li>
+            <li data-n="8"><strong>Segment the blast radius.</strong> Segment customer, patient and student databases, backups, test and production, and site networks from central systems. Immutable, tested backups — a restore test, not a backup-success report.</li>
+            <li data-n="9"><strong>Evidence-based third-party checks.</strong> A third-party register with evidence-based checks for any supplier touching personal data or running a helpdesk: configuration inspection and simulated vishing, not questionnaire-only assurance. Record the revocation route per supplier (<a href="/cyber-playbook/decisions/#d-supplier">Decisions</a>).</li>
+            <li data-n="10"><strong>Tabletop the scenarios that actually happened.</strong> Exercise a vishing-to-exfiltration scenario with no malware, an unverified-claimant scenario against a media deadline, and a take-the-revenue-service-offline scenario run manually. Most incident plans only rehearse encryption.</li>
+          </ol>
+        </div>
+
+        <div class="phase" id="p2">
+          <div class="phase-head"><span class="phase-tag">P2</span><h3>12 months</h3><span class="when">Structural reduction of breach scale</span></div>
+          <ol class="play-list">
+            <li data-n="11"><strong>Collect less.</strong> Run a data-minimisation program with egress controls: justify holdings field by field, delete on schedule, include inactive accounts. Harm in the study&rsquo;s largest cases scales with the fields retained.</li>
+            <li data-n="12"><strong>Report blast radius to the board.</strong> Make &ldquo;records reachable by one account, one vendor or one site&rdquo; a standing board metric, reproduced from access data — beside framework progress, not instead of it.</li>
+            <li data-n="13"><strong>Disclosure readiness.</strong> Build the assessment and notification workflow before you need it; keep a support vendor on retainer; pre-agree governance consequences. Decide in the calm; execute in the storm.</li>
+          </ol>
+        </div>
+
+        <h3 id="proof" style="margin-top:30px;">Owner, done-state and proof</h3>
+        <p class="section-intro">Prefer a failed attempt or a fired page over a policy document. Thresholds are each organisation&rsquo;s to set before the test; none of the proofs below is a benchmark.</p>
+        <table class="rtable">
+          <thead><tr><th>Action</th><th>Owner</th><th>What good looks like</th><th>How you know</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Action"><strong>1. Remove user app consent; review connected apps and tokens</strong></td><td data-l="Owner">IAM, with SaaS admins</td><td data-l="Good">Admin-only allow-list; every grant owned, scoped and expiring, or revoked.</td><td data-l="Proof">A test user cannot consent; a new grant and a bulk-query test each page a human.</td><td data-l="Phase">P0</td></tr>
+            <tr><td data-l="Action"><strong>2. MFA at login; breached-password screening</strong></td><td data-l="Owner">IAM</td><td data-l="Good">Legacy/order/audit/admin included; passkeys first for bulk-export and privileged roles.</td><td data-l="Proof">Exception list is empty or time-bound; synthetic breached passwords are blocked or challenged.</td><td data-l="Phase">P0</td></tr>
+            <tr><td data-l="Action"><strong>3. Helpdesk identity proofing</strong></td><td data-l="Owner">Service desk, with vendor management</td><td data-l="Good">No credential/MFA/app change on an inbound call alone; callback, approval, audited resets, providers included.</td><td data-l="Proof">Simulated vishing is stopped by the process, not by recognising the test.</td><td data-l="Phase">P0</td></tr>
+            <tr><td data-l="Action"><strong>4. Clear production data from non-production</strong></td><td data-l="Owner">App owners, with data governance</td><td data-l="Good">Repos, test, shares, retired systems scanned; real data deleted/tokenised; remainder owned and dated.</td><td data-l="Proof">A repeat scan finds no unowned personal data; a planted synthetic record is detected.</td><td data-l="Phase">P0</td></tr>
+            <tr><td data-l="Action"><strong>5. Patch the incident plan</strong></td><td data-l="Owner">Exec sponsor, legal and SOC</td><td data-l="Good">Notification steps, claimant threshold, shutdown authority, who-is-told-when, holding lines — all written down.</td><td data-l="Proof">A tabletop decides and drafts without hunting for authority or contacts.</td><td data-l="Phase">P0</td></tr>
+            <tr><td data-l="Action"><strong>6. Emergency edge patching</strong></td><td data-l="Owner">Infrastructure / app owners</td><td data-l="Good">Trusted inventory; ASD timeframes, faster on critical alerts; isolate-or-patch pre-authorised.</td><td data-l="Proof">A timed drill produces a complete affected/not-affected list, after hours included.</td><td data-l="Phase">P1</td></tr>
+            <tr><td data-l="Action"><strong>7. Detect bulk theft and page tampering</strong></td><td data-l="Owner">SOC, with app owners</td><td data-l="Good">EDR and tamper-resistant logs; alerts for grants, bulk export/API volume, egress, checkout change.</td><td data-l="Proof">Synthetic activity pages the on-call at pre-agreed volumes.</td><td data-l="Phase">P1</td></tr>
+            <tr><td data-l="Action"><strong>8. Segment and prove restore</strong></td><td data-l="Owner">Infrastructure</td><td data-l="Good">Core, backups, test and sites separated; distinct backup privileges; immutable/offline copies.</td><td data-l="Proof">An authorised path test is blocked; a real restore into an isolated environment succeeds.</td><td data-l="Phase">P1</td></tr>
+            <tr><td data-l="Action"><strong>9. Evidence-based supplier checks</strong></td><td data-l="Owner">Vendor management, with IAM/SOC</td><td data-l="Good">Data, scopes, logs, revocation route, notification time and fallback recorded per material supplier.</td><td data-l="Proof">Configuration inspected; an exercise revokes access without needing the supplier&rsquo;s goodwill.</td><td data-l="Phase">P1</td></tr>
+            <tr><td data-l="Action"><strong>10. Exercise the documented chains</strong></td><td data-l="Owner">SOC / purple lead</td><td data-l="Good">Control owner present; synthetic data; threshold signed first; fix and re-test where safe.</td><td data-l="Proof">The second run meets the threshold; gaps are owned and dated.</td><td data-l="Phase">P1</td></tr>
+            <tr><td data-l="Action"><strong>11. Collect and retain less</strong></td><td data-l="Owner">Exec and data owners</td><td data-l="Good">Holdings justified field by field; scheduled deletion, inactive accounts included.</td><td data-l="Proof">Reachable records and fields fall over successive reviews.</td><td data-l="Phase">P2</td></tr>
+            <tr><td data-l="Action"><strong>12. Report blast radius</strong></td><td data-l="Owner">Security lead to board</td><td data-l="Good">Records reachable by one account, vendor or site, reported beside framework progress.</td><td data-l="Proof">Reproduced from access data; exceptions shrink or are accepted explicitly.</td><td data-l="Phase">P2</td></tr>
+            <tr><td data-l="Action"><strong>13. Disclosure readiness</strong></td><td data-l="Owner">Legal, comms and exec</td><td data-l="Good">Assessment workflow, coordination where listed, support retainer, evidence-labelled templates.</td><td data-l="Proof">A mock notice keeps the evidence labels separate through a contradictory claimant update.</td><td data-l="Phase">P2</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout blue" style="margin-top:18px;">
+          <p><strong>Where this comes from:</strong> the sequence and proofs are adapted from the study&rsquo;s Blue page — <a href="https://yakov.khalinsky.com/australia-hacks/blue/#playbook">playbook</a> and <a href="https://yakov.khalinsky.com/australia-hacks/blue/#actions">owner table</a> — and its ten pattern lessons: <a href="https://yakov.khalinsky.com/australia-hacks/blue/#learnings">What each pattern teaches</a>. What actually worked for defenders in the record: <a href="https://yakov.khalinsky.com/australia-hacks/blue/#what-worked">What worked</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Playbook pages"><a class="pager-prev" rel="prev" href="/cyber-playbook/patterns/"><span class="pager-eyebrow">← Previous</span><strong>Patterns</strong></a><a class="pager-next" rel="next" href="/cyber-playbook/purple/"><span class="pager-eyebrow">Next →</span><strong>Purple</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

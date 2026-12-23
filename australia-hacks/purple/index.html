@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Publicly reported Australian breaches from 2025–26, analysed through red, blue and purple team lenses, with evidence labels kept separate." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Purple Team · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/">Overview</a>
+        <a href="/australia-hacks/updates/">Updates</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/connections/">Connections</a>
+        <a href="/australia-hacks/red/" class="nav-red">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/purple/" class="nav-purple" aria-current="page">Purple</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/">Limits</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">Australia Hacks · Purple team</p>
+        <h1>Purple team</h1>
+        <p class="lede">Prove the controls fire — joint exercises built from the cases, run live, with thresholds agreed before red starts.</p>
+        <p class="synthesis-note">Synthesis current to 24 December 2026; cases to 24 December 2026. Moved from the Blue page on 24 December 2026, with Exercise 06 re-scoped to the supplier pattern and Yotpo folded in the same day.</p>
+        <nav class="page-contents" id="contents" aria-label="On this page"><span class="contents-label">On this page</span><ul><li><a href="#purple">Purple loop</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#run-sheets">Run sheets 01–07</a></li><li><a href="#mitre-hypotheses">MITRE hypotheses</a></li><li><a href="#running-purple">Running purple</a></li></ul></nav>
+      </div>
+    </header>
+    <section id="purple">
+      <div class="wrap">
+        <div class="lens-head"><span class="lens-badge purple">PURPLE TEAM</span><h2>Prove the controls fire — don&rsquo;t just own them</h2></div>
+        <p class="section-intro">Purple teaming isn&rsquo;t brand new — the term has been in use since the mid-2010s. What&rsquo;s newer is treating it as a <strong>formal, continuous function</strong> rather than a one-off red exercise followed by a blue report. It adds no new threat intel to this study. What it adds is the missing loop: the study&rsquo;s red–blue pairings become <strong>testable exercises, run jointly, with a detection tuned in the same session and then re-tested</strong>. The output stops being &ldquo;here&rsquo;s a P0 playbook&rdquo; and becomes &ldquo;here&rsquo;s how you prove the P0 playbook actually fires in your estate.&rdquo;</p>
+
+        <div class="loop-flow" aria-label="The purple loop">
+          <div class="loop-step"><span class="ls-num">STEP 1</span><h3>Emulate</h3><p>Red replays one documented pattern — a call, a login run, a movement path — at the level the public record supports. No invented tooling.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 2</span><h3>Observe live</h3><p>Blue watches in real time: consoles, SaaS audit logs, helpdesk recordings. No handover report weeks later.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 3</span><h3>Tune in session</h3><p>The gap is fixed while both sides are still there — a consent policy, an alert threshold, a callback step.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 4</span><h3>Re-test</h3><p>Red runs the same pattern again. The exercise only passes when the tuned control fires on the second run.</p></div>
+          <div class="loop-step"><span class="ls-num">STEP 5</span><h3>Own the fix</h3><p>A named owner, a date, and a scheduled repeat. Without this step, purple degenerates into theatre.</p></div>
+        </div>
+        <p class="chart-note" style="margin-top:10px;">How to run each exercise below: agree the pass metrics <em>before</em> red starts, use synthetic or consented test accounts and data wherever the real pattern touched customer records, and record time-to-detect and time-to-stop — not just detected / not detected.</p>
+
+        <div class="callout" style="background:var(--purple-soft);margin-top:18px;">
+          <p><strong>How the exercises grew:</strong> the first four exercises come from the original cases; the run sheets below add three more (05&ndash;07) for the decisions the original four did not cover &mdash; shutdowns, supplier failures and countdowns. The health cluster&rsquo;s researcher-reported IT-support impersonation and Cabrini&rsquo;s single account make <strong>Exercise 01</strong> a health-sector exercise as much as an aviation one; in that cluster, multiple providers confirm incidents and none confirms the datasets, with Silent Ransom infrastructure overlap reported. The staggered December countdowns and Australia Post&rsquo;s notification-timeline investigation belong in <strong>Exercise 04</strong>: run the claimant tabletop with a public clock and a minister learning from the media. And the shutdown cases add one pass metric to every exercise &mdash; <em>who in the room can take the service offline, and what does the business do manually while it is?</em></p>
+        </div>
+
+        <h3 id="exercises" style="margin-top:28px;">Four exercises built directly from the cases</h3>
+        <p class="section-intro">Each one tests a <em>chain</em>, not a single control — because every major case in this study was a chain: a person plus a default, a login plus a withdrawal right, an edge plus an unsegmented core.</p>
+
+        <div class="exercise-grid">
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 01 · TECHNICAL + PROCESS</span><span class="tag-neutral">From Case 01</span></div>
+            <h3>The Qantas exercise — the helpful authorisation</h3>
+            <p class="ex-source"><strong>Built from:</strong> Qantas — vishing of an overseas contact-centre agent who authorised a malicious Salesforce Data Loader connected app; bulk API exfiltration followed. OAIC finding: a default configuration let any end user authorise a third-party app.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>A scripted call to a test helpdesk / contact-centre queue: &ldquo;IT&rdquo; asks the agent to authorise a connected app to &ldquo;fix a sync issue&rdquo;, then runs <strong>bulk API queries</strong> from the newly consented app against a test Salesforce tenant.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p>The <strong>consent grant event</strong> itself, the identity and publisher of the new connected app, and the <strong>query-volume anomaly</strong> that follows — while a supervisor listens for whether the callback SOP is invoked at all.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Was the authorisation <em>stopped by process</em> (callback to a number on file + manager approval), not just logged?</li><li>Time from consent grant to alert, and from alert to app revocation.</li><li>Did the bulk-query alert fire on volume alone, without knowing the exercise was running?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> switch the tenant to admin-only app allow-listing, re-run the identical call and query pattern, and confirm the agent <em>cannot</em> consent even if they try. If MFA is your only planned fix, this exercise will falsify it — Qantas needed no password and triggered no MFA prompt, because the agent legitimately authorised the app.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 02 · TECHNICAL</span><span class="tag-neutral">From Case 02</span></div>
+            <h3>The super-funds exercise — the reused-password chain</h3>
+            <p class="ex-source"><strong>Built from:</strong> Super funds, Mar–Apr 2025 — credential stuffing with passwords from earlier, unrelated breaches. AustralianSuper: ~600 accounts probed, 10 members had a combined $750,000 transferred out, fully reimbursed. Rest: ~8,000 members, no funds transferred after a fast portal shutdown.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>A controlled credential-stuffing run against test accounts using <strong>known breached passwords</strong> (from a breached-password corpus, never real member credentials), followed by a simulated bank-detail change and withdrawal attempt on any account that gets in.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p><strong>Login MFA coverage</strong> (at login, not only at transaction), breached-password screening hits, rate-limit / bot signals, and whether <strong>login-risk feeds transaction step-up</strong> — a risky login should raise the bar for the withdrawal that follows.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Share of test logins with breached passwords blocked or challenged at login.</li><li>Did withdrawal step-up and any cooling-off trigger on a flagged login?</li><li>Time from stuffing-pattern detection to portal-level mitigation (the Rest move).</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> close the login-MFA gap on the accounts that got through, add any breached passwords that were missed to screening, and re-run the same list. The lesson to prove is the asymmetry the funds showed: MFA at transaction time alone did not close the chain.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 03 · TECHNICAL</span><span class="tag-neutral">From Cases 03 + 06</span></div>
+            <h3>The edge-to-core exercise — one weak entry, one central asset</h3>
+            <p class="ex-source"><strong>Built from:</strong> Genea — entry via the Citrix environment (per court order as reported), then file server, domain controller, backup program and patient system, with ~940 GB exfiltrated; and Victorian Education — one school&rsquo;s IT system compromised, then the central student database (OVIC finding).</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>Authorised entry at the edge (remote-access gateway or a single low-maturity site), then an attempted path toward the <strong>domain controller / central database</strong> and a staged <strong>large egress transfer to consumer cloud storage</strong> using synthetic data.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p><strong>Segmentation enforcement</strong> between edge / site and core, EDR on servers and DCs, backup-platform access alerts, and <strong>egress alerting</strong> — the question this exercise exists to answer is whether a Genea-scale transfer would page anyone.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Was lateral movement blocked by segmentation, or only observed after the fact?</li><li>At what transfer volume did egress alerting fire — and did it page, or just log?</li><li>Could the backup platform be reached from the compromised segment at all?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> tighten the one segment or rule that let the path through, re-run the same movement and transfer, and confirm the alert fires early enough to stop the staging — not after the synthetic dataset has left.</p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="ex-top"><span class="ex-num">EXERCISE 04 · TABLETOP</span><span class="tag-neutral">From Case 09</span></div>
+            <h3>The Origin exercise — the claimant at the door</h3>
+            <p class="ex-source"><strong>Built from:</strong> Origin Energy — aware of a possible breach on 2 July 2026, initially assessed as not credible; unauthorised access confirmed and notifications begun on 22 July. No technical intrusion is emulated here — the failure was triage, not tooling.</p>
+            <div class="ex-cols">
+              <div class="red-col"><h4>Red emulates</h4><p>The <strong>claimant</strong>, not the intruder: a facilitator delivers a plausible data sample and a media deadline, then applies time pressure and partial, contradictory follow-ups — including a &ldquo;we&rsquo;ve settled privately&rdquo; line no one has agreed to.</p></div>
+              <div class="blue-col"><h4>Blue watches live for</h4><p>Its own process: who owns <strong>sample verification</strong>, when legal, comms and the executive are pulled in, and whether a <strong>regulator-ready holding line</strong> exists before the facts are settled.</p></div>
+            </div>
+            <div class="metric-box"><strong>Pass metrics — set yours before you start</strong><ul><li>Hours to a verified / not-verified call on the sample (Origin&rsquo;s gap was 20 days).</li><li>Was the pre-committed escalation threshold hit automatically, regardless of initial scepticism?</li><li>Was the public line consistent — no improvised position on negotiation or payment?</li></ul></div>
+            <p class="ex-retest"><strong>Fix &amp; re-test in the same session:</strong> write the threshold that was missing — sample + deadline = automatic escalation — add the Cyber Security Act 72-hour payment-reporting clock to the run sheet, and replay the final hour with the new rule in place.</p>
+          </article>
+        </div>
+
+        <h3 id="run-sheets" style="margin-top:30px;">Run sheets — thresholds first</h3>
+<p class="section-intro"><strong>Proposed exercises, not events</strong>; no new threat intelligence. 01&ndash;04 elaborate the cards above; 05&ndash;07 answer December&rsquo;s shutdowns, supplier failures and countdowns. Synthetic or consented data only. <strong>Have the control owner accept the pass threshold beforehand</strong> — examples to consider setting, not benchmarks.</p>
+
+<div class="exercise-grid">
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">RUN SHEET 01 · QANTAS PATTERN</span><span class="tag-neutral">Existing</span></div>
+    <h3>The helpful authorisation</h3>
+    <p><strong>Objective:</strong> prove a persuaded agent still cannot create bulk access. <strong>Red:</strong> scripted &ldquo;IT&rdquo; call, then bulk test-tenant queries if consent succeeds. <strong>Blue:</strong> callback; grant, publisher and volume visible live.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: pass only if process or policy stops consent, or the app is revoked before the synthetic query set completes.</li></ul></div>
+    <p><strong>Re-test:</strong> same call after admin-only allow-listing. <strong>Owner:</strong> IAM, with the contact-centre provider.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">RUN SHEET 02 · SUPER-FUNDS PATTERN</span><span class="tag-neutral">Existing</span></div>
+    <h3>The reused-password chain</h3>
+    <p><strong>Objective:</strong> prove login risk changes what a session may do next. <strong>Red:</strong> test-account stuffing with breached passwords (never real credentials), then detail change and withdrawal. <strong>Blue:</strong> screening, rate limits, login MFA, step-up joined up.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: no flagged test session completes both a detail change and a withdrawal without step-up or cooling-off.</li><li>Pre-agree who may mitigate at portal level.</li></ul></div>
+    <p><strong>Re-test:</strong> same list after gaps are closed. <strong>Owner:</strong> IAM and fraud operations.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">RUN SHEET 03 · EDGE-TO-CORE</span><span class="tag-neutral">Existing</span></div>
+    <h3>One weak entry, one central asset</h3>
+    <p><strong>Objective:</strong> find the choke point before an intruder does. <strong>Red:</strong> authorised gateway/site entry, path to core, synthetic egress. <strong>Blue:</strong> segmentation blocks; EDR, backup and egress alerts page a person.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: movement blocked at the named segment, and egress alerted before an agreed fraction of the synthetic set leaves.</li></ul></div>
+    <p><strong>Re-test:</strong> same path after the one rule or trust is changed. <strong>Owner:</strong> infrastructure, with the SOC.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">RUN SHEET 04 · ORIGIN PATTERN</span><span class="tag-neutral">Existing tabletop</span></div>
+    <h3>The claimant at the door</h3>
+    <p><strong>Objective:</strong> remove credibility from the escalation decision. <strong>Red:</strong> synthetic sample, media deadline, contradictory follow-ups including an unagreed &ldquo;settled privately&rdquo; line. <strong>Blue:</strong> named verifier, rule-based escalation, holding line.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: sample plus deadline escalates automatically, whatever the room&rsquo;s initial scepticism.</li><li>Set your maximum time to a verified / not-verified call.</li></ul></div>
+    <p><strong>Re-test:</strong> replay the final hour under the written threshold. <strong>Owner:</strong> incident lead, with legal and comms.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">EXERCISE 05 · NEW TABLETOP</span><span class="tag-neutral">Woolworths / Megaport / Bunnings</span></div>
+    <h3>Offline, or fix it live?</h3>
+    <p class="ex-source">December made defender-imposed outage first-class, with <a href="/australia-hacks/cases/#case-bunnings">Bunnings</a> as the bounded-fix contrast. No vector is assumed for <a href="/australia-hacks/cases/#case-woolworths">Woolworths</a> or <a href="/australia-hacks/cases/#case-megaport">Megaport</a>.</p>
+    <p><strong>Objective:</strong> decide on evidence and blast radius, then operate manually. <strong>Red / facilitator:</strong> unusual activity, unverified sample, second system, restoration pressure before forensics finish. <strong>Blue:</strong> named authority, preservation, manual operations, staged-restoration criteria.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: a recorded shutdown-or-stay-up decision, with reasons and review time, at each inject — no drift into outage.</li><li>Pre-agree which services need manual mode, and for how long.</li></ul></div>
+    <p><strong>Re-test:</strong> rerun with the opposite first decision and compare harms. <strong>Owner:</strong> executive incident sponsor and operations.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">EXERCISE 06 · NEW</span><span class="tag-neutral">Supplier pattern &mdash; Canvas, Flight Centre, Yotpo</span></div>
+    <h3>The supplier is the incident</h3>
+    <p class="ex-source">The supplier pattern is now the study&rsquo;s most repeated one. <a href="/australia-hacks/cases/#case-canvas">Canvas</a> (mechanism reported) and <a href="/australia-hacks/cases/#case-flightcentre">Flight Centre</a> (supplier and vector unnamed) leave customers explaining systems they do not run. <strong>Yotpo</strong> is the merchant-scale variant: Yotpo confirmed unauthorised third-party access affecting some stores and named no merchants, so dozens of Australian merchants each had to answer for a provider&rsquo;s incident &mdash; merchant naming is mostly media reporting, and the merchant primary retrieved for Quad Lock (16 Dec) confirmed certain customer information was accessed and downloaded. <a href="/australia-hacks/cases/#case-amp">AMP Bank via Simpology</a> and <a href="/australia-hacks/cases/#case-act-courts">ACT Courts via Epiq</a> are the same shape in finance and the courts. Run this exercise against whichever supplier would hurt you most &mdash; not only the cases it started from.</p>
+    <p><strong>Objective:</strong> bound, revoke and communicate before the supplier&rsquo;s final report. <strong>Red / facilitator:</strong> incomplete notice, larger actor claim, second access after &ldquo;contained&rdquo;. <strong>Blue:</strong> own logs/scopes checked, keys rotated, fallback invoked, facts kept separate.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: access can be revoked and the exposed data categories listed from your own records, within a time you set in advance.</li><li>Fail any draft that repeats an actor total as your total.</li></ul></div>
+    <p><strong>Re-test:</strong> after contract, logging or scope changes, with a different material supplier. <strong>Owner:</strong> vendor management, with IAM and the SOC.</p>
+  </article>
+
+  <article class="exercise-card">
+    <div class="ex-top"><span class="ex-num">EXERCISE 07 · NEW TABLETOP</span><span class="tag-neutral">Countdown pattern</span></div>
+    <h3>Extortion deadline, public clock</h3>
+    <p class="ex-source">the <a href="/australia-hacks/cases/#case-monash">health cluster&rsquo;s</a> staggered 11&ndash;14 December deadlines are actor/media-reported pressure; <a href="/australia-hacks/cases/#case-auspost">Australia Post</a> shows who was told when becoming the incident. No dataset or payment is assumed.</p>
+    <p><strong>Objective:</strong> separate verification, continuity, notification and payment governance under a countdown. <strong>Red / facilitator:</strong> unconfirmable row counts, deadline moved forward, journalist learning first, injunction that removes nothing. <strong>Blue:</strong> evidence-labelled record, pre-decided payment authority and legal checks, ASD/ACSC and OAIC engagement, Part 3 clock starting only if a reporting entity pays.</p>
+    <div class="metric-box"><strong>Threshold to agree beforehand</strong><ul><li>Example: every external line traces to confirmed, reported, claimed or not disclosed.</li><li>Set decision points beforehand; the actor&rsquo;s clock is not the only schedule.</li></ul></div>
+    <p><strong>Re-test:</strong> replay with publication occurring despite the chosen course. <strong>Owner:</strong> executive sponsor, with legal, comms and the incident lead.</p>
+  </article>
+</div>
+<p class="chart-note" style="margin-top:10px;">A pass evidences that chain, that day. Record threshold, result, owner and re-test date beside its playbook item.</p>
+
+        <h3 id="mitre-hypotheses" style="margin-top:30px;">Give the MITRE table a second life — as hypotheses</h3>
+        <p class="section-intro">In the red section, each ● in the ATT&amp;CK summary is a retrospective claim: <em>this happened</em>. Purple re-reads the same table as a set of hypotheses about your own estate — <em>we think we would detect this</em> — and an exercise either confirms or falsifies each one. A hypothesis that has never been exercised is an assumption, however good the control looks on paper.</p>
+        <div class="hypo-list">
+          <div class="hypo-row"><div class="ht">Vishing → OAuth abuse<span class="code">T1566 / T1656 → T1550 / T1098</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;We detect a new connected-app consent and the bulk queries that follow it.&rdquo; <em>Tested by:</em> Exercise 01. Qantas and Canvas both support the pattern; neither organisation&rsquo;s public record suggests the consent itself was the alert.</div></div>
+          <div class="hypo-row"><div class="ht">Credential stuffing → financial theft<span class="code">T1110.004 / T1078 → T1657</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;Login risk changes what a session is allowed to do next.&rdquo; <em>Tested by:</em> Exercise 02. The super-funds wave is the falsification case where login and transaction controls were not joined up.</div></div>
+          <div class="hypo-row"><div class="ht">Edge entry → collection → cloud exfiltration<span class="code">T1190 → T1005 / T1213 → T1567 / T1048</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;A very large transfer to consumer cloud storage pages a human.&rdquo; <em>Tested by:</em> Exercise 03. Genea&rsquo;s ~940 GB (per court order as reported) is the scale the hypothesis has to survive &mdash; a case figure to test against, not a benchmark to adopt.</div></div>
+          <div class="hypo-row"><div class="ht">Single credential → population-scale collection<span class="code">T1078 → T1213</span></div><div class="hc"><em>Hypothesis:</em> &ldquo;No single non-admin account can search or export at population scale without an alert.&rdquo; <em>Tested by:</em> a scoped variant of Exercise 03 against the order / audit / admin system of your choice — iiNet (~280,000 emails from one employee credential) and Cabrini (one admin account) are the source cases.</div></div>
+        </div>
+
+        <h3 id="running-purple" style="margin-top:30px;">Running purple without turning it into theatre</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card purple-top">
+            <h3>Who needs to be in the room</h3>
+            <p>The red operator, the blue responder who would actually take the page, the <strong>control owner</strong> who can change the policy or rule during the session (SaaS admin, identity, network), and — for the Origin exercise — legal and comms. If the person who can fix the control isn&rsquo;t present, you&rsquo;ve scheduled a demonstration, not an exercise.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>Cadence that fits these patterns</h3>
+            <p>Run the Qantas and super-funds exercises <strong>whenever the underlying surface changes</strong> — a new SaaS tenant, a new contact-centre provider, a login or MFA change — and on a regular rotation otherwise. Edge-to-core and claimant tabletop exercises suit a quarterly-to-half-yearly rhythm for a mid-to-large organisation. Small teams should borrow the tabletop and the consent-policy test first; they are the cheapest and they cover the two best-documented patterns in this study.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>What purple cannot do</h3>
+            <p>It adds <strong>no new threat intel</strong> — every exercise above is built from incidents that already happened to someone else. It is resource-heavy if run as full adversary emulation, and it proves only the patterns you chose to test, in the estate as it stood that day. A passed exercise is evidence about that chain, not a general assurance.</p>
+          </div>
+          <div class="pattern-card purple-top">
+            <h3>The ownership rule</h3>
+            <p>Every falsified hypothesis leaves with a <strong>named owner and a re-test date</strong> recorded alongside the playbook item it belongs to (on the Blue page). Purple that ends with applause and a slide deck — and no changed consent policy, alert or SOP — is the failure mode the method was invented to replace.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="background:var(--purple-soft);margin-top:18px;">
+          <p><strong>For the sectors that dominate these cases</strong> — health, finance and education — the difference purple makes is concrete: Genea, Partnered Health and Monash all held sensitive clinical data behind chains that had never been exercised end-to-end in public view; the super funds had the controls but not the join between login and withdrawal. Having a control and <em>knowing it fires, in minutes, under a realistic attempt</em> are different states. Purple is how you move from the first to the second — and the <a href="/australia-hacks/blue/#playbook">playbook on the Blue page</a> is the list of hypotheses to start with.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager wrap" aria-label="Study pages"><a class="pager-prev" rel="prev" href="/australia-hacks/blue/"><span class="pager-eyebrow">← Previous</span><strong>Blue team &amp; playbook</strong></a><a class="pager-next" rel="next" href="/australia-hacks/kill-chains/"><span class="pager-eyebrow">Next →</span><strong>Kill chain addendums</strong></a></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>

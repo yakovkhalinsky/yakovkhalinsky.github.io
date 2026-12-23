@@ -31,6 +31,7 @@
         <a href="/australia-hacks/connections/">Connections</a>
         <a href="/australia-hacks/red/" class="nav-red">Red</a>
         <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/purple/" class="nav-purple">Purple</a>
         <a href="/australia-hacks/kill-chains/">Kill chains</a>
         <a href="/australia-hacks/limits/">Limits</a>
       </div>
@@ -78,7 +79,7 @@
         <div class="lens-split">
           <div class="lens-card red">
             <h3>The red lens — what repeatedly worked</h3>
-            <p><strong>People and credentials beat exploits — and suppliers beat perimeters.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords (super funds). One stolen credential reaching ~280,000 active email addresses (iiNet). December added the rest of the menu at once: a system vulnerability at Bunnings, checkout capture at 4WD Supacentre, a cloud provider&rsquo;s customer servers (Megaport), a third-party booking system (Flight Centre) and a pure DDoS with no data theft at all (NAB).</p><p class="highlight-link"><a href="/australia-hacks/red/">Read the red team page →</a></p>
+            <p><strong>People and credentials beat exploits — and suppliers beat perimeters.</strong> A phone call that talked a contact-centre agent into authorising a malicious app (Qantas). Reused passwords (super funds). One stolen credential reaching ~280,000 active email addresses (iiNet). December added the rest of the menu at once: a system vulnerability at Bunnings, checkout capture at 4WD Supacentre, a cloud provider&rsquo;s customer servers (Megaport), a third-party booking system (Flight Centre) and a pure DDoS with no data theft at all (NAB). The weeks since have run through suppliers: one Yotpo incident reaching dozens of named merchants, a mortgage platform (AMP Bank), connection credentials at Golf Australia, a legacy ticketing system at nib, and a reseller&rsquo;s delegated admin at Dicker Data.</p><p class="highlight-link"><a href="/australia-hacks/red/">Read the red team page →</a></p>
           </div>
           <div class="lens-card blue">
             <h3>The blue lens — why defences missed it</h3>
@@ -86,7 +87,7 @@
           </div>
           <div class="lens-card purple">
             <h3>The purple loop — prove it, don&rsquo;t just list it</h3>
-            <p><strong>Red and blue in the same room, at the same time.</strong> Red emulates a pattern from the cases in this study; blue watches live — not in a report weeks later — tunes the detection in the session, and red runs it again. Pass isn&rsquo;t &ldquo;were we breached?&rdquo; It&rsquo;s <strong>did the alert fire, how fast, and did the process stop it?</strong> That loop is what the <a href="/australia-hacks/blue/#purple">purple team section</a> builds from Qantas, the super funds, Genea / Vic Ed and Origin.</p>
+            <p><strong>Red and blue in the same room, at the same time.</strong> Red emulates a pattern from the cases in this study; blue watches live — not in a report weeks later — tunes the detection in the session, and red runs it again. Pass isn&rsquo;t &ldquo;were we breached?&rdquo; It&rsquo;s <strong>did the alert fire, how fast, and did the process stop it?</strong> That loop is what the <a href="/australia-hacks/purple/">purple team page</a> builds from Qantas, the super funds, Genea / Vic Ed and Origin — and from the supplier pattern behind Canvas, Flight Centre and Yotpo.</p><p class="highlight-link"><a href="/australia-hacks/purple/">Read the purple team page →</a></p>
           </div>
         </div>
 
@@ -128,7 +129,7 @@
         <h2>Reading paths</h2>
         <div class="reading-paths">
           <div class="path-card"><h3>Executive</h3><p>What changed, what it costs, what to do first.</p><ol><li><a href="/australia-hacks/updates/2026-12-19/">Latest update — 19 December</a></li><li><a href="/australia-hacks/blue/#defender-shutdown">Defender-imposed shutdowns</a></li><li><a href="/australia-hacks/blue/#playbook-p0">P0 · Next 30 days</a></li><li><a href="/australia-hacks/limits/#limits">Limits &amp; unknowns</a></li></ol></div>
-          <div class="path-card"><h3>Defender</h3><p>Controls drawn from the failures, then exercises to prove they fire.</p><ol><li><a href="/australia-hacks/cases/#case-qantas">Case 01 — Qantas</a></li><li><a href="/australia-hacks/blue/#learnings">What each pattern teaches</a></li><li><a href="/australia-hacks/blue/#run-sheets">Purple run sheets</a></li><li><a href="/australia-hacks/blue/#playbook">Playbook</a></li></ol></div>
+          <div class="path-card"><h3>Defender</h3><p>Controls drawn from the failures, then exercises to prove they fire.</p><ol><li><a href="/australia-hacks/cases/#case-qantas">Case 01 — Qantas</a></li><li><a href="/australia-hacks/blue/#learnings">What each pattern teaches</a></li><li><a href="/australia-hacks/purple/#run-sheets">Purple run sheets</a></li><li><a href="/australia-hacks/blue/#playbook">Playbook</a></li></ol></div>
           <div class="path-card"><h3>Red-teamer / analyst</h3><p>Access patterns, extortion logics, and where the frameworks break.</p><ol><li><a href="/australia-hacks/red/#r1">R1 · Initial access</a></li><li><a href="/australia-hacks/red/#r3">R3 · Extortion</a></li><li><a href="/australia-hacks/red/#mitre">MITRE ATT&amp;CK summary</a></li><li><a href="/australia-hacks/kill-chains/#attack-chains">Attack-specific chains</a></li><li><a href="/australia-hacks/kill-chains/#lockheed">Lockheed stress-test</a></li></ol></div>
         </div>
       </div>
@@ -183,7 +184,8 @@
           <a class="hub-card" href="/australia-hacks/organisations/"><h3>Find an organisation</h3><p>Every case, watchlist name and named supplier in one A&ndash;Z index, each with its evidence label and a link to the exact place it is recorded.</p><span class="hub-cta">Look up a name &rarr;</span></a>
           <a class="hub-card" href="/australia-hacks/connections/"><h3>Connections</h3><p>The links the evidence actually states &mdash; supplier clusters, spillover and explicitly unconnected matters, with what is not established on every card. No network graph.</p><span class="hub-cta">Read the connections &rarr;</span></a>
           <a class="hub-card" href="/australia-hacks/red/"><h3>Red team</h3><p>What repeatedly worked, why it worked, and the MITRE ATT&amp;CK-style mapping across the cases.</p><span class="hub-cta">Read the red lens →</span></a>
-          <a class="hub-card" href="/australia-hacks/blue/"><h3>Blue team, purple loop &amp; playbook</h3><p>Why controls failed, joint exercises that prove detections fire, and the prioritised P0/P1/P2 playbook.</p><span class="hub-cta">Read the blue lens →</span></a>
+          <a class="hub-card" href="/australia-hacks/blue/"><h3>Blue team &amp; playbook</h3><p>Why controls failed, what would have changed the outcome, and the prioritised P0/P1/P2 playbook.</p><span class="hub-cta">Read the blue lens →</span></a>
+          <a class="hub-card" href="/australia-hacks/purple/"><h3>Purple team</h3><p>Joint exercises that prove the controls fire — the loop, the exercises and run sheets 01–07, with thresholds agreed before red starts.</p><span class="hub-cta">Read the purple lens →</span></a>
           <a class="hub-card" href="/australia-hacks/kill-chains/"><h3>Kill chain addendums</h3><p>The findings mapped to the Unified Kill Chain, Diamond Model and Lockheed Martin Cyber Kill Chain — including where cases break each framework.</p><span class="hub-cta">Read the addendums →</span></a>
           <a class="hub-card" href="/australia-hacks/limits/"><h3>Limits &amp; unknowns</h3><p>Evidence labels, methods, what public reporting does not tell us, open questions and sources.</p><span class="hub-cta">Read the limits →</span></a>
         </div>

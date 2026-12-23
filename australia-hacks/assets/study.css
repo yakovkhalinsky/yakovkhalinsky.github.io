@@ -458,6 +458,7 @@
 .study-subnav a[aria-current="page"] { background:var(--surface-2); color:var(--ink); }
 .study-subnav a.nav-red[aria-current="page"] { background:var(--red-soft); color:var(--red-ink); }
 .study-subnav a.nav-blue[aria-current="page"] { background:var(--blue-soft); color:var(--blue-ink); }
+.study-subnav a.nav-purple[aria-current="page"] { background:var(--purple-soft); color:var(--purple); }
 .page-head { padding:40px 0 0; }
 .page-head h1 { font-size:clamp(2rem,6vw,3.2rem); max-width:22ch; }
 .page-head .lede { font-size:1.08rem; color:var(--ink-2); max-width:68ch; margin-top:14px; }

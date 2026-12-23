@@ -89,15 +89,15 @@
       .topnav a.nav-purple:hover, .topnav a.nav-purple.active { background: var(--purple-soft); color: var(--purple); }
 
       /* ---------- hero ---------- */
-      .hero { padding: 40px 0 10px; }
+      .hero { padding: 26px 0 10px; }
       .dateline {
         font-family: "IBM Plex Mono", monospace; font-size: .8rem; letter-spacing: .06em;
         text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px;
       }
-      .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.01em; max-width: 18ch; }
+      .hero h1 { font-size: clamp(1.85rem, 4.6vw, 2.6rem); letter-spacing: -0.01em; max-width: 29ch; line-height: 1.1; }
       .hero h1 .r { color: var(--red); }
       .hero h1 .b { color: var(--blue); }
-      .hero .lede { font-size: 1.13rem; color: var(--ink-2); max-width: 68ch; margin-top: 16px; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-2); max-width: 68ch; margin-top: 12px; }
       .hero .lede strong { color: var(--ink); }
 
       .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 6px; }

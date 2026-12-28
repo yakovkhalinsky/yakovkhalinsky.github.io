@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="29 December 2026 check: Huntress says Synnex Australia is compromised, with one login reaching over 400 Microsoft 365 tenants it protects; Blackboard names an SSO configuration issue and restores its LMS, with Learn.UQ back online; Electrolux says its final affected figure is likely significantly lower than 18,000." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Update — Tuesday 29 December 2026 · Australia Hacks — Red vs Blue Study · Yakov Khalinsky</title>
+    <link rel="stylesheet" href="/australia-hacks/assets/study.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header-in">
+        <a class="site-wordmark" href="/">Yakov Khalinsky</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="https://github.com/yakovkhalinsky">GitHub</a>
+          <a href="https://www.linkedin.com/in/yakov-khalinsky-49794111/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="topnav study-subnav" aria-label="Study sections">
+      <div class="wrap">
+        <a href="/australia-hacks/">Overview</a>
+        <a href="/australia-hacks/updates/" aria-current="page">Updates</a>
+        <a href="/australia-hacks/cases/">Cases</a>
+        <a href="/australia-hacks/connections/">Connections</a>
+        <a href="/australia-hacks/red/" class="nav-red">Red</a>
+        <a href="/australia-hacks/blue/" class="nav-blue">Blue</a>
+        <a href="/australia-hacks/purple/" class="nav-purple">Purple</a>
+        <a href="/australia-hacks/kill-chains/">Kill chains</a>
+        <a href="/australia-hacks/limits/">Limits</a>
+      </div>
+    </nav>
+    <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="dateline">Australia Hacks · Update · Found Tuesday 29 December, about 7:30am AEDT · Covers 28 December about 7:30am AEDT to 29 December about 7:30am AEDT</p>
+        <h1>Synnex Australia named by Huntress; Blackboard restores its LMS; Electrolux revises its figure down</h1>
+        <p class="lede">Security firm Huntress says IT distributor Synnex Australia is compromised, with one technician login reaching more than 400 Microsoft 365 tenants it protects — Synnex itself has not confirmed anything. Blackboard says its outage came through a single sign-on configuration issue, has restored every instance except the customers it says were impacted, and the University of Queensland&rsquo;s Learn.UQ is back online. Electrolux (Case 45) says its final affected figure is likely to be significantly lower than the 18,000 it estimated yesterday.</p>
+      </div>
+    </header>
+    <section id="update">
+      <div class="wrap">
+        <p class="update-meta"><a href="/australia-hacks/updates/">← All updates</a> · Published Tuesday 29 December 2026 · Covers 28 December about 7:30am AEDT to 29 December about 7:30am AEDT</p>
+        <div class="today-30" id="today-in-30-seconds">
+          <h2>Today in 30 seconds</h2>
+          <ul>
+            <li><strong>New.</strong> <span class="chip media">Media report</span> <span class="chip-note">Huntress advisory, 28 Dec — the security firm&rsquo;s own telemetry; no Synnex Australia statement retrieved</span> Huntress says one Synnex Australia technician login obtained Azure tokens in <strong>at least 426 Microsoft 365 tenants it protects</strong>, via delegated partner access; what was opened inside Azure is unknown. Synnex joins the <a href="/australia-hacks/cases/#watchlist-synnex-australia">watchlist</a>, with a 72-hour partner-naming watch. Source: <a href="https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability" target="_blank" rel="noopener">support.huntress.io</a></li>
+            <li><strong>Changed.</strong> <span class="chip confirmed">Confirmed</span> <span class="chip-note">Blackboard outage updates and status page, 27&ndash;28 Dec; UQ status page, 28 Dec</span> Blackboard names a <strong>single sign-on configuration issue</strong>, says a limited number of institutions&rsquo; data may have been impacted, and has restored all instances except the impacted customers it notified; <strong>Learn.UQ came back online on 28 December</strong>. <span class="chip confirmed">Confirmed</span> <span class="chip-note">Electrolux statement to Bloomberg, 28 Dec, via media reporting</span> Electrolux (<a href="/australia-hacks/cases/#case-electrolux">Case 45</a>) says its final figure is likely <strong>significantly lower</strong> than ~18,000; no new figure. Sources: <a href="https://ozbreach.com/incidents/blackboard-learning-platform-incident-2026" target="_blank" rel="noopener">ozbreach.com</a> · <a href="https://status.its.uq.edu.au" target="_blank" rel="noopener">status.its.uq.edu.au</a> · <a href="https://en.technotesarabic.com/2026/12/electrolux-australia-breach-18000-shoppers-card-details.html" target="_blank" rel="noopener">en.technotesarabic.com</a></li>
+            <li><strong>Still unknown.</strong> <span class="chip unknown">Not disclosed</span> Whether Synnex confirms the compromise, and what was opened or changed inside the Azure tenants; which institutions Blackboard counts as directly affected and whether the University of Queensland is one of them; Electrolux&rsquo;s replacement figure and its supplier&rsquo;s name; and whether the ConnectWise backup was copied.</li>
+          </ul>
+        </div>
+        <h2>What changed</h2>
+        <p class="section-intro">No leak site or impacted data was accessed for this update. Where a page showed a date but no time, that is said rather than guessed.</p>
+        <div class="update-box">
+          <h3>In the coverage window</h3>
+          <ul>
+            <li><strong>Synnex Australia: Huntress says a distributor login reached 400+ Microsoft 365 tenants; watchlist.</strong> <span class="chip media">Media report</span> <span class="chip-note">Huntress advisory, 28 Dec — the security firm&rsquo;s own telemetry and analysis; no Synnex Australia statement retrieved</span> Huntress says it <strong>believes Synnex Australia, an IT distributor in the Asia-Pacific region, is actively compromised</strong>. On <strong>27 December (UTC)</strong>, after failed application sign-ins from Hong Kong, Japan, Singapore and the United States between 03:51 and 07:06, <strong>one Synnex technician login obtained Azure Resource Manager tokens in at least 426 Microsoft 365 tenants Huntress protects</strong> between 06:18 and 09:32, through delegated partner access (GDAP), and <strong>Key Vault tokens in 20 of them</strong>. A second technician login was tried from Tokyo and then Hong Kong — the password was correct on the Tokyo attempts — and was stopped by Conditional Access. The successful logins reused an existing session from a Melbourne Azure range that Synnex automation also uses, which Huntress says fits a stolen session or someone working through a Synnex server. Huntress found <strong>no new admin accounts, role changes or password resets</strong> in the Entra audit logs it could see, and says it <strong>does not know what was opened or changed inside Azure, or how the access was obtained</strong>. It added blocking Conditional Access policies where it saw activity, notified every partner with an affected tenant, and advised leaving the block in place until Synnex confirms the sessions were revoked — Synnex had not confirmed that at the time of the advisory, and no Synnex Australia statement was found in this check. The 426 is a count of tenants Huntress protects where it observed tokens being issued — <strong>not a total for all Synnex customers, and token issuance is not confirmed data theft</strong>. A 72-hour watch for partner or customer naming runs from this check. The delegated-access pattern resembles Dicker Data (<a href="/australia-hacks/cases/#case-dicker-data">Case 32</a>) as pattern only — <strong>no link between Synnex and Dicker Data is established</strong>, and the two are not merged. See the <a href="/australia-hacks/cases/#watchlist-synnex-australia">watchlist</a>. Source: <a href="https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability" target="_blank" rel="noopener">support.huntress.io</a></li>
+            <li><strong>Blackboard: SSO configuration issue named; LMS restored except impacted customers; Learn.UQ back online; watchlist.</strong> <span class="chip confirmed">Confirmed</span> <span class="chip-note">Blackboard outage updates and status page, 27&ndash;28 Dec; University of Queensland status page, 28 Dec</span> In a letter from its chief executive, last updated 27 December (US time), Blackboard says the unauthorised access came through a <strong>configuration issue in single sign-on (SSO)</strong>, the main phase of its investigation is complete, it has <strong>identified a limited number of institutions whose data may have been impacted</strong> and is working with them directly, and it has <strong>reached out to all institutions it believes were directly impacted</strong>. Potentially exposed credentials were rotated, an independent forensics firm is engaged, and security updates addressing the vulnerabilities were tested and in place before restoration. Its status page (28 December, US time) says <strong>all Blackboard LMS instances are restored across all environments except the small number of customers impacted by the incident and notified</strong>, with the incident still listed as monitoring. The University of Queensland says <strong>Learn.UQ and Essentials came back online at 6:22pm Brisbane time on 28 December</strong>, with access for staff and students normal. UQ has <strong>not</strong> said whether it is among the directly affected institutions — so an Australian data impact is still not established. Which institutions are affected, how many, what information was involved, whether any data was copied and the actor remain <span class="chip unknown">Not disclosed</span>; no group has claimed the incident in the reporting read. See the <a href="/australia-hacks/cases/#watchlist-blackboard">watchlist</a>. Sources: <a href="https://ozbreach.com/incidents/blackboard-learning-platform-incident-2026" target="_blank" rel="noopener">ozbreach.com</a> · <a href="https://status.its.uq.edu.au" target="_blank" rel="noopener">status.its.uq.edu.au</a></li>
+            <li><strong>Electrolux: final figure likely significantly lower than 18,000; no new figure; Case 45.</strong> <span class="chip confirmed">Confirmed</span> <span class="chip-note">Electrolux Group statement to Bloomberg, 28 Dec — company statement reported by media; no organisation notice retrieved</span> Electrolux told Bloomberg on <strong>28 December</strong> that the <strong>final number of affected customers is likely to be &ldquo;significantly lower&rdquo; than the approximately 18,000 estimated on 27 December</strong>; <strong>no new figure was given</strong>. A spokesperson said the breach was confined to the Australian websites and that it was too early to put a figure on the financial impact. The ~18,000 stays on the study&rsquo;s scale as a hedged figure the company itself now expects to come down — it is not replaced by a lower number, because none has been stated. Whether any individual customer&rsquo;s details were in fact collected, and the name of the supplier whose access was used, remain <span class="chip unknown">Not disclosed</span>. See <a href="/australia-hacks/cases/#case-electrolux">Case 45</a>. Source: <a href="https://en.technotesarabic.com/2026/12/electrolux-australia-breach-18000-shoppers-card-details.html" target="_blank" rel="noopener">en.technotesarabic.com</a></li>
+          </ul>
+          <p><strong>Still unconfirmed:</strong> HelloFresh&rsquo;s total and Australian brand scope; Canberra&rsquo;s organisation-stated total; whether BIG W or Harvey Norman customers are affected by the Fujifilm access; the Rhysida claim against Merit Software ahead of its reported deadline of 30 December, 15:31 UTC (actor claim only, no organisation confirmation); any post-deadline publication from Monash IVF; and any payment in any case. Absence of a report is not evidence either way.</p>
+        </div>
+        <div class="update-box svf" id="statements-vs-facts">
+          <h3>Statements vs facts</h3>
+          <p>Who said what, what is actually established, and what nobody has shown yet. <a href="/australia-hacks/updates/#how-to-read">How to read this</a>.</p>
+          <div class="svf-grid">
+          <div class="svf-col"><h4>Said or claimed</h4><ul><li><strong>Huntress</strong> (advisory, 28 Dec): it &ldquo;believes Synnex Australia is actively compromised&rdquo; and saw tokens issued in at least 426 tenants it protects — that is the security firm&rsquo;s telemetry and assessment, not a Synnex confirmation, and not a count of data taken.</li><li><strong>Blackboard&rsquo;s chief executive</strong> (letter, updated 27 Dec): the access came through an SSO configuration issue, and Blackboard has reached out to all institutions it &ldquo;believes were directly impacted&rdquo; — the belief wording is Blackboard&rsquo;s; it has not named any institution or said UQ is one.</li><li><strong>Electrolux</strong> (statement to Bloomberg, 28 Dec): the final affected number is &ldquo;likely to be significantly lower&rdquo; than ~18,000 — an expectation, not a revised figure; no replacement number was given.</li></ul></div>
+          <div class="svf-col"><h4>Established</h4><ul><li><strong>Tokens were issued</strong> to one Synnex technician login across at least 426 Microsoft 365 tenants Huntress protects, and Key Vault tokens in 20, on Huntress&rsquo;s own telemetry (advisory, 28 Dec). <span class="chip media">Media report</span></li><li><strong>Blackboard has restored all LMS instances</strong> except the small number of customers it says were impacted and notified, and Learn.UQ is back online (Blackboard status page and UQ status page, 28 Dec). <span class="chip confirmed">Confirmed</span></li><li><strong>Electrolux has publicly walked back its own estimate</strong> — the company now expects the final figure to be significantly lower than ~18,000 (statement to Bloomberg, 28 Dec). <span class="chip confirmed">Confirmed</span></li></ul></div>
+          <div class="svf-col"><h4>Still unknown</h4><ul><li>Whether Synnex confirms the compromise or the session revocation, and what was opened or changed inside the Azure tenants. <span class="chip unknown">Not disclosed</span></li><li>Which institutions Blackboard counts as directly affected, whether any data was copied, and whether the University of Queensland is among them. <span class="chip unknown">Not disclosed</span></li><li>Electrolux&rsquo;s replacement figure, whether any individual&rsquo;s details were in fact collected, and which supplier&rsquo;s access was used. <span class="chip unknown">Not disclosed</span></li></ul></div>
+          </div>
+        </div>
+        <p class="update-meta">Coverage window: 28 December about 7:30am AEDT to 29 December about 7:30am AEDT. Method: ASX previous-trading-day sweep in full (the exchange was closed 25&ndash;28 December; the page swept is dated 24 December), company and regulator pages opened directly, named media and trackers as leads only, re-derived from primaries or original reporting. No leak site or impacted data was accessed.</p>
+      </div>
+    </section>
+    <nav class="page-pager wrap" aria-label="Updates"><a class="pager-prev" rel="prev" href="/australia-hacks/updates/2026-12-28/"><span class="pager-eyebrow">← Older update</span><strong>Monday 28 December 2026</strong></a><span></span></nav>
+    <p class="back-to-top wrap"><a href="#top">Back to top ↑</a></p>
+
+    </main>
+
+        <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Yakov Khalinsky · <a href="/">Home</a> · <a href="/music/">Music</a></p>
+      </div>
+    </footer>
+
+    <script src="/australia-hacks/assets/study.js"></script>
+  </body>
+</html>
